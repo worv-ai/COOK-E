@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>COOK·E</title>
+  <meta name="description" content="COOK·E: a benchmark for human-robot collaboration in long-horizon kitchen tasks.">
+  <meta name="theme-color" content="#f4f2f1" data-page="#f4f2f1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 74'%3E%3Crect width='74' height='74' rx='22' fill='%23e0492f'/%3E%3Ccircle cx='24' cy='32' r='6' fill='%23141210'/%3E%3Ccircle cx='50' cy='32' r='6' fill='%23141210'/%3E%3Cpath d='M26 50c6 6 16 6 22 0' fill='none' stroke='%23141210' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&family=Outfit:wght@700&family=Inter:wght@500;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+  <link rel="stylesheet" href="styles.css?v=20261218a">
+  <link rel="stylesheet" href="teaser.css?v=20261203ts">
+  <script>
+
+    (function () {
+      var skip = matchMedia("(prefers-reduced-motion: reduce)").matches || location.hash;
+      try { var r = new URL(document.referrer); if (r.origin === location.origin && /leaderboard(\.html)?$/.test(r.pathname)) skip = true; } catch (e) {}
+      if (skip || window.COOKE_INTRO_OFF) return;
+      var add = function (href, as, type, extra) {
+        var l = document.createElement("link"); l.href = href;
+        if (as === "module") l.rel = "modulepreload"; else { l.rel = "preload"; l.as = as; }
+        if (type) l.type = type; if (extra) extra(l); document.head.appendChild(l);
+      };
+      var a = "cooke-entrance/";
+      add(a + "assets/facade-poster.avif?v=5", "image", "image/avif", function (l) { l.fetchPriority = "high"; });
+      add(a + "scene.js?v=20261203gl", "module");
+      add(a + "assets/facade-sm.webp?v=20261203gl", "image", "image/webp");
+      add(a + "assets/facade.avif?v=20261203gl", "image", "image/avif");
+      add(a + "assets/ck-sign-400.woff2", "font", "font/woff2", function (l) { l.crossOrigin = ""; });
+      add(a + "assets/ck-sign-500.woff2", "font", "font/woff2", function (l) { l.crossOrigin = ""; });
+    })();
+  </script>
+  <link rel="stylesheet" href="cooke-entrance/entrance.css?v=20261204rv">
+</head>
+<body data-theme="cream">
+
+  <div id="app"></div>
+  <noscript><p style="padding:24px">COOK·E: a benchmark for human-robot collaboration in long-horizon kitchen tasks. This page needs JavaScript.</p></noscript>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script src="content.js?v=20261218b"></script>
+  <script src="content-results.js?v=20261217d"></script>
+  <script src="content-real.js?v=20261216a"></script>
+  <script src="content-contrib.js?v=20261203f"></script>
+  <script src="content-hazard.js?v=20261203ak"></script>
+  <script src="figures.js?v=20261201a"></script>
+  <script src="teaser.js?v=20261216a"></script>
+  <script src="turntable.js?v=20261125b"></script>
+  <script src="modes.js?v=20261215r"></script>
+  <script src="partner.js?v=20261201a"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="cooke-entrance/entrance.js?v=20261204rv"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="main.js?v=20261218a"></script>
+</body>
+</html>
