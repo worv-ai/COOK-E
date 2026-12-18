@@ -1,0 +1,255 @@
+{
+  "schema": "measured_recipe_work_v3",
+  "status": "diagnostic estimate; current solo state-transition calibration",
+  "horizon_s": 142.32000000032028,
+  "initial_cost_s": 71.16000000016014,
+  "solo_active_s": 64.63000000015026,
+  "solo_activity_verified": true,
+  "weights_s": {
+    "bottom": 24.30999999998753,
+    "swiss": 9.029999999992025,
+    "pickle": 5.875000000028052,
+    "tomato": 6.000000000028649,
+    "sauce": 7.250000000034618,
+    "top": 9.750000000046555,
+    "finalize": 3.070000000014659,
+    "load": 7.555,
+    "press": 2.4899999999999993,
+    "post_press_heat": 7.34000000000389
+  },
+  "profile": {
+    "bread": "brown",
+    "toast": "light",
+    "cheese": "swiss",
+    "sauces": [
+      "ketchup"
+    ],
+    "fillings": {
+      "pickle": 2,
+      "tomato": 1
+    },
+    "preparation": {
+      "tomato": "sliced"
+    },
+    "layers": [
+      "swiss",
+      "pickle",
+      "pickle",
+      "tomato"
+    ]
+  },
+  "references": [
+    {
+      "run": "431461",
+      "label": "Human solo",
+      "observed_s": 71.16000000016014,
+      "trace": [
+        {
+          "t": 0.0,
+          "V_s": 71.16000000016014,
+          "progress": 0.0,
+          "reason": "initial work estimate"
+        },
+        {
+          "t": 0.009999999999998899,
+          "V_s": 71.16000000016014,
+          "progress": 0.0,
+          "reason": "solo calibration: no credit without a valid bottom"
+        },
+        {
+          "t": 24.30999999998753,
+          "V_s": 56.680000000176506,
+          "progress": 0.20348510399031827,
+          "reason": "solo state-transition estimate including measured finalization"
+        },
+        {
+          "t": 32.58999999997597,
+          "V_s": 46.850000000172614,
+          "progress": 0.34162450814970236,
+          "reason": "solo state-transition estimate including measured finalization"
+        },
+        {
+          "t": 33.339999999979554,
+          "V_s": 37.820000000180585,
+          "progress": 0.46852164137021535,
+          "reason": "solo state-transition estimate including measured finalization"
+        },
+        {
+          "t": 39.09000000000701,
+          "V_s": 31.945000000152532,
+          "progress": 0.5510820685767195,
+          "reason": "solo state-transition estimate including measured finalization"
+        },
+        {
+          "t": 45.09000000003566,
+          "V_s": 26.07000000012448,
+          "progress": 0.6336424957832236,
+          "reason": "solo state-transition estimate including measured finalization"
+        },
+        {
+          "t": 51.09000000006431,
+          "V_s": 20.07000000009583,
+          "progress": 0.7179595278239086,
+          "reason": "solo state-transition estimate including measured finalization"
+        },
+        {
+          "t": 58.340000000098925,
+          "V_s": 12.820000000061214,
+          "progress": 0.819842608206403,
+          "reason": "solo state-transition estimate including measured finalization"
+        },
+        {
+          "t": 68.09000000014548,
+          "V_s": 3.070000000014659,
+          "progress": 0.9568577852725162,
+          "reason": "solo state-transition estimate including measured finalization"
+        },
+        {
+          "t": 71.16000000016014,
+          "V_s": 0.0,
+          "progress": 1.0,
+          "status": "served",
+          "reason": "recorded State Engine success"
+        }
+      ]
+    },
+    {
+      "run": "431462",
+      "label": "Two humans",
+      "observed_s": 57.21000000009353,
+      "trace": [
+        {
+          "t": 0.0,
+          "V_s": 71.16000000016014,
+          "progress": 0.0,
+          "reason": "initial work estimate"
+        },
+        {
+          "t": 0.009999999999998899,
+          "V_s": 71.16000000016014,
+          "progress": 0.0,
+          "reason": "solo calibration: no credit without a valid bottom"
+        },
+        {
+          "t": 25.869999999983893,
+          "V_s": 46.850000000172614,
+          "progress": 0.34162450814970236,
+          "reason": "solo state-transition estimate including measured finalization"
+        },
+        {
+          "t": 31.83999999997239,
+          "V_s": 37.820000000180585,
+          "progress": 0.46852164137021535,
+          "reason": "solo state-transition estimate including measured finalization"
+        },
+        {
+          "t": 34.58999999998552,
+          "V_s": 31.945000000152532,
+          "progress": 0.5510820685767195,
+          "reason": "solo state-transition estimate including measured finalization"
+        },
+        {
+          "t": 39.09000000000701,
+          "V_s": 24.695000000117915,
+          "progress": 0.6529651489592139,
+          "reason": "solo state-transition estimate including measured finalization"
+        },
+        {
+          "t": 45.09000000003566,
+          "V_s": 18.820000000089863,
+          "progress": 0.735525576165718,
+          "reason": "solo state-transition estimate including measured finalization"
+        },
+        {
+          "t": 51.09000000006431,
+          "V_s": 12.820000000061214,
+          "progress": 0.819842608206403,
+          "reason": "solo state-transition estimate including measured finalization"
+        },
+        {
+          "t": 54.340000000079826,
+          "V_s": 3.070000000014659,
+          "progress": 0.9568577852725162,
+          "reason": "solo state-transition estimate including measured finalization"
+        },
+        {
+          "t": 57.21000000009353,
+          "V_s": 0.0,
+          "progress": 1.0,
+          "status": "served",
+          "reason": "recorded State Engine success"
+        }
+      ]
+    }
+  ],
+  "source": "State transitions and successful bread skills from the solo reference, normalized against the pair reference.",
+  "limitations": [
+    "Costs are empirical solo state-transition intervals, not an optimal remaining-time solver. Pickle cost is the mean of two placements.",
+    "Solo and pair references use the short table; collab uses the longer table. Normalized scores are diagnostic.",
+    "No preparation credit before a valid toasted bottom. In-flight work and current toaster heating progress are not credited.",
+    "Recovery/cleanup costs are unmeasured. Finalization uses the measured solo top-to-success interval, not live dwell progress.",
+    "B adds estimated completion time to recorded active work; remaining passive heating cannot be separated in this estimate.",
+    "Progress decreases are retained; last observed state is held to the common horizon."
+  ],
+  "cost_evidence": {
+    "solo_path": "archive-id:ce639002231af689b51d",
+    "pair_path": "archive-id:ff21091b22cd62037f7f",
+    "intervals": [
+      {
+        "component": "bottom",
+        "start_s": 0.0,
+        "end_s": 24.30999999998753,
+        "cost_s": 24.30999999998753
+      },
+      {
+        "component": "swiss",
+        "start_s": 24.30999999998753,
+        "end_s": 33.339999999979554,
+        "cost_s": 9.029999999992025
+      },
+      {
+        "component": "pickle",
+        "start_s": 33.339999999979554,
+        "end_s": 39.09000000000701,
+        "cost_s": 5.750000000027455
+      },
+      {
+        "component": "pickle",
+        "start_s": 39.09000000000701,
+        "end_s": 45.09000000003566,
+        "cost_s": 6.000000000028649
+      },
+      {
+        "component": "tomato",
+        "start_s": 45.09000000003566,
+        "end_s": 51.09000000006431,
+        "cost_s": 6.000000000028649
+      },
+      {
+        "component": "sauce",
+        "start_s": 51.09000000006431,
+        "end_s": 58.340000000098925,
+        "cost_s": 7.250000000034618
+      },
+      {
+        "component": "top",
+        "start_s": 58.340000000098925,
+        "end_s": 68.09000000014548,
+        "cost_s": 9.750000000046555
+      }
+    ],
+    "finalize_s": 3.070000000014659,
+    "load_samples_s": [
+      7.3,
+      7.809999999999999
+    ],
+    "lever_end_s": 9.95,
+    "toast_at_s": 17.29000000000389
+  },
+  "previous": {
+    "horizon_s": 168.22000000044395,
+    "initial_cost_s": 84.11000000022197,
+    "solo_run": "321548",
+    "pair_observed_s": 64.28000000012729
+  }
+}

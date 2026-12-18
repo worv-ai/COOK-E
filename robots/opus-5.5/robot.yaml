@@ -1,0 +1,6 @@
+version: 1
+name: opus-5.5
+track: agent
+description: The paper's opus-5.5 agent (configs/benchmark/settings.yaml agents.opus-5.5), through OpenRouter (paid).
+agent:
+  settings_agent: opus-5.5

@@ -1,0 +1,31 @@
+<mujoco model="broom_compact_brush">
+  <asset>
+    <material name="bristles" specular="0.1" shininess="0.1" reflectance="0.0" rgba="0.16 0.16 0.17 1" />
+    <mesh name="visual_0" file="visual/visual_0.obj" />
+    <material name="head" specular="0.5" shininess="0.6" reflectance="0.02" rgba="0.2 0.55 0.35 1" />
+    <mesh name="visual_1" file="visual/visual_1.obj" />
+    <material name="handle" specular="0.5" shininess="0.6" reflectance="0.02" rgba="0.2 0.55 0.35 1" />
+    <mesh name="visual_2" file="visual/visual_2.obj" />
+  </asset>
+  <default>
+    <default class="region">
+      <geom group="1" conaffinity="0" contype="0" rgba="0 1 0 0" />
+    </default>
+    <default class="collision">
+      <geom group="0" rgba="0.5 0 0 0.5" density="1000.0" />
+    </default>
+  </default>
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom type="mesh" mesh="visual_0" material="bristles" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_1" material="head" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_2" material="handle" contype="0" conaffinity="0" group="1" density="0" />
+        <geom class="region" name="reg_bbox" type="box" pos="0 0 0" size="0.080000 0.045000 0.022000" />
+        <geom class="collision" type="box" size="0.025000 0.045000 0.011000" pos="-0.055000 0.000000 -0.011000" />
+        <geom class="collision" type="box" size="0.025000 0.045000 0.007500" pos="-0.055000 0.000000 0.007500" />
+        <geom class="collision" type="box" size="0.055000 0.011000 0.009000" pos="0.025000 0.000000 0.013000" />
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

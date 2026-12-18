@@ -1,0 +1,21 @@
+version: 1
+
+unchanged_retry_limit_movable: 0
+unchanged_retry_limit_fixed: 1
+
+clear_displacement_m: 0.03
+
+near_destination_m: 0.10
+
+motion_window_s: 1.0
+motion_sample_s: 0.1
+moving_displacement_m: 0.005
+
+conditional_wait_motion_s: 1.4
+conditional_wait_robot_cycles: 2
+conditional_wait_cycles_with_alternatives: 1
+conditional_wait_latency_samples: 3
+conditional_wait_min_s: 2.0
+conditional_wait_hard_cap_s: null
+
+robot_hand_near_material_m: 0.08

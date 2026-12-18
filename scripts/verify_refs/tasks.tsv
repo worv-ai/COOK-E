@@ -1,0 +1,5 @@
+sandwich	sw	204 205 206 207 208	3	--task sandwich --condition solo --experiment configs/tasks/sandwich/solo.yaml	--task sandwich --condition pair --experiment configs/tasks/sandwich/pair.yaml
+canape	cn	0 1 2 3 4	3	--task canape --condition solo --experiment configs/tasks/canape/solo.yaml	--task canape --condition pair --experiment configs/tasks/canape/pair.yaml
+fruit-skewer	fr	7 8 9 10 11	5	--task fruit-skewer --condition solo --experiment configs/tasks/fruit-skewer/solo.yaml	--task fruit-skewer --condition pair --experiment configs/tasks/fruit-skewer/pair.yaml
+smores	sm	0 1 2 3 4	5	--task smores --condition solo --experiment configs/tasks/smores/solo.yaml	--task smores --condition pair --experiment configs/tasks/smores/pair.yaml
+cleanup	cl	401 402 403 404 405	6	--task cleanup --condition solo --experiment configs/tasks/cleanup/solo.yaml	--task cleanup --condition pair --experiment configs/tasks/cleanup/pair.yaml

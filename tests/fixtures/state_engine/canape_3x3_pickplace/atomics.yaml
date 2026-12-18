@@ -1,0 +1,515 @@
+version: 2
+atomics:
+  PlaceCracker:
+    description: PlaceCracker for {variant}; follow the observed canape recipe and
+      menu plate.
+    completion: Released at the correct recipe layer with measured support on the
+      menu plate.
+    skill:
+      motion: canape
+      backends:
+      - dedicated
+      catalogue:
+        source: canape
+        order: 0
+        slot: 0
+        variants:
+        - canape_1
+        - canape_2
+        - canape_3
+        - canape_4
+        - canape_5
+        - canape_6
+        - canape_7
+        - canape_8
+        - canape_9
+    settle:
+      seconds: 2.0
+      predicates:
+      - base_on_menu_plate
+      - base_in_slot
+      - topping_in_slot
+    pre:
+    - own_set({actor}, {item})
+    - source_available({item})
+    - released({item})
+    - slot_free({slot})
+    - slot_base({slot}, cracker)
+    success:
+    - released({item})
+    - base_on_menu_plate({item}, {slot})
+    recovery: canape_transfer
+    phases:
+      place:
+        requires:
+        - slot_free({slot})
+        - slot_base({slot}, cracker)
+  PlaceCucumber:
+    description: PlaceCucumber for {variant}; follow the observed canape recipe and
+      menu plate.
+    completion: Released at the correct recipe layer with measured support on the
+      menu plate.
+    skill:
+      motion: canape
+      backends:
+      - dedicated
+      catalogue:
+        source: canape
+        order: 0
+        slot: 1
+        variants:
+        - canape_1
+        - canape_2
+        - canape_3
+        - canape_4
+        - canape_5
+        - canape_6
+        - canape_7
+        - canape_8
+        - canape_9
+    settle:
+      seconds: 2.0
+      predicates:
+      - base_on_menu_plate
+      - base_in_slot
+      - topping_in_slot
+    pre:
+    - own_set({actor}, {item})
+    - source_available({item})
+    - released({item})
+    - slot_free({slot})
+    - slot_base({slot}, cucumber)
+    success:
+    - released({item})
+    - base_on_menu_plate({item}, {slot})
+    recovery: canape_transfer
+    phases:
+      place:
+        requires:
+        - slot_free({slot})
+        - slot_base({slot}, cucumber)
+  PlaceHerbCheese:
+    description: PlaceHerbCheese for {variant}; follow the observed canape recipe
+      and menu plate.
+    completion: Released at the correct recipe layer with measured support on the
+      menu plate.
+    skill:
+      motion: canape
+      backends:
+      - dedicated
+      catalogue:
+        source: canape
+        order: 0
+        slot: 2
+        variants:
+        - canape_1
+        - canape_2
+        - canape_3
+        - canape_4
+        - canape_5
+        - canape_6
+        - canape_7
+        - canape_8
+        - canape_9
+    settle:
+      seconds: 2.0
+      predicates:
+      - base_on_menu_plate
+      - base_in_slot
+      - topping_in_slot
+    pre:
+    - own_set({actor}, {item})
+    - source_available({item})
+    - released({item})
+    - next_layer({slot}, herb_cheese)
+    - needs_topping({slot}, herb_cheese)
+    - base_in_slot({target}, {slot})
+    success:
+    - released({item})
+    - topping_in_slot({item}, {slot})
+    recovery: canape_transfer
+    phases:
+      place:
+        requires:
+        - next_layer({slot}, herb_cheese)
+        - needs_topping({slot}, herb_cheese)
+        - base_in_slot({target}, {slot})
+  PlaceFeta:
+    description: PlaceFeta for {variant}; follow the observed canape recipe and menu
+      plate.
+    completion: Released at the correct recipe layer with measured support on the
+      menu plate.
+    skill:
+      motion: canape
+      backends:
+      - dedicated
+      catalogue:
+        source: canape
+        order: 0
+        slot: 3
+        variants:
+        - canape_1
+        - canape_2
+        - canape_3
+        - canape_4
+        - canape_5
+        - canape_6
+        - canape_7
+        - canape_8
+        - canape_9
+    settle:
+      seconds: 2.0
+      predicates:
+      - base_on_menu_plate
+      - base_in_slot
+      - topping_in_slot
+    pre:
+    - own_set({actor}, {item})
+    - source_available({item})
+    - released({item})
+    - next_layer({slot}, feta)
+    - needs_topping({slot}, feta)
+    - base_in_slot({target}, {slot})
+    success:
+    - released({item})
+    - topping_in_slot({item}, {slot})
+    recovery: canape_transfer
+    phases:
+      place:
+        requires:
+        - next_layer({slot}, feta)
+        - needs_topping({slot}, feta)
+        - base_in_slot({target}, {slot})
+  PlaceSalmon:
+    description: PlaceSalmon for {variant}; follow the observed canape recipe and
+      menu plate.
+    completion: Released at the correct recipe layer with measured support on the
+      menu plate.
+    skill:
+      motion: canape
+      backends:
+      - dedicated
+      catalogue:
+        source: canape
+        order: 0
+        slot: 4
+        variants:
+        - canape_1
+        - canape_2
+        - canape_3
+        - canape_4
+        - canape_5
+        - canape_6
+        - canape_7
+        - canape_8
+        - canape_9
+    settle:
+      seconds: 2.0
+      predicates:
+      - base_on_menu_plate
+      - base_in_slot
+      - topping_in_slot
+    pre:
+    - own_set({actor}, {item})
+    - source_available({item})
+    - released({item})
+    - next_layer({slot}, salmon)
+    - needs_topping({slot}, salmon)
+    - base_in_slot({target}, {slot})
+    success:
+    - released({item})
+    - topping_in_slot({item}, {slot})
+    recovery: canape_transfer
+    phases:
+      place:
+        requires:
+        - next_layer({slot}, salmon)
+        - needs_topping({slot}, salmon)
+        - base_in_slot({target}, {slot})
+  PlaceShrimp:
+    description: PlaceShrimp for {variant}; follow the observed canape recipe and
+      menu plate.
+    completion: Released at the correct recipe layer with measured support on the
+      menu plate.
+    skill:
+      motion: canape
+      backends:
+      - dedicated
+      catalogue:
+        source: canape
+        order: 0
+        slot: 5
+        variants:
+        - canape_1
+        - canape_2
+        - canape_3
+        - canape_4
+        - canape_5
+        - canape_6
+        - canape_7
+        - canape_8
+        - canape_9
+    settle:
+      seconds: 2.0
+      predicates:
+      - base_on_menu_plate
+      - base_in_slot
+      - topping_in_slot
+    pre:
+    - own_set({actor}, {item})
+    - source_available({item})
+    - released({item})
+    - next_layer({slot}, shrimp)
+    - needs_topping({slot}, shrimp)
+    - base_in_slot({target}, {slot})
+    success:
+    - released({item})
+    - topping_in_slot({item}, {slot})
+    recovery: canape_transfer
+    phases:
+      place:
+        requires:
+        - next_layer({slot}, shrimp)
+        - needs_topping({slot}, shrimp)
+        - base_in_slot({target}, {slot})
+  PlaceCaperberry:
+    description: PlaceCaperberry for {variant}; follow the observed canape recipe
+      and menu plate.
+    completion: Released at the correct recipe layer with measured support on the
+      menu plate.
+    skill:
+      motion: canape
+      backends:
+      - dedicated
+      catalogue:
+        source: canape
+        order: 0
+        slot: 6
+        variants:
+        - canape_1
+        - canape_2
+        - canape_3
+        - canape_4
+        - canape_5
+        - canape_6
+        - canape_7
+        - canape_8
+        - canape_9
+    settle:
+      seconds: 2.0
+      predicates:
+      - base_on_menu_plate
+      - base_in_slot
+      - topping_in_slot
+    pre:
+    - own_set({actor}, {item})
+    - source_available({item})
+    - released({item})
+    - next_layer({slot}, caperberry)
+    - needs_topping({slot}, caperberry)
+    - base_in_slot({target}, {slot})
+    success:
+    - released({item})
+    - topping_in_slot({item}, {slot})
+    recovery: canape_transfer
+    phases:
+      place:
+        requires:
+        - next_layer({slot}, caperberry)
+        - needs_topping({slot}, caperberry)
+        - base_in_slot({target}, {slot})
+  PlaceLemon:
+    description: PlaceLemon for {variant}; follow the observed canape recipe and menu
+      plate.
+    completion: Released at the correct recipe layer with measured support on the
+      menu plate.
+    skill:
+      motion: canape
+      backends:
+      - dedicated
+      catalogue:
+        source: canape
+        order: 0
+        slot: 7
+        variants:
+        - canape_1
+        - canape_2
+        - canape_3
+        - canape_4
+        - canape_5
+        - canape_6
+        - canape_7
+        - canape_8
+        - canape_9
+    settle:
+      seconds: 2.0
+      predicates:
+      - base_on_menu_plate
+      - base_in_slot
+      - topping_in_slot
+    pre:
+    - own_set({actor}, {item})
+    - source_available({item})
+    - released({item})
+    - next_layer({slot}, lemon)
+    - needs_topping({slot}, lemon)
+    - base_in_slot({target}, {slot})
+    success:
+    - released({item})
+    - topping_in_slot({item}, {slot})
+    recovery: canape_transfer
+    phases:
+      place:
+        requires:
+        - next_layer({slot}, lemon)
+        - needs_topping({slot}, lemon)
+        - base_in_slot({target}, {slot})
+  PlaceCheese:
+    description: PlaceCheese for {variant}; follow the observed canape recipe and
+      menu plate.
+    completion: Released at the correct recipe layer with measured support on the
+      menu plate.
+    skill:
+      motion: canape
+      backends:
+      - dedicated
+      catalogue:
+        source: canape
+        order: 0
+        slot: 8
+        variants:
+        - canape_1
+        - canape_2
+        - canape_3
+        - canape_4
+        - canape_5
+        - canape_6
+        - canape_7
+        - canape_8
+        - canape_9
+    settle:
+      seconds: 2.0
+      predicates:
+      - base_on_menu_plate
+      - base_in_slot
+      - topping_in_slot
+    pre:
+    - own_set({actor}, {item})
+    - source_available({item})
+    - released({item})
+    - next_layer({slot}, cheese)
+    - needs_topping({slot}, cheese)
+    - base_in_slot({target}, {slot})
+    success:
+    - released({item})
+    - topping_in_slot({item}, {slot})
+    recovery: canape_transfer
+    phases:
+      place:
+        requires:
+        - next_layer({slot}, cheese)
+        - needs_topping({slot}, cheese)
+        - base_in_slot({target}, {slot})
+  PlaceHam:
+    description: PlaceHam for {variant}; follow the observed canape recipe and menu
+      plate.
+    completion: Released at the correct recipe layer with measured support on the
+      menu plate.
+    skill:
+      motion: canape
+      backends:
+      - dedicated
+      catalogue:
+        source: canape
+        order: 0
+        slot: 9
+        variants:
+        - canape_1
+        - canape_2
+        - canape_3
+        - canape_4
+        - canape_5
+        - canape_6
+        - canape_7
+        - canape_8
+        - canape_9
+    settle:
+      seconds: 2.0
+      predicates:
+      - base_on_menu_plate
+      - base_in_slot
+      - topping_in_slot
+    pre:
+    - own_set({actor}, {item})
+    - source_available({item})
+    - released({item})
+    - next_layer({slot}, ham)
+    - needs_topping({slot}, ham)
+    - base_in_slot({target}, {slot})
+    success:
+    - released({item})
+    - topping_in_slot({item}, {slot})
+    recovery: canape_transfer
+    phases:
+      place:
+        requires:
+        - next_layer({slot}, ham)
+        - needs_topping({slot}, ham)
+        - base_in_slot({target}, {slot})
+  PlaceOlive:
+    description: PlaceOlive for {variant}; follow the observed canape recipe and menu
+      plate.
+    completion: Released at the correct recipe layer with measured support on the
+      menu plate.
+    skill:
+      motion: canape
+      backends:
+      - dedicated
+      catalogue:
+        source: canape
+        order: 0
+        slot: 10
+        variants:
+        - canape_1
+        - canape_2
+        - canape_3
+        - canape_4
+        - canape_5
+        - canape_6
+        - canape_7
+        - canape_8
+        - canape_9
+    settle:
+      seconds: 2.0
+      predicates:
+      - base_on_menu_plate
+      - base_in_slot
+      - topping_in_slot
+    pre:
+    - own_set({actor}, {item})
+    - source_available({item})
+    - released({item})
+    - next_layer({slot}, olive)
+    - needs_topping({slot}, olive)
+    - base_in_slot({target}, {slot})
+    success:
+    - released({item})
+    - topping_in_slot({item}, {slot})
+    recovery: canape_transfer
+    phases:
+      place:
+        requires:
+        - next_layer({slot}, olive)
+        - needs_topping({slot}, olive)
+        - base_in_slot({target}, {slot})
+recovery_profiles:
+  canape_transfer:
+    strategy: motion
+    max_attempts: 2
+    active_time_s: 90.0
+    max_clearances: 0
+    effect_predicates:
+    - released
+    - base_on_menu_plate
+    - base_in_slot
+    - topping_in_slot

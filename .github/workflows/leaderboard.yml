@@ -1,0 +1,47 @@
+name: Leaderboard entries
+
+on:
+  pull_request:
+    paths:
+      - "leaderboard/**"
+      - "cooke/submission/leaderboard.py"
+      - "scripts/run/cooke_submission.py"
+      - ".github/workflows/leaderboard.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "leaderboard/**"
+      - "cooke/submission/leaderboard.py"
+      - "scripts/run/cooke_submission.py"
+      - ".github/workflows/leaderboard.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  entries:
+    name: Check the entry files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Check the entry files (no network, no secrets)
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          AUTHOR_ASSOCIATION: ${{ github.event.pull_request.author_association }}
+        run: |
+          args=()
+          if [ -n "${BASE_SHA}" ]; then
+            args+=(--base "${BASE_SHA}")
+            case "${AUTHOR_ASSOCIATION}" in
+              OWNER|MEMBER) args+=(--organiser) ;;
+            esac
+          fi
+          PYTHONPATH="${PWD}" python scripts/run/cooke_submission.py check-entries "${args[@]}"

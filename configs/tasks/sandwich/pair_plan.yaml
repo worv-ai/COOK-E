@@ -1,0 +1,45 @@
+version: 1
+description: Two-person Sandwich reference with an ordered plan and scheduled plate access.
+notes:
+  why_not_his_file: The far actor supplies the bottom slice. The recipe requires Swiss, two pickles, then tomato.
+  rack: 'Both reach into the bread rack at 0 s and the far person waits 2.5 s for the near one. Here the near person (actor
+    0) starts 2.5 s later (earliest_s): nobody waits, and the far person''s toast, the bottom, is ready first.'
+  roles: 'Actor 1 (far side): bottom toast, both pickles, tomato. Actor 0 (near side): Swiss, ketchup, top toast. Each of
+    these the engine-only references already ran with that actor. The far person lays the bottom slice on the empty plate
+    without trouble.'
+  order_on_the_plate: bottom, Swiss, pickle, ketchup (a sauce may go on at any time after the bottom bread), pickle, tomato,
+    top.
+  timing: 'An ''after'' offset is how far into a task its predecessor must have ended. The near person reaches for the Swiss
+    only when the bottom toast''s job has ended (offset 0): with both at once, his hand at the bowls and the far person''s
+    arm over the plate held each other and one had to draw back (a probe at 62.3 s; with the far person''s slice still coming
+    down, another probe ended in a give-up). From then on the next person picks his piece while the last one places: no
+    hold in the measured run.'
+  durations: Measured solo skills and two-person timings. Heating starts when the lever action ends and stops when the slice
+    is ready.
+  authority: The plan only orders and times the starts. The State Engine admits every start and every placement; the shared-space
+    guard stays authoritative.
+tasks:
+  - {"id": "load_0", "duration_s": 7.3, "skill": "ToastBread_brown", "actors": ["0"], "earliest_s": 2.5, "resources": {"toaster_0": [0, 7.3]}}
+  - {"id": "lever_0", "duration_s": 2.7, "skill": "PressToasterLever", "actors": ["0"], "after": {"load_0": 0}, "resources": {"toaster_0": [0, 2.7]}}
+  - {"id": "heat_0", "duration_s": 9.9, "after": {"lever_0": 0}}
+  - {"id": "load_1", "duration_s": 7.2, "skill": "ToastBread_brown", "actors": ["1"], "resources": {"toaster_1": [0, 7.2]}}
+  - {"id": "lever_1", "duration_s": 3.4, "skill": "PressToasterLever", "actors": ["1"], "after": {"load_1": 0}, "resources": {"toaster_1": [0, 3.4]}}
+  - {"id": "heat_1", "duration_s": 9.9, "after": {"lever_1": 0}}
+  - {"id": "bottom", "duration_s": 7.0, "skill": "TakeToastOut", "actors": ["1"], "after": {"heat_1": 0}, "resources": {"assembly": [2.3, 6.2]}, "role": "bottom"}
+  - {"id": "swiss_1", "duration_s": 6.4, "skill": "PlaceCheese_swiss", "actors": ["0"], "after": {"bottom": 0}, "resources": {"assembly": [3.6, 5.3]}}
+  - {"id": "pickle_1", "duration_s": 6.6, "skill": "PlaceFilling_pickle", "actors": ["1"], "after": {"bottom": 0, "swiss_1": 3.7}, "resources": {"assembly": [3.7, 5.5]}}
+  - {"id": "ketchup_1", "duration_s": 10.6, "skill": "SqueezeSauce_ketchup", "actors": ["0"], "after": {"swiss_1": 0, "pickle_1": 4.0}, "resources": {"assembly": [4.0, 6.5]}}
+  - {"id": "pickle_2", "duration_s": 6.7, "skill": "PlaceFilling_pickle", "actors": ["1"], "after": {"pickle_1": 0, "ketchup_1": 6.7}, "resources": {"assembly": [3.7, 5.5]}}
+  - {"id": "tomato_1", "duration_s": 6.3, "skill": "PlaceFilling_tomato", "actors": ["1"], "after": {"pickle_2": 0}, "resources": {"assembly": [3.8, 5.7]}}
+  - {"id": "top", "duration_s": 6.6, "skill": "TakeToastOut", "actors": ["0"], "after": {"heat_0": 0, "ketchup_1": 0, "tomato_1": 3.3}, "resources": {"assembly": [2.7, 5.6]}, "role": "top"}
+profile:
+  bread: brown
+  toast: light
+  cheese: swiss
+  sauces:
+  - ketchup
+  fillings:
+    pickle: 2
+    tomato: 1
+  preparation:
+    tomato: sliced

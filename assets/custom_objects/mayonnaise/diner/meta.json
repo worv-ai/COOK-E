@@ -1,0 +1,17 @@
+{
+ "id": "custom/mayonnaise/diner",
+ "names": [
+  "mayonnaise bottle",
+  "mayonnaise squeeze bottle",
+  "condiment bottle"
+ ],
+ "kind": "diner",
+ "mass": 0.11,
+ "spout": "top centre",
+ "size_m": [
+  0.059,
+  0.059,
+  0.22
+ ],
+ "made_by": "scripts/tools/make_sandwich_condiments.py"
+}

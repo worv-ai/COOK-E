@@ -1,0 +1,11 @@
+{
+ "id": "custom/canape/sauce_bowl_1",
+ "source": "Extracted from the Canapé compiled scene configs/tasks/canape/scene/scene.xml; source_sha256 is the scene_sha256 of the captured copy recorded in configs/tasks/canape/score.json.",
+ "source_sha256": "af781c776076c86eeabdfe6ba6e390ebd1f51b49789100c205f5a8b2a4efbb65",
+ "note": "Baked as-is from the compiled scene (geometry, mesh scales, the contact prism bed and food floor, materials). The scene loader re-applies its own collision contact defaults and mass normalisation.",
+ "files": {
+  "mesh/bowl.obj": "bowl.obj"
+ },
+ "scene_root_inertial": null,
+ "root_geoms_wrapped": false
+}

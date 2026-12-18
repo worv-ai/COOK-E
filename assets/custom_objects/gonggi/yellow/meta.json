@@ -1,0 +1,17 @@
+{
+ "id": "custom/gonggi/yellow",
+ "names": [
+  "crumb",
+  "bread crumb",
+  "yellow gonggi stone"
+ ],
+ "stands_for": "crumb",
+ "colour": "yellow",
+ "mass": 0.0045,
+ "size_m": [
+  0.0157,
+  0.017,
+  0.0154
+ ],
+ "made_by": "scripts/tools/make_cleanup_props.py"
+}

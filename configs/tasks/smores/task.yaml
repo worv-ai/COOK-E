@@ -1,0 +1,13 @@
+version: 1
+task:
+  family: smores
+  scene: configs/tasks/smores/scene.yaml
+  recipe: configs/tasks/smores/engine/task.yaml
+  smores:
+    top_cracker: false
+  scene_overlay: grill_rim
+  cracker_variant: round
+  scene_layout: ingredient_mats
+simulation_s: 222.74
+human:
+  prompt: configs/tasks/smores/prompts/human.yaml

@@ -1,0 +1,15 @@
+{
+ "id": "custom/egg_slice/slice",
+ "names": [
+  "egg slice",
+  "boiled egg slice",
+  "sliced egg"
+ ],
+ "mass": 0.006,
+ "size_m": [
+  0.038,
+  0.03,
+  0.005
+ ],
+ "made_by": "scripts/tools/make_sandwich_condiments.py"
+}

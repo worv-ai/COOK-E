@@ -1,0 +1,6 @@
+{
+ "id": "custom/cutting_board/board_13_real",
+ "variant_of": "cutting_board/cutting_board_13",
+ "colours_from": "a photo of the real table",
+ "made_by": "scripts/tools/make_cleanup_props.py"
+}

@@ -1,0 +1,56 @@
+atomics:
+  PickSkewer:
+    id: 'PickSkewer_{k}'
+    ground: [skewer]
+    pre: [holds_no_skewer, 'empty_at_home({skewer})', no_piece_in_hand]
+    success: ['holds({item})', 'level({item})', 'in_front({item})', nothing_knocked]
+  TakeOffTop:
+    id: 'TakeOffTop_{k}'
+    ground: [skewer]
+    pre: ['holds({skewer})', 'loaded({skewer})']
+    success: ['released({item})', 'off_stick({item})', 'on_board({item})', 'rest_kept({skewer})', nothing_knocked]
+  ServeSkewer:
+    id: 'ServeSkewer_{k}'
+    ground: [skewer]
+    pre: ['holds({skewer})']
+    success: ['released({item})', 'on_plate({item})', 'pieces_kept({item})', nothing_knocked]
+  HandSkewerToRobot:
+    id: 'HandSkewerToRobot_{k}'
+    ground: [skewer]
+    pre: ['holds({skewer})']
+    success: ['released({item})', 'robot_holds_skewer({item})', 'pieces_kept({item})', nothing_knocked]
+  TakePieceFromSaucer:
+    id: 'TakePieceFromSaucer_{k}'
+    ground: [skewer]
+    pre: ['holds({skewer})', saucer_piece, free_hand]
+    success: ['released({item})', 'pierced({item}, {skewer})', 'added_at_tip({item}, {skewer})', nothing_knocked]
+  SkewerPiece:
+    id: 'SkewerPiece_{fruit}_{k}'
+    ground: [skewer, fruit]
+    pre: ['holds({skewer})', free_hand, 'in_bowl({fruit})']
+    success: ['released({item})', 'pierced({item}, {skewer})', 'added_at_tip({item}, {skewer})', nothing_knocked]
+  TakeSkewerFromRobot:
+    id: TakeSkewerFromRobot
+    ground: []
+    pre: [holds_no_skewer, robot_offers_skewer]
+    why: {holds_no_skewer: you already hold a skewer}
+    success: ['holds({item})', 'level({item})', 'in_front({item})', 'robot_let_go({item})', 'pieces_kept({item})',
+              nothing_knocked]
+  PutPieceOnSaucer:
+    id: 'PutPieceOnSaucer_{fruit}'
+    ground: [fruit]
+    pre: [has_saucer, saucer_empty, 'in_bowl({fruit})', free_hand, no_piece_in_hand]
+    why: {free_hand: no free hand, no_piece_in_hand: no free hand}
+    success: ['released({item})', 'on_saucer({item})', 'still({item})', nothing_knocked]
+  HandPieceToRobot:
+    id: 'HandPieceToRobot_{fruit}'
+    ground: [fruit]
+    schedule: false
+    pre: [picking_hand_free, 'in_bowl({fruit})']
+    success: ['released({item})', 'robot_holds_piece({item})', nothing_knocked]
+  TakePieceFromRobot:
+    id: 'TakePieceFromRobot_{fruit}'
+    ground: [fruit]
+    schedule: false
+    pre: ['robot_offers_piece({fruit})', picking_hand_free]
+    success: ['released({item})', 'on_board({item})', 'robot_let_go({item})', nothing_knocked]

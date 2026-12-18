@@ -1,0 +1,33 @@
+room:
+  floor:
+    - {name: floor, type: floor, size: [2.25, 2.15, 0.02], pos: [0, 0.45, 0]}
+  walls:
+    - {name: human_rear_wall, type: wall, size: [2.25, 1.05, 0.02], pos: [0, 2.6, 1.05]}
+    - {name: robot_rear_wall, type: wall, wall_side: front, size: [2.25, 1.05, 0.02], pos: [0, -1.7, 1.05]}
+    - {name: left_wall, type: wall, wall_side: left, size: [2.15, 1.05, 0.02], pos: [-2.25, 0.45, 1.05]}
+island:
+  worktops:
+    - name: preparation_counter
+      type: counter
+      pos: [0.02, -0.18, 0.475]
+      size: [1.16, 1.12, 0.95]
+      top_thickness: 0.05
+      hollow: [true, true]
+      overhang: 0
+      island_only: true
+
+hri:
+  id: 71
+  name: Continuous rectangular dual-YAM station1160x1120, preparation1160x820 mm
+  description: Rectangular white continuous core, NO protruding mount wings. Preparation and mount width1160. Full station
+    depth1120mm; preparation depth820mm; added100mm empty Robot-to-dish space unchanged. Original main/frame seam is physically
+    filled. Both Robot mounts fit inside the rectangle, subject to native footprint audit. All props, Human and Robot base
+    poses unchanged from the +10cm trial.
+  dimensions_note: 'Kitchen frame: preparation y[-.44,.38], original seam bridge[-.45,-.44], mount y[-.74,-.45]. One1160-wide
+    rectangular core spans1120. Both outboard wings removed; core geometry/top height .95/thickness .05 unchanged. Robot
+    rig/base kitchen y-.55, GR1 bases X1.13; no second translation. Human/compiler approach identical to layout070.'
+  robot_base_pose: [0.0, -0.55, 0.95, 1.5707963267948966]
+  robot_rig_pose: [0.0, -0.55, 0.95, 1.5707963267948966]
+  robot_rig_stand: false
+  human_pose: [0.0, 0.83, 0, -3.141592653589793]
+  zones: []

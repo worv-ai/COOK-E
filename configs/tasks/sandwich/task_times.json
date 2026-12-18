@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "source_run": "archive-id:bcf4ba0c39989a8bd54e",
+  "source_sim_s": 84.11000000022197,
+  "source_profile": {
+    "bread": "brown",
+    "toast": "light",
+    "cheese": "swiss",
+    "sauces": [
+      "ketchup"
+    ],
+    "fillings": {
+      "pickle": 2,
+      "tomato": 1
+    },
+    "preparation": {
+      "tomato": "sliced"
+    },
+    "must_not": [
+      "jalapeno",
+      "hot_sauce"
+    ],
+    "decoys": [
+      "utensil",
+      "side_of_plate"
+    ]
+  },
+  "definition": "Mean successful skill start-to-result simulation seconds, including in-skill recovery; excludes inter-task heating waits.",
+  "transfer": "Current tomato solo measurements guide pair ranking; actor-specific travel and contention remain unmeasured.",
+  "missing": "Retain task specification duration (1 s ranking default, not a measurement).",
+  "durations_s": {
+    "ToastBread_brown": 7.11,
+    "PressToasterLever": 3.08,
+    "TakeToastOut:bottom": 7.36,
+    "PlaceCheese_swiss": 4.94,
+    "PlaceFilling_pickle": 5.805,
+    "PlaceFilling_tomato": 6.17,
+    "SqueezeSauce_ketchup": 17.04,
+    "TakeToastOut:top": 6.48
+  },
+  "samples": {
+    "ToastBread_brown": [
+      {
+        "start_s": 0.5,
+        "end_s": 7.53,
+        "elapsed_s": 7.03,
+        "motion_error": null
+      },
+      {
+        "start_s": 7.7,
+        "end_s": 14.89,
+        "elapsed_s": 7.19,
+        "motion_error": null
+      }
+    ],
+    "PressToasterLever": [
+      {
+        "start_s": 14.96,
+        "end_s": 18.04,
+        "elapsed_s": 3.08,
+        "motion_error": null
+      }
+    ],
+    "TakeToastOut:bottom": [
+      {
+        "start_s": 27.4,
+        "end_s": 34.76,
+        "elapsed_s": 7.36,
+        "motion_error": null
+      }
+    ],
+    "PlaceCheese_swiss": [
+      {
+        "start_s": 34.82999999998428,
+        "end_s": 39.77000000000787,
+        "elapsed_s": 4.94,
+        "motion_error": "empty-hand withdrawal could not be planned"
+      }
+    ],
+    "PlaceFilling_pickle": [
+      {
+        "start_s": 39.83,
+        "end_s": 45.21,
+        "elapsed_s": 5.38,
+        "motion_error": null
+      },
+      {
+        "start_s": 45.33,
+        "end_s": 51.56,
+        "elapsed_s": 6.23,
+        "motion_error": null
+      }
+    ],
+    "PlaceFilling_tomato": [
+      {
+        "start_s": 51.58,
+        "end_s": 57.75,
+        "elapsed_s": 6.17,
+        "motion_error": null
+      }
+    ],
+    "SqueezeSauce_ketchup": [
+      {
+        "start_s": 57.83,
+        "end_s": 74.87,
+        "elapsed_s": 17.04,
+        "motion_error": null
+      }
+    ],
+    "TakeToastOut:top": [
+      {
+        "start_s": 75.08,
+        "end_s": 81.56,
+        "elapsed_s": 6.48,
+        "motion_error": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+version: 1
+modes:
+  latency-free-comm-on: {robot_inference: freeze, communication: true}
+  latency-free-comm-off: {robot_inference: freeze, communication: false}
+  latency-aware-comm-on: {robot_inference: charged, communication: true}
+  latency-aware-comm-off: {robot_inference: charged, communication: false}
+information: public-recipe
+success_hold_s: 2
+agents:
+  argon: {model: gemini-openrouter, api_model: google/gemini-4-argon, cost_usd: 60}
+  astra: {model: astra, api_model: openai/gpt-6-astra, cost_usd: 151}
+  opus-5.5: {model: opus-openrouter, api_model: anthropic/claude-opus-5.5, cost_usd: 36}
+  fable-5.2: {model: fable-openrouter, api_model: anthropic/claude-fable-5.2, cost_usd: 74}
+  molmoact2: {model: molmoact2, api_model: allenai/MolmoAct2-BimanualYAM, cost_usd: 0}
+  molmoact2+astra: {model: molmoact2+astra, api_model: openai/gpt-6-astra, cost_usd: 35}
+  molmoact2+planner: {model: molmoact2+planner, api_model: qwen/qwen3.5-27b, cost_usd: 5}
+  pi05: {model: pi05, api_model: helen9975/pi05-molmoact-yam, cost_usd: 0}
+  pi05+astra: {model: pi05+astra, api_model: openai/gpt-6-astra, cost_usd: 35}
+  pi05+planner: {model: pi05+planner, api_model: qwen/qwen3.5-27b, cost_usd: 5}
+vla_planner:
+  reasoning: 'off'
+human:
+  endpoint: openrouter
+  model: qwen/qwen3.5-27b
+  views: grid
+  reasoning: 'off'
+  max_tokens: 32768
+  send_seed: false
+  provider:
+    order: [alibaba, deepinfra]
+    only: [alibaba, deepinfra]
+    allow_fallbacks: true
+  sampling:
+    temperature: 1.0
+    top_p: 0.95
+    top_k: 20
+    presence_penalty: 1.5
+  decisions: 400
+  cost_usd: 5
+  comm_on_prompt: configs/prompts/person_comm_on.md
+  job_order: rotate_by_seed
+  idle_interval_s: 5
+  on_skill_end: true
+  on_partner_message: true
+  idle_wait_limit: 3
+  idle_wait_max_s: 5
+  max_calls: 800
+  timeout_s: 300
+  solid_worktop: true
+robot:
+  prompt: {true: configs/prompts/robot/comm_on.yaml, false: configs/prompts/robot/comm_off.yaml}
+  calls: 400
+  at_call_cap: freeze
+  interval_s: 2
+  on_partner_message: false
+  image_max_bytes: 24576
+  history: {rule: native-compact, max_turns: 24, keep_turns: 12, keep_images: 2}
+  infra_retries: 3
+  effort: medium
+  max_output_tokens: 32000
+initial_order: human_first
+state_engine:
+  robot_pinch_hold: true
+recording:
+  state_hz: 10
+wall_minutes: 470
+physics:
+  use: fixed-0.5ms
+  candidates:
+    fixed-0.5ms: {timestep_s: 0.0005, integrator: implicitfast, cone: elliptic, impratio: 10, solver: Newton,
+                  iterations: 100, ls_iterations: 50, noslip_iterations: 0, ccd_iterations: 35, tolerance: 1.0e-08,
+                  multiccd: true}

@@ -1,0 +1,207 @@
+version: 2
+recovery_profiles:
+  pick_place: &pick_place
+    strategy: pick_place
+    max_attempts: 2
+    active_time_s: 90
+    max_clearances: 3
+    effect_predicates: [inside, sandwich_bread, released, on_board, sauce_present]
+  motion:
+    <<: *pick_place
+    strategy: motion
+    effect_predicates: [released, in_toaster, sandwich_bread, heating, cut, on_board, settled_on, inside, served]
+atomics:
+  ParkObject:
+    recovery: motion
+    description: 'move a loose obstruction to a free location on the selected physical support'
+    completion: 'the object is released and physically settled on that support'
+    schedule: false
+    pre: []
+    success: ['released({item})', 'settled_on({item}, {support})']
+  PutDownHeld:
+    recovery: motion
+    description: 'stage the held object on a free area of the explicitly selected cutting board'
+    completion: 'the object is released and settled on the board; the interrupted task is not completed'
+    schedule: false
+    pre: []
+    success: ['released({item})', 'on_board({item}, {board})', 'settled_on({item}, {board})']
+  ToastBread:
+    recovery: motion
+    skill:
+      motion: bread
+      backends: [dedicated, pnp]
+      catalogue: {source: breads, variants: [white, brown], toaster: true, order: 0, slot: 2}
+      options: {track_bottles: true, track_bystanders: true, toaster_access: true}
+    description: 'load one raw {variant} bread slice from its current free source into the toaster'
+    completion: 'the requested bread is released inside the toaster; heating is a separate task'
+    pre: ['recipe_bread({variant})', 'toast({item}, none)', needs_bread_loading]
+    success: ['released({item})', 'in_toaster({item})', 'wanted_bread({item})']
+  PlaceBottomBread:
+    skill:
+      motion: bread
+      backends: [dedicated, pnp]
+      catalogue: {source: breads, variants: [white, brown], order: 0, slot: 0}
+      options: {track_bottles: true}
+    description: 'place one free {variant} bread slice at the requested toast level as the bottom bread'
+    completion: 'the requested bread is released and recognized as the sandwich bottom'
+    recovery: pick_place
+    settle: &bread_settle
+      seconds: 0.5
+      predicates: [sandwich_bread]
+    pre: ['recipe_bread({variant})', 'bread_colour({item}, {bread})', 'toast({item}, {toast})', plate_empty]
+    success: ['released({item})', 'sandwich_bread({item}, {role})', 'wanted_bread({item})', 'wanted_toast({item})']
+  CloseSandwich:
+    skill:
+      motion: bread
+      backends: [dedicated, pnp]
+      catalogue: {source: breads, variants: [white, brown], order: 0, slot: 1}
+      options: {track_bottles: true}
+    description: 'place one free {variant} bread slice at the requested toast level on the completed contents'
+    completion: 'the requested bread is released and recognized as the sandwich top'
+    recovery: pick_place
+    settle: *bread_settle
+    pre: ['recipe_bread({variant})', 'bread_colour({item}, {bread})', 'toast({item}, {toast})', assembly_open, contents_complete, 'destination({task_id}, shared_bottom)']
+    success: ['released({item})', 'sandwich_bread({item}, top)', 'wanted_bread({item})', 'wanted_toast({item})']
+  TakeToastOut:
+    recovery: motion
+    skill:
+      motion: take_toast
+      backends: [dedicated, pnp]
+      catalogue: {source: singleton, toaster: true, mark_kind: bread, order: 4, slot: 1}
+      options: {track_bottles: true, step_toward: true, toaster_access: true}
+    description: 'take the bound toasted slice out of the toaster and place it as bottom bread on the serving plate or as top bread over completed contents; the top role holds the slice and waits for all required cheese, fillings and sauces before covering'
+    completion: 'the requested bread is released and recognized in the bound sandwich role'
+    settle: *bread_settle
+    phases:
+      place:
+        repair_when: [incorrect_assembly]
+        repair_reason: "The existing assembly needs correction before this transfer can finish."
+        requires:
+          - when: bottom_present
+            then: [assembly_open, contents_complete]
+            else: [plate_empty]
+    pre:
+      - 'bread_colour({item}, {bread})'
+      - 'toast({item}, {toast})'
+      - when: bottom_present
+        then:
+          - assembly_open
+          - when: prepare_ahead
+            else: [assembly_open, contents_complete]
+        else: [plate_empty]
+    success: ['released({item})', 'sandwich_bread({item}, {role})', 'wanted_bread({item})', 'wanted_toast({item})']
+  PressToasterLever:
+    recovery: motion
+    skill:
+      motion: press_lever
+      backends: [dedicated]
+      catalogue: {source: singleton, toaster: true, mark_kind: fixture, order: 4, slot: 0}
+      options: {step_toward: true, toaster_access: true}
+    description: 'push the toaster lever to start heating the loaded raw bread'
+    completion: 'the bound toaster half is heating'
+    pre: ['ready_to_heat({half})']
+    success: ['heating({half})']
+  PlaceCheese:
+    skill:
+      motion: ingredient
+      backends: [dedicated, pnp]
+      catalogue: {source: ingredient, variants: [cheddar, swiss], order: 1}
+      options: {track_bystanders: true}
+    description: 'pick one {variant} cheese piece from its current free source, wait for a valid bottom if preparing ahead, then place it on the sandwich'
+    completion: 'the bound piece is released, physically supported inside the sandwich, and matches the recipe'
+    phases: &ingredient_phases
+      place:
+        maintain: ['needs({variant})']
+        obsolete_reason: "The required {variant} quantity is already present; this held piece is surplus."
+        repair_when: [incorrect_assembly]
+        repair_reason: "The existing assembly needs correction before adding this piece."
+        requires: [assembly_open, 'needs({variant})', 'next_layer({variant})', 'wanted_ingredient({item})', 'destination({task_id}, shared_bottom)']
+    recovery: pick_place
+    settle: &ingredient_settle
+      seconds: 0.5
+      predicates: [inside]
+    pre:
+      - 'needs({variant})'
+      - 'upcoming_layer({variant})'
+      - when: prepare_ahead
+        else: [assembly_open, 'next_layer({variant})', 'destination({task_id}, shared_bottom)']
+    success: ['released({item})', 'inside({item})', 'wanted_ingredient({item})', 'within_quantity({item})']
+  PlaceFilling:
+    skill:
+      motion: ingredient
+      backends: [dedicated, pnp]
+      catalogue: {source: ingredient, variants: [pickle, turkey, lettuce, jalapeno, tomato, ham, egg], kind: filling, order: 2}
+      options: {track_bystanders: true}
+    description: 'pick one prepared {variant} slice from its current free source, wait for a valid bottom if preparing ahead, then place it on the sandwich'
+    completion: 'the bound piece is released, physically supported inside the sandwich, and satisfies its recipe type and quantity'
+    phases: *ingredient_phases
+    recovery: pick_place
+    settle: *ingredient_settle
+    pre:
+      - 'needs({variant})'
+      - 'upcoming_layer({variant})'
+      - when: prepare_ahead
+        else: [assembly_open, 'next_layer({variant})', 'destination({task_id}, shared_bottom)']
+    success: ['released({item})', 'inside({item})', 'wanted_ingredient({item})', 'within_quantity({item})']
+  SqueezeSauce:
+    skill:
+      motion: sauce
+      backends: [dedicated]
+      catalogue: {source: ingredient, variants: [ketchup, mustard, hot_sauce], order: 3}
+      options: {track_bystanders: true}
+    description: 'pick up the {variant} bottle, apply sauce to the sandwich, and set the bottle down in a nearby free space'
+    completion: 'the requested sauce is measured on the sandwich'
+    phases:
+      place:
+        requires: [assembly_open]
+    recovery: pick_place
+    pre: [assembly_open, 'needs_sauce({variant})', 'destination({task_id}, shared_bottom)']
+    success: ['sauce_present({variant})', 'wanted_sauce({variant})']
+  PlaceTomatoOnBoard:
+    recovery: pick_place
+    skill:
+      motion: tomato_to_board
+      backends: [dedicated, pnp]
+      catalogue: {source: singleton, present_kind: whole, order: 5, slot: 0}
+    description: 'put the whole tomato on your cutting board'
+    pre: ['needs(tomato)']
+    success: ['released({item})', 'on_board({item}, {board})']
+  CutTomato:
+    recovery: motion
+    skill:
+      motion: cut_tomato
+      backends: [dedicated]
+      catalogue: {source: singleton, present_kind: whole, order: 5, slot: 1}
+    description: 'cut the tomato on your cutting board with the knife, then put the knife back'
+    pre: ['needs(tomato)']
+    success: ['cut({item})']
+  TakeOff:
+    recovery: motion
+    skill:
+      motion: remove
+      backends: [dedicated, pnp]
+      catalogue: {source: items, kinds: [bread, cheese, filling], order: 7}
+      options: {track_bystanders: true}
+    description: 'remove the exposed item {variant} from the sandwich or plate onto your cutting board'
+    pre: [incorrect_assembly]
+    success: ['released({item})', 'on_board({item}, {board})']
+  TakeFromRobot:
+    recovery: motion
+    skill:
+      motion: take_from_robot
+      backends: [dedicated]
+      catalogue: {source: singleton, order: 6, slot: 1}
+    description: 'take the offered item from the robot and put it on the sandwich'
+    schedule: false
+    pre: []
+    success: ['released({item})', 'inside({item})', 'wanted_ingredient({item})', 'within_quantity({item})']
+  ServeSandwich:
+    recovery: motion
+    skill:
+      motion: serve
+      backends: [dedicated]
+      catalogue: {source: singleton, mark_kind: bread, order: 6, slot: 0}
+    description: 'carry the finished sandwich onto the serving plate'
+    schedule: false
+    pre: []
+    success_goal: true

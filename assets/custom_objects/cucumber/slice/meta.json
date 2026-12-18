@@ -1,0 +1,13 @@
+{
+ "id": "custom/cucumber/slice",
+ "names": [
+  "cucumber slice"
+ ],
+ "mass": 0.006,
+ "size_m": [
+  0.034,
+  0.034,
+  0.004
+ ],
+ "made_by": "scripts/tools/make_sandwich_condiments.py"
+}

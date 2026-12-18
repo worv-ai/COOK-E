@@ -1,0 +1,37 @@
+{
+  "schema": "smores-ingredient-mat/3",
+  "candidate_id": "ingredient-mats",
+  "units": "m",
+  "intent": "the earlier mat layout with the Robot large mat moved +3 cm Y so its rows match the Human mat rows (Y -.205/-.080/+.045, pitch 12.5 cm). Target: 3 s'mores, each = bottom cracker + chocolate + toasted marshmallow (no top cracker step). Human and Robot each get 3 round crackers + 3 chocolates on one large 39x19.5 cm taupe mat. Human marshmallow stock pushed toward the Robot so the whole 40 cm rods are inside the table. Robot small chocolate mat removed.",
+  "naming_note": "Food body names are inherited from the source scene (e.g. *_cracker_top_01). In this candidate every cracker is a bottom cracker; the names are legacy identifiers, not a top-cracker step.",
+  "table_xy_m": [[0.20,-0.56],[1.32,0.60]],
+  "real_physical_table_cm": [110,70],
+  "unapplied_candidate": {"table_cm":[140,110],"robot_back_cm":10,"applied":false},
+  "source_xml": "archive-id:f9b1c509dafaa728da39",
+  "source_xml_sha256": "152c67f21082ebe1ef5dd3bfb1edba57437f0475bf946535bed2ec050651e1f5",
+  "source_candidate": "human-stock-left-v2 (layout-config d0fb2a78e9e65053fd4037eebaa292c7bc0096066c0f05d114a8d913b5644534)",
+  "heater": {"model":"Party grill rim (photo-based provisional model, recalled relative heights; rack seating unverified; no heat source)","body":"prop_grill","changed":false},
+  "mats": [
+    {"body":"mat_human_large","side":"human","kind":"large","center_xy_m":[0.2975,-0.080],"size_xy_m":[0.195,0.390],"yaw_rad":0},
+    {"body":"mat_robot_large","side":"robot","kind":"large","center_xy_m":[0.9025,-0.080],"size_xy_m":[0.195,0.390],"yaw_rad":0}
+  ],
+  "removed_bodies": ["mat_robot_small"],
+  "foods": [
+    {"body":"prop_cracker_bottom_01","side":"human","kind":"cracker","xy_m":[0.345,-0.205],"quat":[1,0,0,0],"closing_axis":"Y","support_body":"mat_human_large"},
+    {"body":"prop_cracker_top_01","side":"human","kind":"cracker","xy_m":[0.345,-0.080],"quat":[1,0,0,0],"closing_axis":"Y","support_body":"mat_human_large"},
+    {"body":"prop_cracker_bottom_02","side":"human","kind":"cracker","xy_m":[0.345,0.045],"quat":[1,0,0,0],"closing_axis":"Y","support_body":"mat_human_large"},
+    {"body":"prop_chocolate_01","side":"human","kind":"chocolate","xy_m":[0.250,-0.205],"quat":[1,0,0,0],"closing_axis":"Y","support_body":"mat_human_large"},
+    {"body":"prop_chocolate_02","side":"human","kind":"chocolate","xy_m":[0.250,-0.080],"quat":[1,0,0,0],"closing_axis":"Y","support_body":"mat_human_large"},
+    {"body":"prop_chocolate_03","side":"human","kind":"chocolate","xy_m":[0.250,0.045],"quat":[1,0,0,0],"closing_axis":"Y","support_body":"mat_human_large"},
+    {"body":"prop_robot_cracker_bottom_01","side":"robot","kind":"cracker","xy_m":[0.855,-0.205],"quat":[1,0,0,0],"closing_axis":"Y","support_body":"mat_robot_large"},
+    {"body":"prop_robot_cracker_top_01","side":"robot","kind":"cracker","xy_m":[0.855,-0.080],"quat":[1,0,0,0],"closing_axis":"Y","support_body":"mat_robot_large"},
+    {"body":"prop_robot_cracker_bottom_02","side":"robot","kind":"cracker","xy_m":[0.855,0.045],"quat":[1,0,0,0],"closing_axis":"Y","support_body":"mat_robot_large"},
+    {"body":"prop_robot_chocolate_01","side":"robot","kind":"chocolate","xy_m":[0.950,-0.205],"quat":[1,0,0,0],"closing_axis":"Y","support_body":"mat_robot_large"},
+    {"body":"prop_robot_chocolate_02","side":"robot","kind":"chocolate","xy_m":[0.950,-0.080],"quat":[1,0,0,0],"closing_axis":"Y","support_body":"mat_robot_large"},
+    {"body":"prop_robot_chocolate_03","side":"robot","kind":"chocolate","xy_m":[0.950,0.045],"quat":[1,0,0,0],"closing_axis":"Y","support_body":"mat_robot_large"}
+  ],
+  "human_stock": {"board_body":"prop_human_supply_board","original_center_xy_m":[0.560,-0.400],"source_center_xy_m":[0.250,-0.420],"new_center_xy_m":[0.405,-0.420],"delta_from_source_xyz_m":[0.155,0,0],"delta_from_original_xy_m":[-0.155,-0.020],"board_world_size_xy_m":[0.090,0.275],"lanes":["01","02","04"],"whole_rod_unreachable_claim":false,"requirement":"whole physical rod (shaft+tip+handle capsules) inside table X>=0.20"},
+  "robot_stock": {"unchanged":true,"board_center_xy_m":[0.704,0.310]},
+  "assembly": {"board_center_xy_m":[0.600,-0.050],"empty_initially":true,"target_lanes_y_m":[-0.1475,-0.050,0.0475],"rod_length_m":0.400,"smores_total":3,"smore_recipe":["bottom_cracker","chocolate","toasted_marshmallow"],"top_cracker":false},
+  "physics_policy": {"food_free":true,"gravity":true,"contact_enabled":true,"no_food_weld":true,"no_ownership_ban":true,"robot_ik_or_pick_success":false,"mat_profile_friction_unmeasured":true}
+}

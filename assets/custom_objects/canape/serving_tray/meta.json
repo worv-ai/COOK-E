@@ -1,0 +1,16 @@
+{
+ "id": "custom/canape/serving_tray",
+ "source": "Extracted from an earlier compiled Canapé development scene (not shipped); source_sha256 identifies its bytes.",
+ "source_sha256": "4d147dea6b3ee58a4713d658f2f40d70c849386ccc794d4ae08bba594a3c930c",
+ "note": "Baked as-is from the compiled scene (geometry, mesh scales, materials). The scene loader re-applies its own collision contact defaults and mass normalisation.",
+ "files": {
+  "mesh/visual_0.obj": "visual_0.obj",
+  "mesh/visual_1.obj": "visual_1.obj",
+  "mesh/visual_2.obj": "visual_2.obj",
+  "mesh/visual_3.obj": "visual_3.obj",
+  "mesh/visual_4.obj": "visual_4.obj",
+  "visual/walnut.png": "walnut.png"
+ },
+ "scene_root_inertial": null,
+ "root_geoms_wrapped": false
+}

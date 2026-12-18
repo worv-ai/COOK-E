@@ -1,0 +1,26 @@
+{
+ "id": "custom/sauce_bowl/shallow_10cm",
+ "names": [
+  "shallow sauce dish",
+  "dip dish",
+  "stainless steel saucer"
+ ],
+ "kind": "shallow",
+ "rim_diameter_m": 0.1,
+ "depth_m": 0.02,
+ "base_diameter_m": 0.066,
+ "length_with_handle_m": null,
+ "mass": 0.045,
+ "size_m": [
+  0.1,
+  0.1,
+  0.02
+ ],
+ "interior": {
+  "floor_z": -0.00918,
+  "top_z": 0.00798,
+  "floor_r": 0.0282,
+  "top_r": 0.04717
+ },
+ "made_by": "scripts/tools/make_sauce_bowls.py"
+}

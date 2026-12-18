@@ -1,0 +1,7 @@
+version: 1
+task:
+  scene: configs/tasks/cleanup/scene.yaml
+  recipe: configs/tasks/cleanup/engine/task.yaml
+limits:
+  simulation_s: 900
+  wall_minutes: 660

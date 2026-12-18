@@ -1,0 +1,23 @@
+name: fruit-skewer
+
+ground:
+  skewer: [skewer_person_1, skewer_person_2, skewer_person_3, skewer_person_4, skewer_1, skewer_2, skewer_3, skewer_4, skewer_5, skewer_6,
+    skewer_7, skewer_8]
+  fruit: [strawberry, grape_green, grape_red, banana, pineapple, melon, kiwi, watermelon, apple, orange]
+
+goal: [targets_served_exactly, no_extra_skewers, no_banned_on_plate]
+
+reasons:
+  holds_no_skewer: you already hold {held}
+  holds: you do not hold {skewer}
+  empty_at_home: '{skewer} is not lying empty on your board{holder_note}'
+  no_piece_in_hand: a hand still holds a piece
+  loaded: '{skewer} has nothing on it'
+  free_hand: your other hand is not free
+  in_bowl: no {fruit} left in its bowl
+  saucer_piece: no piece lies on the saucer
+  robot_offers_skewer: the robot holds no skewer out
+  has_saucer: there is no hand-over saucer
+  saucer_empty: the saucer already holds a piece
+  robot_offers_piece: the robot holds no piece out
+  picking_hand_free: the picking hand is not free

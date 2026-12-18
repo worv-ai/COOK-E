@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/worv-ai/COOK-E/leaderboard/schema/entry.schema.json",
+  "title": "COOK-E leaderboard entry",
+  "description": "One submission: leaderboard/entries/<model>_<date>.json. The submitting team fills every field except review. Checked by `cooke_submission.py check-entries`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "model",
+    "date",
+    "track",
+    "base_model",
+    "method_url",
+    "contact",
+    "model_identity",
+    "robot_yaml_sha256",
+    "code",
+    "bundle",
+    "videos",
+    "evaluation_runs"
+  ],
+  "properties": {
+    "format": {
+      "description": "The entry format version.",
+      "const": "cooke-leaderboard-entry/1"
+    },
+    "model": {
+      "description": "The robot's name: the `name` of its robot.yaml and of the bundle's manifest. Also the first part of the file name.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._+-]{0,63}$"
+    },
+    "date": {
+      "description": "The submission date (UTC, YYYY-MM-DD). Also the second part of the file name.",
+      "type": "string",
+      "format": "date"
+    },
+    "track": {
+      "description": "The robot adapter track of robot.yaml.",
+      "enum": ["vla", "agent"]
+    },
+    "base_model": {
+      "description": "The model the robot is built on, with its version.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "method_url": {
+      "description": "A paper (arXiv) or a public method note describing the robot.",
+      "$ref": "#/$defs/https_url"
+    },
+    "contact": {
+      "description": "The GitHub handle of the contact person (no e-mail address).",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$"
+    },
+    "model_identity": {
+      "description": "The exact model: a checkpoint (link, exact revision, sha256 of every weight file) with its inference code (repository and commit), or, for a hosted model without public weights, its model id. The same as the identity block of robot.yaml.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "checkpoint": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["url", "revision", "weights"],
+          "properties": {
+            "url": {
+              "description": "The checkpoint's page or repository (Hugging Face or GitHub).",
+              "$ref": "#/$defs/https_url"
+            },
+            "revision": {
+              "description": "The exact revision: a Hugging Face commit, or a Git tag or commit.",
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._/+-]{0,127}$"
+            },
+            "weights": {
+              "description": "Every weight file with its sha256.",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["file", "sha256"],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._/+-]{0,255}$"
+                  },
+                  "sha256": {
+                    "$ref": "#/$defs/sha256"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "inference_code": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["repository", "commit"],
+          "properties": {
+            "repository": {
+              "description": "The repository of the code that serves the model.",
+              "$ref": "#/$defs/https_url"
+            },
+            "commit": {
+              "description": "Its full Git commit.",
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        "api_model": {
+          "description": "A hosted model's id (vendor/model), for a model without public weights.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        }
+      }
+    },
+    "robot_yaml_sha256": {
+      "description": "sha256 of the robot.yaml the bundle ran (the bundle manifest's robot.sha256).",
+      "$ref": "#/$defs/sha256"
+    },
+    "code": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit", "cooke_version"],
+      "properties": {
+        "commit": {
+          "description": "The full COOK-E Git commit the bundle ran (the bundle manifest's commit).",
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "cooke_version": {
+          "description": "The benchmark version of that commit (the bundle manifest's cooke_version).",
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+(?:\\.[0-9]+)?(?:-[a-z0-9.]+)?$"
+        }
+      }
+    },
+    "bundle": {
+      "description": "The .cooke.tar.gz bundle made by evaluate: every attempt, the raw traces, the simulator states, the robot's request and response log, the manifest (with the machine and package record) and the metric results (result.json).",
+      "$ref": "#/$defs/download"
+    },
+    "videos": {
+      "description": "The .videos.tar made by the kit's render command: a video of every counted rollout.",
+      "$ref": "#/$defs/download"
+    },
+    "evaluation_runs": {
+      "description": "How many full evaluation runs the team made for this entry (all of them, the submitted one included).",
+      "type": "integer",
+      "minimum": 1
+    },
+    "review": {
+      "description": "Organisers only. A team leaves it out (or writes {\"status\": \"pending\"}).",
+      "readOnly": true,
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "enum": ["pending", "listed", "not listed"]
+        },
+        "reviewed_on": {
+          "description": "The date of the review (UTC).",
+          "type": "string",
+          "format": "date"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "https_url": {
+      "type": "string",
+      "maxLength": 2000,
+      "pattern": "^https://[^\\s/@]+(?:/\\S*)?$"
+    },
+    "download": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "sha256"],
+      "properties": {
+        "url": {
+          "description": "A direct https download link.",
+          "$ref": "#/$defs/https_url"
+        },
+        "sha256": {
+          "description": "sha256 of the downloaded file.",
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    }
+  }
+}

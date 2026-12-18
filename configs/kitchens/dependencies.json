@@ -1,0 +1,10 @@
+{
+  "robocasa": {
+    "url": "https://github.com/robocasa/robocasa.git",
+    "commit": "4f8a2980def75a55dff96b990745b83540425f09"
+  },
+  "mujoco_menagerie": {
+    "url": "https://github.com/google-deepmind/mujoco_menagerie.git",
+    "commit": "e4049d0a3bfd58d2a3081614e6777d4007e3f86a"
+  }
+}

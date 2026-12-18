@@ -1,0 +1,22 @@
+{
+ "names": [
+  "dustpan",
+  "dust pan"
+ ],
+ "mass": 0.12,
+ "grasp": "the handle",
+ "open_edge": "-x",
+ "scoop": [
+  -0.055,
+  0.052,
+  -0.062,
+  0.062
+ ],
+ "id": "custom/dustpan/compact",
+ "size_m": [
+  0.18,
+  0.13,
+  0.036
+ ],
+ "made_by": "scripts/tools/make_cleanup_props.py"
+}

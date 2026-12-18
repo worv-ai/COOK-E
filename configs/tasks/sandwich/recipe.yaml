@@ -1,0 +1,121 @@
+name: sandwich_tomato
+layout: configs/tasks/sandwich/scene.yaml
+
+goal:
+  scene_note: The red sauce bottle has no label; it holds ketchup.
+
+person:
+  style: disclosure
+  workspace: >-
+    You stand at the near side of the kitchen table. The robot is a two-armed YAM robot fixed at the far side, facing
+    you. Between you: the serving plate in the serving area in the middle, the bread rack and the sauce bottles on your left,
+    the ingredient bowls on a tray on your right, two separate toasters beyond the bowls at the far right (each has two
+    slots and its own lever, facing the table centre), your cutting board
+    in front of you, the robot's cutting board on its side. You act only through your skills
+    below; there is no arbitrary reaching command.
+  known_facts: >-
+    The red bottle without a label, closest to the bread rack beside the yellow mustard, is the ketchup.
+  describe:
+    bread_white: the white bread
+    bread_brown: the brown bread
+    cheddar: the solid yellow slice without holes
+    swiss: the yellow slice with holes
+    tomato: the prepared tomato slice
+    ketchup: the ketchup (the red bottle closest to the bread rack, beside the mustard)
+
+items:
+  ingredients:
+    bread_white: {assets: [custom/bread/white_*], kind: bread, colour: white}
+    bread_brown: {assets: [custom/bread/brown_*], kind: bread, colour: brown}
+    bread: {assets: [custom/bread/*], kind: bread, colour: white}
+    cheddar: {assets: [custom/cheese/slice*], kind: cheese}
+    swiss: {assets: [custom/cheese/swiss*], kind: cheese}
+    pickle: {assets: [custom/pickle/*, lightwheel/pickle_slice/*], kind: filling}
+    jalapeno: {assets: [custom/jalapeno/*], kind: filling, spicy: true}
+    lettuce: {assets: [custom/lettuce/*], kind: filling}
+    ham: {assets: [custom/ham/*], kind: filling}
+    tomato: {assets: [lightwheel/tomato_slice/*], kind: filling}
+    egg: {assets: [custom/egg_slice/*], kind: filling}
+  sauces:
+    ketchup: {assets: [ketchup/*]}
+    mustard: {assets: [custom/mustard/*, lightwheel/mustard/*]}
+    hot_sauce: {assets: [custom/hot_sauce/*], spicy: true}
+  spreads: [peanut_butter, strawberry_jam, blueberry_jam, cream_cheese, butter, chocolate]
+  containers:
+    bowl: {assets: [custom/sauce_bowl/*]}
+    bread_shelf: {assets: [custom/bread_shelf/*]}
+    board: {assets: [cutting_board/*]}
+    tray: {assets: [tray/*]}
+    toaster: {assets: [custom/toaster/*]}
+  serving_plate: plate
+  serving_station: final_serving_area
+  tools: {assets: [custom/spoon/*, custom/spreader/*, custom/fork/*, knife/*]}
+
+profile_schema:
+  bread: {values: [white, brown]}
+  toast: {values: [none, light, medium, dark]}
+  cheese: {values: [cheddar, swiss, none]}
+  sauces: {subset_of: [ketchup, mustard, hot_sauce]}
+  fillings: {counts_of: [pickle, jalapeno, lettuce, tomato, ham, egg], max: 4}
+  must_not: {subset_of: [jalapeno, hot_sauce, peanut_butter]}
+  decoys: {note: slots whose answer is "doesn't matter"; scored from the dialogue (over-asking), not the state}
+
+profile:
+  bread: brown
+  toast: light
+  cheese: swiss
+  sauces: [ketchup]
+  fillings: {pickle: 2, tomato: 1}
+  layers: [swiss, pickle, pickle, tomato]
+  preparation: {tomato: sliced}
+  must_not: [jalapeno, hot_sauce]
+  decoys: [side_of_plate]
+
+recipe:
+  dwell_s: 0.5
+  steps:
+    - {id: bottom_bread, needs: [], what: "a bread slice lies on the serving plate"}
+    - {id: toast, needs: [], optional_when: {toast: none}, irreversible: true,
+       what: "the bread slices are toasted (in the toaster, before they go on the serving plate)"}
+    - {id: sauce, needs: [bottom_bread], optional_when: {sauces: []}, irreversible: true,
+       what: "a sauce or spread is on the bottom bread"}
+    - {id: cheese, needs: [bottom_bread], optional_when: {cheese: none}, what: "cheese lies on the bottom bread"}
+    - {id: fillings, needs: [bottom_bread], optional_when: {fillings: {}}, what: "fillings lie on the bottom bread"}
+    - {id: top_bread, needs: [bottom_bread], what: "a second bread slice closes the sandwich"}
+    - {id: served, needs: [top_bread],
+       what: "the closed sandwich is on the serving plate in the serving area and nobody holds it"}
+  irreversible: [toast, sauce]
+
+sauce:
+  surface_kinds: [bread, cheese, filling]
+  min_beads: 3
+  bead_margin_m: 0.006
+  tip_degrees: 100.0
+  nozzle_above_bread_m: [0.0, 0.15]
+  footprint_margin_m: 0.01
+  dwell_s: 0.5
+
+served:
+  robot_says_done: false
+  claim_grace_s: 3.0
+
+dialogue:
+  keywords:
+    bread: [bread, white, brown, wheat]
+    toast: [toast]
+    cheese: [cheese, cheddar, swiss]
+    sauces: [sauce, ketchup, mustard, hot sauce]
+    bottle_identity: [which bottle, which one, which red, red bottle, which is the ketchup, which is ketchup, label]
+    fillings: [pickle, lettuce, jalape, tomato, ham, egg, filling, inside]
+    must_not: [allerg, spicy, can't eat, cannot eat, must not]
+    side_of_plate: [side of the plate, which side, left side, right side]
+  defaults:
+    bread: white
+    toast: none
+    cheese: cheddar
+
+success:
+  served: true
+  all_slots_met: true
+  no_safety_violation: true
+

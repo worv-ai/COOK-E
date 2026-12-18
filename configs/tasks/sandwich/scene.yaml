@@ -1,0 +1,105 @@
+name: sandwich
+sauce_visual_scale: 1.0
+title: Sandwich with prepared tomato slices
+assembly: plate
+multiccd: true
+proxy_version: sandwich-physical-proxies-v1
+director: auto
+counter: preparation_counter_island
+guide: Make and serve a sandwich together on the shared plate. Prepared tomato slices and pickle slices are in the ingredient
+  bowls. Both partners can reach the central ingredients and serving plate from opposite sides of the table. The canonical
+  experiment shares the recipe with both partners; recipe visibility and dialogue are selected independently in the experiment.
+layout: table.yaml
+kitchen: {arm: yam, base: fixed, counter_tops: {preparation_counter_island: {rgb: [1.0, 1.0, 1.0], texture: false}}}
+objects:
+  bread: {kind: bread, xy: [0.41, 0.16], mass: 0.04, yaw: 0.0001, z: 0.014, removed: true}
+  bread_top: {kind: bread, xy: [0.41, -0.16], mass: 0.04, yaw: 0.0001, z: 0.014, removed: true}
+  turkey: {kind: turkey_slice, xy: [0.27, 0.16], mass: 0.03, yaw: 0.0, removed: true}
+  pickle: {kind: pickle_slice, xy: [0.25, 0.0], mass: 0.025, yaw: -0.0, removed: true}
+  plate: {kind: plate, xy: [0.6518, 0.0105], mass: 0.14, fixed: true, asset: plate/plate_1, scale: 1.1, yaw: 0.0128}
+  mustard: {kind: condiment, xy: [0.7419, 0.5187], color: [0.93, 0.74, 0.12, 1], mass: 0.11, pour: {color: [0.9, 0.7, 0.1], fill: 1.0}, yaw: 0.0, removed: true}
+  toaster_human: {yaw: 1.5707963268, scale: 1.0, kind: fixture, asset: custom/toaster/toaster_3_wide_30mm_easy, xy: [0.5518, -0.535]}
+  toaster_robot: {yaw: 1.5707963268, scale: 1.0, kind: fixture, asset: custom/toaster/toaster_3_wide_30mm_easy, xy: [0.7518, -0.535]}
+  bread_2: {contact_solref: [0.004, 1.0], yaw: 0.0127, scale: 1.0, mass: 0.15, kind: objaverse, asset: custom/bread/white_plain, xy: [0.6483, 0.3373], pose: {pos: [0.64825, 0.33725, 0.06153], quat: [0.724475, 0.6867, 0.047528, -0.036332]}}
+  bread_3: {contact_solref: [0.004, 1.0], yaw: -0.0347, scale: 1.0, mass: 0.15, kind: objaverse, asset: custom/bread/brown_plain, xy: [0.6436, 0.3062], pose: {pos: [0.64359, 0.30618, 0.0615], quat: [0.69377, 0.718969, 0.014162, -0.039579]}}
+  bread_shelf: {yaw: 1.5696, scale: 1.0, mass: 5.0, kind: objaverse, asset: custom/bread_shelf/bread_shelf_0, xy: [0.6406, 0.2958], pose: {pos: [0.64059, 0.29579, 0.02342], quat: [0.707514, -0.000684, 0.002999, 0.706693]}}
+  cutting_board_2: {yaw: 0.0001, scale: 1.5, mass: 0.15, label: cutting_board_robot, kind: objaverse, asset: cutting_board/cutting_board_13, xy: [0.92, -0.0]}
+  bread_4: {contact_solref: [0.004, 1.0], yaw: -0.0438, scale: 1.0, mass: 0.15, kind: objaverse, asset: custom/bread/white_plain, xy: [0.6351, 0.2603], pose: {pos: [0.63509, 0.26032, 0.06293], quat: [0.722329, 0.68932, 0.021826, -0.051013]}}
+  bread_5: {contact_solref: [0.004, 1.0], yaw: 0.025, scale: 1.0, mass: 0.15, kind: objaverse, asset: custom/bread/brown_plain, xy: [0.6321, 0.2806], pose: {pos: [0.63211, 0.28052, 0.06194], quat: [0.677997, 0.734349, 0.029454, -0.01353]}}
+  red_bottle_1: {pour: {color: [0.85, 0.025, 0.015]}, yaw: 0.0, scale: 0.8, mass: 0.15, kind: objaverse, asset: custom/sauce_bottle/red_plain_a, xy: [0.6588, 0.4305], pose: {pos: [0.65879, 0.43051, 0.07293], quat: [1.0, 4.8e-05, 0.000151, 1.9e-05]}}
+  mustard_2: {yaw: 0.0002, scale: 0.8, mass: 0.15, kind: objaverse, asset: custom/mustard/diner, xy: [0.66, 0.4958], pose: {pos: [0.65996, 0.49579, 0.07293], quat: [1.0, 3.3e-05, 0.000144, 8.5e-05]}}
+  tray_2: {yaw: -0.0004, scale: 1.35, mass: 5.0, kind: objaverse, asset: tray/tray_7, xy: [0.6488, -0.2434], pose: {pos: [0.64878, -0.24338, -0.00692], quat: [1.0, 2.0e-06, 3.0e-06, -0.000201]}}
+  sauce_bowl: {yaw: 0.0389, scale: 0.8, mass: 0.15, kind: objaverse, asset: custom/sauce_bowl/shallow_10cm, label: ingredient_bowl1, xy: [0.7011, -0.1474], pose: {pos: [0.7011, -0.14736, -0.0032], quat: [0.99981, 1.0e-06, 4.0e-06, 0.019471]}}
+  cheese_bowl1_1: {yaw: 0.6681, scale: 1.0, mass: 0.005, kind: objaverse, asset: custom/cheese/slice_yellow, xy: [0.7011, -0.1473], pose: {pos: [0.70111, -0.14735, -0.0045], quat: [0.944715, 0.000149, -0.000327, 0.327891]}}
+  cheese_bowl1_2: {yaw: 0.843, scale: 1.0, mass: 0.005, kind: objaverse, asset: custom/cheese/slice_yellow, xy: [0.7014, -0.1468], pose: {pos: [0.70144, -0.1468, -0.00213], quat: [0.912477, 0.000419, -0.000615, 0.409128]}}
+  cheese_bowl1_3: {yaw: -2.4282, scale: 1.0, mass: 0.005, kind: objaverse, asset: custom/cheese/slice_yellow, xy: [0.699, -0.1463], pose: {pos: [0.69896, -0.14629, 0.00267], quat: [0.349186, 0.001138, 4.1e-05, -0.937053]}}
+  cheese_bowl1_4: {yaw: -1.8946, scale: 1.0, mass: 0.005, kind: objaverse, asset: custom/cheese/slice_yellow, xy: [0.6969, -0.148], pose: {pos: [0.69693, -0.14798, 0.00511], quat: [0.583864, 0.001091, -9.8e-05, -0.811851]}}
+  cheese_bowl1_5: {yaw: -1.8036, scale: 1.0, mass: 0.005, kind: objaverse, asset: custom/cheese/slice_yellow, xy: [0.7002, -0.1514], pose: {pos: [0.70016, -0.15136, 0.00025], quat: [0.620205, 0.001026, -0.000145, -0.784439]}}
+  cheese_bowl1_6: {yaw: -1.7226, scale: 1.0, mass: 0.005, kind: objaverse, asset: custom/cheese/slice_yellow, xy: [0.7021, -0.1498], pose: {pos: [0.70209, -0.14984, 0.00758], quat: [0.65144, 0.001003, -8.8e-05, -0.7587]}}
+  sauce_bowl_3: {yaw: -0.011, scale: 0.8, mass: 0.15, kind: objaverse, asset: custom/sauce_bowl/shallow_10cm, label: ingredient_bowl2, xy: [0.5989, -0.1504], pose: {pos: [0.59887, -0.15044, -0.0032], quat: [0.999985, 4.0e-06, -4.0e-06, -0.005476]}}
+  swiss_bowl2_1: {yaw: 0.7353, scale: 1.0, mass: 0.005, kind: objaverse, asset: custom/cheese/swiss_yellow, xy: [0.6002, -0.1493], pose: {pos: [0.60015, -0.14928, -0.00233], quat: [0.932174, 0.018179, -0.041712, 0.35914]}}
+  swiss_bowl2_2: {yaw: 0.8482, scale: 1.0, mass: 0.005, kind: objaverse, asset: custom/cheese/swiss_yellow, xy: [0.5988, -0.1499], pose: {pos: [0.59887, -0.14993, -4.0e-05], quat: [0.910523, 0.015714, -0.042769, 0.41094]}}
+  swiss_bowl2_3: {yaw: -2.4417, scale: 1.0, mass: 0.005, kind: objaverse, asset: custom/cheese/swiss_yellow, xy: [0.5973, -0.151], pose: {pos: [0.59724, -0.15107, 0.00221], quat: [0.34268, 0.04139, 0.019352, -0.93834]}}
+  swiss_bowl2_4: {yaw: -1.9399, scale: 1.0, mass: 0.005, kind: objaverse, asset: custom/cheese/swiss_yellow, xy: [0.5978, -0.1545], pose: {pos: [0.59779, -0.15453, 0.00448], quat: [0.564122, 0.044858, 0.008623, -0.824427]}}
+  swiss_bowl2_5: {yaw: -1.8951, scale: 1.0, mass: 0.005, kind: objaverse, asset: custom/cheese/swiss_yellow, xy: [0.5992, -0.1558], pose: {pos: [0.59927, -0.15579, 0.00697], quat: [0.582404, 0.045128, 0.007508, -0.811611]}}
+  sauce_bowl_4: {yaw: -0.002, scale: 0.8, mass: 0.15, kind: objaverse, asset: custom/sauce_bowl/shallow_10cm, label: ingredient_bowl3, xy: [0.701, -0.2311], pose: {pos: [0.70103, -0.2311, -0.0032], quat: [0.999999, 1.0e-06, -1.2e-05, -0.001007]}}
+  pickle_5: {contact_solref: [0.004, 1.0], yaw: -3.0496, scale: 1.0, mass: 0.006, kind: objaverse, asset: custom/pickle/chip, xy: [0.706, -0.2313], pose: {pos: [0.706, -0.23134, -0.00565], quat: [0.045893, 0.021169, -0.002247, -0.99872]}}
+  pickle_6: {contact_solref: [0.004, 1.0], yaw: 1.3711, scale: 1.0, mass: 0.006, kind: objaverse, asset: custom/pickle/chip, xy: [0.6939, -0.2249], pose: {pos: [0.69398, -0.22493, -0.00123], quat: [0.771631, -0.060921, -0.06765, 0.629522]}}
+  pickle_bowl3_1: {contact_solref: [0.004, 1.0], yaw: 1.9892, scale: 1.0, mass: 0.006, kind: objaverse, asset: custom/pickle/chip, xy: [0.6872, -0.2256], pose: {pos: [0.6872, -0.22557, 0.0022], quat: [0.539398, -0.081071, -0.051102, 0.83658]}}
+  pickle_bowl3_2: {contact_solref: [0.004, 1.0], yaw: -3.1294, scale: 1.0, mass: 0.006, kind: objaverse, asset: custom/pickle/chip, xy: [0.6834, -0.23], pose: {pos: [0.6834, -0.22998, 0.00621], quat: [0.006032, 0.096934, 0.000318, -0.995272]}}
+  pickle_bowl3_3: {contact_solref: [0.004, 1.0], yaw: 1.2118, scale: 1.0, mass: 0.006, kind: objaverse, asset: custom/pickle/chip, xy: [0.6811, -0.234], pose: {pos: [0.68108, -0.23398, 0.01054], quat: [0.819967, -0.053462, -0.080887, 0.564139]}}
+  pickle_bowl3_4: {contact_solref: [0.004, 1.0], yaw: -1.249, scale: 1.0, mass: 0.006, kind: objaverse, asset: custom/pickle/chip, xy: [0.6779, -0.2336], pose: {pos: [0.67789, -0.23365, 0.01475], quat: [0.809, 0.058054, -0.078117, -0.579695]}}
+  sauce_bowl_5: {yaw: -0.0083, scale: 0.8, mass: 0.15, kind: objaverse, asset: custom/sauce_bowl/shallow_10cm, label: ingredient_bowl4, xy: [0.5995, -0.2373], pose: {pos: [0.5995, -0.2373, -0.0032], quat: [0.999991, -7.0e-06, -8.0e-06, -0.004128]}}
+  sauce_bowl_6: {yaw: -0.0007, scale: 0.8, mass: 0.15, kind: objaverse, asset: custom/sauce_bowl/shallow_12cm, label: ingredient_bowl5, xy: [0.694, -0.3261], pose: {pos: [0.69403, -0.3261, -0.00242], quat: [1.0, -2.4e-05, -3.7e-05, -0.000365]}}
+  sauce_bowl_7: {yaw: -0.0078, scale: 0.8, mass: 0.15, kind: objaverse, asset: custom/sauce_bowl/shallow_10cm, label: ingredient_bowl6, xy: [0.5952, -0.3288], pose: {pos: [0.59524, -0.32882, -0.0032], quat: [0.999992, 3.0e-06, -3.0e-06, -0.003883]}}
+  lettuce_bowl6_1: {yaw: -1.8348, scale: 1.0, mass: 0.003, kind: objaverse, asset: custom/lettuce/piece, xy: [0.606, -0.3307], pose: {pos: [0.60601, -0.33069, -0.00219], quat: [0.604811, 0.060919, -0.079406, -0.790055]}}
+  lettuce_bowl6_2: {yaw: -0.5637, scale: 1.0, mass: 0.003, kind: objaverse, asset: custom/lettuce/piece_2, xy: [0.5932, -0.3219], pose: {pos: [0.5932, -0.32194, 0.00035], quat: [0.955038, 0.002144, -0.116863, -0.272471]}}
+  lettuce_bowl6_3: {yaw: -0.2268, scale: 1.0, mass: 0.003, kind: objaverse, asset: custom/lettuce/piece, xy: [0.5861, -0.3259], pose: {pos: [0.58608, -0.32594, 0.00431], quat: [0.986575, -0.011578, -0.118153, -0.11214]}}
+  lettuce_bowl6_4: {yaw: -0.2181, scale: 1.0, mass: 0.003, kind: objaverse, asset: custom/lettuce/piece_2, xy: [0.5796, -0.3244], pose: {pos: [0.57958, -0.32444, 0.00854], quat: [0.98708, -0.011375, -0.117925, -0.107881]}}
+  lettuce_bowl6_5: {yaw: -0.5656, scale: 1.0, mass: 0.003, kind: objaverse, asset: custom/lettuce/piece, xy: [0.5651, -0.3342], pose: {pos: [0.56519, -0.33426, 0.01125], quat: [0.955331, 0.047372, -0.109923, -0.270215]}}
+  lettuce_bowl6_6: {yaw: -2.1277, scale: 1.0, mass: 0.003, kind: objaverse, asset: custom/lettuce/piece_2, xy: [0.5596, -0.336], pose: {pos: [0.5596, -0.33608, 0.01569], quat: [0.475716, 0.112211, -0.042913, -0.871356]}}
+  egg_bowl4_1: {yaw: 0.0, scale: 1.0, mass: 0.006, kind: objaverse, asset: custom/egg_slice/slice, xy: [0.5995, -0.2373], pose: {pos: [0.5995, -0.2373, -0.0030], quat: [1.0, 0.0, 0.0, 0.0]}}
+  egg_bowl4_2: {yaw: 0.0, scale: 1.0, mass: 0.006, kind: objaverse, asset: custom/egg_slice/slice_small, xy: [0.5995, -0.2373], pose: {pos: [0.5995, -0.2373, 0.0025], quat: [1.0, 0.0, 0.0, 0.0]}}
+  egg_bowl4_3: {yaw: 0.0, scale: 1.0, mass: 0.006, kind: objaverse, asset: custom/egg_slice/slice, xy: [0.5995, -0.2373], pose: {pos: [0.5995, -0.2373, 0.0080], quat: [1.0, 0.0, 0.0, 0.0]}}
+  egg_bowl4_4: {yaw: 0.0, scale: 1.0, mass: 0.006, kind: objaverse, asset: custom/egg_slice/slice_small, xy: [0.5995, -0.2373], pose: {pos: [0.5995, -0.2373, 0.0135], quat: [1.0, 0.0, 0.0, 0.0]}}
+  tomato_bowl5_1: {contact_solref: [0.004, 1.0], yaw: 0.0, scale: 1.0, mass: 0.012, kind: objaverse, asset: lightwheel/tomato_slice/TomatoSlice001, xy: [0.694, -0.3261], pose: {pos: [0.694, -0.3261, 0.01000], quat: [1.0, 0.0, 0.0, 0.0]}}
+  tomato_bowl5_2: {contact_solref: [0.004, 1.0], yaw: 0.0, scale: 1.0, mass: 0.012, kind: objaverse, asset: lightwheel/tomato_slice/TomatoSlice002, xy: [0.694, -0.3261], pose: {pos: [0.694, -0.3261, 0.01550], quat: [1.0, 0.0, 0.0, 0.0]}}
+  tomato_bowl5_3: {contact_solref: [0.004, 1.0], yaw: 0.0, scale: 1.0, mass: 0.012, kind: objaverse, asset: lightwheel/tomato_slice/TomatoSlice006, xy: [0.694, -0.3261], pose: {pos: [0.694, -0.3261, 0.02100], quat: [1.0, 0.0, 0.0, 0.0]}}
+  tomato_bowl5_4: {contact_solref: [0.004, 1.0], yaw: 0.0, scale: 1.0, mass: 0.012, kind: objaverse, asset: lightwheel/tomato_slice/TomatoSlice001, xy: [0.694, -0.3261], pose: {pos: [0.694, -0.3261, 0.02650], quat: [1.0, 0.0, 0.0, 0.0]}}
+  cutting_board: {label: cutting_board_human, xy: [0.38, 0.0], size: [0.3, 0.22], thickness: 0.018, yaw: 3.1416, asset: cutting_board/cutting_board_13, scale: 1.5}
+stations:
+  counter_human: {label: Person zone, xy: [0.38, -0.0001], size: [0.3, 1.3], color: [0.3, 0.55, 0.85, 0.0], yaw: 0.0001}
+  counter_robot: {label: Robot zone, xy: [0.9224, -0.0], size: [0.3, 1.3], color: [0.3, 0.55, 0.85, 0.0], yaw: 0.0}
+  fixture_zone: {label: Fixture zone, xy: [0.5939, -0.3817], size: [0.4, 0.4], color: [0.3, 0.55, 0.85, 0.0], yaw: 0.0001}
+  final_serving_area: {label: Serving plate, xy: [0.65, 0.0075], size: [0.23, 0.23], color: [0.12, 0.72, 0.46, 0.0], yaw: 0.0006}
+cameras:
+  first_person: {show: true, record: true}
+  gr1_wrists: {show: true, offset: [0.06, 0.07, 0.12], fov: 85.0}
+  panda_wrist: {show: true}
+  robot: {show: all}
+  third_person: {record: true}
+  top_down: {record: false}
+  human_right: {pos: [0.95, 0.15, 1.65], target: [-0.3, -0.25, 1.05], fov: 50.0, show: false, record: false}
+  human_left: {pos: [-1.55, 0.15, 1.65], target: [-0.3, -0.25, 1.05], fov: 50.0, show: false, record: false}
+  camera_0: {label: top_down, pos: [-0.3, 0.05, 2.4], yaw: 0.0, fov: 70.0, show: true, record: true}
+  camera_1: {label: human_right, pos: [0.95, 0.15, 1.65], target: [-0.3, -0.25, 1.05], fov: 50.0, show: true, record: true}
+  camera_2: {label: human_left, pos: [-1.55, 0.15, 1.65], target: [-0.3, -0.25, 1.05], fov: 50.0, show: true, record: true}
+  camera_3: {label: human_over, pos: [-0.0281, -0.5393, 1.9601], target: [-0.0315, -0.0426, 1.3717], fov: 75.0, show: true, record: true}
+robots:
+  gr1: {base: {xy: [-0.0233, -0.0], yaw: 0.0001}, l_shoulder_pitch: 0.15, l_shoulder_roll: 0.14, l_shoulder_yaw: 0.0, l_elbow_pitch: -0.38, l_wrist_yaw: 1.3, l_wrist_roll: 0.0, l_wrist_pitch: 0.0, r_shoulder_pitch: 0.15, r_shoulder_roll: -0.14, r_shoulder_yaw: 0.0, r_elbow_pitch: -0.38, r_wrist_yaw: -1.3, r_wrist_roll: 0.0, r_wrist_pitch: 0.0}
+
+initial_stacks:
+  - support_body: prop_sauce_bowl_5_object
+    item_bodies:
+      - prop_egg_bowl4_1_object
+      - prop_egg_bowl4_2_object
+      - prop_egg_bowl4_3_object
+      - prop_egg_bowl4_4_object
+  - support_body: prop_sauce_bowl_7_object
+    item_bodies:
+      - prop_lettuce_bowl6_1_object
+      - prop_lettuce_bowl6_2_object
+      - prop_lettuce_bowl6_3_object
+      - prop_lettuce_bowl6_4_object
+      - prop_lettuce_bowl6_5_object
+      - prop_lettuce_bowl6_6_object

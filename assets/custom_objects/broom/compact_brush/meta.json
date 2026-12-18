@@ -1,0 +1,25 @@
+{
+ "names": [
+  "hand brush",
+  "brush",
+  "broom"
+ ],
+ "mass": 0.09,
+ "grasp": "the handle",
+ "bristles": {
+  "row_half": 0.045,
+  "thick_half": 0.025,
+  "tip": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "id": "custom/broom/compact_brush",
+ "size_m": [
+  0.16,
+  0.09,
+  0.044
+ ],
+ "made_by": "scripts/tools/make_cleanup_props.py"
+}

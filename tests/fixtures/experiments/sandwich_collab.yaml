@@ -1,0 +1,35 @@
+version: 1
+task:
+  scene: configs/tasks/sandwich/scene.yaml
+  recipe: configs/tasks/sandwich/recipe.yaml
+  information: public-recipe
+agents:
+  human:
+    endpoint: openrouter
+    model: qwen/qwen3.5-9b
+    views: grid
+  robot:
+    model: gemini-openrouter
+    api_model: google/gemini-4-argon
+    prompt: configs/prompts/robot/comm_on.yaml
+schedule:
+  initial:
+    order: human_first
+    gap_s: 0
+  human:
+    idle_interval_s: 5
+    on_skill_end: true
+    on_partner_message: true
+  robot:
+    interval_s: 2
+    on_partner_message: false
+timing:
+  human_inference: freeze
+  robot_inference: freeze
+limits:
+  simulation_s: 300
+  human_decisions: 150
+  robot_calls: 150
+  wall_minutes: 350
+recording:
+  state_hz: 10

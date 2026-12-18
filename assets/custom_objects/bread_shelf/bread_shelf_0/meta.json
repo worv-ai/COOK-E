@@ -1,0 +1,59 @@
+{
+ "id": "custom/bread_shelf/bread_shelf_0",
+ "source": "Assets/Object/RoboDojo/Geometry/bread_shelf/00000",
+ "kind": "Geometry",
+ "license": "RoboDojo asset (HF dataset RoboDojo-Benchmark/RoboDojo); RoboDojo's README: non-commercial research, education and evaluation only",
+ "adapted_from": {
+  "project": "RoboDojo (https://github.com/RoboDojo-Benchmark/RoboDojo), HF dataset RoboDojo-Benchmark/RoboDojo",
+  "item": "Assets/Object/RoboDojo/Geometry/bread_shelf/00000",
+  "former_id": "robodojo/bread_shelf/bread_shelf_0",
+  "note": "Converted to MuJoCo from the RoboDojo dataset for COOK-E (the Sandwich bread shelf, also in the Canapé scene); it stays under RoboDojo's licence (non-commercial research, education and evaluation only; see license and NOTICE)."
+ },
+ "uuid": "5f38d66e-6aa2-45fc-93a0-340082287e1c",
+ "mass": 0.35,
+ "friction": 0.25,
+ "names": [
+  "toast rack",
+  "bread rack",
+  "four-slot toast holder"
+ ],
+ "caption": {
+  "color": [
+   "matte gray",
+   "dark metallic",
+   "slight sheen"
+  ],
+  "material": [
+   "cast metal",
+   "stainless steel look",
+   "heavy-duty metal"
+  ],
+  "size": [
+   "compact",
+   "fits four slices",
+   "tabletop scale"
+  ],
+  "shape": [
+   "U-shaped slots in a row",
+   "flat base with raised dividers",
+   "curved top edges"
+  ],
+  "function": [
+   "holding toasted bread upright",
+   "keeping toast warm and crisp",
+   "serving multiple slices neatly"
+  ]
+ },
+ "stats": {
+  "size_m": [
+   0.1583,
+   0.0835,
+   0.0762
+  ],
+  "source_triangles": 172600,
+  "visual_triangles": 40000,
+  "materials": 1,
+  "textured": true,
+  "collision_hulls": 24
+ }
+}

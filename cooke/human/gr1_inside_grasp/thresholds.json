@@ -1,0 +1,32 @@
+{
+  "status": "frozen",
+  "limits": {
+    "volar_fraction": {
+      "min": 0.5
+    },
+    "inside_fraction": {
+      "min": 0.35
+    },
+    "thumb_patch_gap_m": {
+      "max": 0.012
+    },
+    "best_digit_patch_gap_m": {
+      "max": 0.008
+    },
+    "opposition_margin_m": {
+      "min": 0.002
+    },
+    "opposition_cosine": {
+      "max": -0.3
+    },
+    "palm_penetration_m": {
+      "max": 0.003
+    }
+  },
+  "calibration_ledger_sha256": "400730edcc7ec4e7ab5f3eba66e91b97b400ebeaa22935e07cc63017e69a58e2",
+  "scorer_source_sha256": "d6c52b578193982c8d4bb906d3f5b4105dbc0fe84440bec48ec2cd2b0e2cb861",
+  "no_physics": true,
+  "visual_review_sha256": "320746350667e5c46de55b77e28401cb21b9017dba544fd9be2376c358114eee",
+  "part_annotations_sha256": "15aea1aa241d2baacd7471e854e98aabc218ad5c3270dc9ba96a982739109966",
+  "sha256": "a1ccbd07687b8ca699f5bfce2bd34095bb82667d7f051ba05ab47acf5b56c6ad"
+}

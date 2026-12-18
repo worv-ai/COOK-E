@@ -1,0 +1,20 @@
+# Same as arx_x5.yml with the two I2RT YAM arms of robot/dual_yam.yml (scripts/robodojo/yam_reach_demo.py)
+config_name: yam
+
+config:
+  sim: sim_config
+  scene: default
+  robot: dual_yam
+  camera: camera_config
+
+observation:
+  collect_freq: 25
+  robot:
+    joint_states: true
+    world_ee_state: true
+  vision:
+    approximate_depth: false
+    depth: false
+    intrinsic_matrix: false
+    extrinsic_matrix: false
+    shape: true

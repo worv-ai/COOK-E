@@ -1,0 +1,36 @@
+<mujoco model="broom_iron_brush">
+  <asset>
+    <material name="bristles" specular="0.1" shininess="0.1" reflectance="0.0" rgba="0.96 0.96 0.94 1" />
+    <mesh name="visual_0" file="visual/visual_0.obj" />
+    <material name="head" specular="0.5" shininess="0.6" reflectance="0.02" rgba="0.84 0.85 0.85 1" />
+    <mesh name="visual_1" file="visual/visual_1.obj" />
+    <mesh name="visual_2" file="visual/visual_2.obj" />
+    <mesh name="visual_3" file="visual/visual_3.obj" />
+    <mesh name="visual_4" file="visual/visual_4.obj" />
+  </asset>
+  <default>
+    <default class="region">
+      <geom group="1" conaffinity="0" contype="0" rgba="0 1 0 0" />
+    </default>
+    <default class="collision">
+      <geom group="0" rgba="0.5 0 0 0.5" density="1000.0" />
+    </default>
+  </default>
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom type="mesh" mesh="visual_0" material="bristles" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_1" material="head" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_2" material="head" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_3" material="head" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_4" material="head" contype="0" conaffinity="0" group="1" density="0" />
+        <geom class="region" name="reg_bbox" type="box" pos="0 0 0" size="0.075000 0.032500 0.042500" />
+        <geom class="collision" type="box" size="0.072500 0.030000 0.012500" pos="0.000000 0.000000 -0.030000" />
+        <geom class="collision" type="box" size="0.075000 0.032500 0.005000" pos="0.000000 0.000000 -0.012500" />
+        <geom class="collision" type="box" size="0.007500 0.010000 0.015000" pos="0.042500 0.000000 0.007500" />
+        <geom class="collision" type="box" size="0.007500 0.010000 0.015000" pos="-0.042500 0.000000 0.007500" />
+        <geom class="collision" type="box" size="0.050000 0.010000 0.010000" pos="0.000000 0.000000 0.032500" />
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,3 @@
+version: 1
+extra_files: [human_context.md, human_shared_context.md]
+dialogue_files: [human_dialogue.md]

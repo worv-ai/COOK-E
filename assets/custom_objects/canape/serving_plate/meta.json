@@ -1,0 +1,18 @@
+{
+ "id": "custom/canape/serving_plate",
+ "source": "Extracted from the Canapé compiled scene configs/tasks/canape/scene/scene.xml; source_sha256 is the scene_sha256 of the captured copy recorded in configs/tasks/canape/score.json.",
+ "source_sha256": "af781c776076c86eeabdfe6ba6e390ebd1f51b49789100c205f5a8b2a4efbb65",
+ "note": "Baked as-is from the compiled scene (geometry, mesh scales, the contact prism bed and food floor, materials). The scene loader re-applies its own collision contact defaults and mass normalisation.",
+ "files": {
+  "mesh/plate_visual.obj": "plate_visual.obj"
+ },
+ "scene_root_inertial": [
+  {
+   "pos": "-7.71423148e-12 1.45643993e-12 -0.00397859936",
+   "quat": "0.5 0.5 -0.5 0.5",
+   "mass": "0.140000328",
+   "diaginertia": "0.000657753948 0.000329957946 0.000329957946"
+  }
+ ],
+ "root_geoms_wrapped": true
+}

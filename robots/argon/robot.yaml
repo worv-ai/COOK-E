@@ -1,0 +1,6 @@
+version: 1
+name: argon
+track: agent
+description: The paper's argon agent (configs/benchmark/settings.yaml agents.argon), through OpenRouter (paid).
+agent:
+  settings_agent: argon

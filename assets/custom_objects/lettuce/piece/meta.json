@@ -1,0 +1,15 @@
+{
+ "id": "custom/lettuce/piece",
+ "names": [
+  "lettuce leaf",
+  "torn lettuce",
+  "shredded lettuce"
+ ],
+ "mass": 0.0015,
+ "size_m": [
+  0.0459,
+  0.0316,
+  0.0061
+ ],
+ "made_by": "scripts/tools/make_sandwich_condiments.py"
+}

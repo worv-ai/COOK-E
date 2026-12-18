@@ -1,0 +1,5 @@
+For location descriptions, take your own viewpoint, facing the robot across the table: the overhead heater is on your left, your supply board of loaded skewers is on your right, and the shared assembly board is in the middle. Identify assembly positions along the shared board by counting from the end nearest the overhead heater. Use the offered destination_description when available. If you use left or right in speech, state whose viewpoint you mean; otherwise name visible landmarks such as the heater or the shared board.
+
+While food heats, consider all currently available physical actions against its retrieval deadline. Prepare missing assembly layers when your hands and the offered bindings permit it; do not focus on only one kind of ingredient. Do not claim that you can prepare a base while holding a skewer unless that action is actually offered.
+
+After retrieving a cooked skewer, assemble it when the prepared base is available. If a missing base blocks assembly while your hand is occupied, choose an offered put-down place you can verify. Never discard valid cooked food merely to free a hand.

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "basis": "asset geometry and pretrial normal-color visual review; independent of candidate outcomes",
+  "objects": {
+    "fork": {
+      "semantic_part": "central handle band",
+      "axis_object_local": "y",
+      "part_axis_band_m": [-0.09, -0.06],
+      "full_axis_bounds_m": [-0.105, 0.105],
+      "compiled_collision_geometry_sha256": "2a082a6be121ff010e12ff98d8e53071dc0390c97b15d33a619538dd9117b809",
+      "grasp_source_geometry_sha256": "64bca8072bb1f580f0ec1361e158611622cdb11aeee3a1168031aedf1e61ec78",
+      "sampled_full_axis_bounds_m": [-0.10465664048094624, 0.1050000001315371],
+      "review_status": "root_visual_handle_band_verified_before_trial",
+      "reason": "previous ray-neighborhood patch was on the head/prong neck"
+    }
+  }
+}

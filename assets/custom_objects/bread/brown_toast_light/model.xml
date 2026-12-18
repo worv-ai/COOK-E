@@ -1,0 +1,32 @@
+<mujoco model="bread_0">
+  <asset>
+    <mesh name="visual_0" file="visual/visual_0.obj" />
+    <texture type="2d" name="tex_0" file="visual/texture_0.png" />
+    <material name="mat_0" texture="tex_0" rgba="1 1 1 1" specular="0.3" shininess="0.3" />
+    <mesh name="collision_0" file="collision/collision_0.obj" />
+    <mesh name="collision_1" file="collision/collision_1.obj" />
+    <mesh name="collision_2" file="collision/collision_2.obj" />
+    <mesh name="collision_3" file="collision/collision_3.obj" />
+  </asset>
+  <default>
+    <default class="region">
+      <geom group="1" conaffinity="0" contype="0" rgba="0 1 0 0" />
+    </default>
+    <default class="collision">
+      <geom group="0" rgba="0.5 0 0 0.5" density="1000.0" />
+    </default>
+  </default>
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom type="mesh" mesh="visual_0" material="mat_0" contype="0" conaffinity="0" group="1" density="0" />
+        <geom class="region" name="reg_bbox" type="box" pos="0 0 0" size="0.058474 0.058031 0.005899" />
+        <geom type="mesh" mesh="collision_0" class="collision" />
+        <geom type="mesh" mesh="collision_1" class="collision" />
+        <geom type="mesh" mesh="collision_2" class="collision" />
+        <geom type="mesh" mesh="collision_3" class="collision" />
+        <geom type="box" class="collision" size="0.005622 0.028006 0.041108" pos="-0.014643 0.001967 0.000050" quat="0.709592 0.000488 0.704613 0.000487" />
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

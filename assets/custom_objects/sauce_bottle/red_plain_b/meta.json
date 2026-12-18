@@ -1,0 +1,22 @@
+{
+ "id": "custom/sauce_bottle/red_plain_b",
+ "names": [
+  "red squeeze bottle",
+  "condiment bottle"
+ ],
+ "kind": "diner",
+ "mass": 0.11,
+ "spout": "top centre",
+ "sauce": "hot_sauce",
+ "pour_rgb": [
+  0.72,
+  0.1,
+  0.04
+ ],
+ "size_m": [
+  0.059,
+  0.059,
+  0.22
+ ],
+ "made_by": "scripts/tools/make_sandwich_condiments.py"
+}

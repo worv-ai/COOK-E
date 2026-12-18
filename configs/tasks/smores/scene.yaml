@@ -1,0 +1,226 @@
+name: smores_flat
+schema: smores_scene/1
+kitchen_layout: configs/tasks/smores/kitchen.yaml
+kitchen: {arm: yam, base: fixed}
+conditions: {identical_scene_for_solo_and_collab: true, keep_idle_robot_in_solo: true}
+object_prefix: prop_
+
+counts:
+  target_count: {v: 4, src: authored, ref: "one task, N = 4"}
+  spares_per_side: {v: 0, src: authored, ref: "per side exactly N, no spares"}
+  supply_per_side: {v: 4, src: authored, ref: "4 loaded skewers per side"}
+  rack_slots: {v: 4, src: authored, ref: "FLAT4: 4 rack positions, 70 mm pitch along Y"}
+
+grill:
+  centre_xy_m:        {v: [0.35, 0.31], src: authored, ref: "layout R5BXp35: pushed to the human edge, rear (neck) 8 mm inside the +Y edge 0.58. Was FLAT4 [0.64, 0.43]"}
+  body_wdh_m:         {v: [0.34, 0.425, 0.31], src: product_spec, ref: "product spec table 34 x 42.5 x 31 cm"}
+  mass_kg:            {v: 1.9, src: product_spec, ref: "spec table ~1.9 kg (fixed body, unused)"}
+  head_diameter_m:    {v: 0.234, src: photo_scaled, ref: "structure drawing 630 px / 2.695 px/mm (range 0.22-0.27)"}
+  head_rim_z_m:       {v: 0.228, src: photo_scaled, ref: "structure drawing rim, +-1.3 cm (range 0.215-0.24)"}
+  dome_top_z_m:       {v: 0.294, src: photo_scaled, ref: "structure drawing (range 0.285-0.30)"}
+  top_z_m:            {v: 0.31, src: product_spec, ref: "overall height 310 mm"}
+  knob_box_x_m:       {v: [-0.032, 0.032], src: photo_scaled, ref: "collision = visual knob housing 64 mm wide (device manifest, fascia/head 0.274). Was 96 mm (drawing 260 px)"}
+  knob_box_y_m:       {v: [-0.127, -0.095], src: photo_scaled, ref: "visual housing 32 mm deep, 10 mm ahead of the head rim (device manifest). Was [-0.167, -0.117] (50 mm estimate)"}
+  knob_box_z_m:       {v: [0.222, 0.279], src: photo_scaled, ref: "visual housing 57 mm tall from the drawing housing bottom (device manifest). Was [0.222, 0.285]"}
+  head_yaw_deg:       {v: 0.0, src: authored, ref: "FLAT4: knob faces local -Y as in the photo (the -30 deg swivel of the old layout is removed)"}
+  head_clearance_above_rack_apex_m: {v: 0.127, src: user_measured, ref: "measured ~12.7 cm rack top -> visible shade rim (sim before: rim 11.7, knob housing / dome bottom 11.1 cm)"}
+  knob_dial_collision: {v: {radius_m: 0.016, y_m: [-0.1564, -0.127], z_m: 0.252}, src: photo_scaled, ref: "single rotary dial + grip, 39.4 mm max ahead of the head rim (device manifest: dial/head 0.137)"}
+  neck_diameter_m:    {v: 0.02, src: photo_scaled, ref: "drawing 16 mm, photos ~25 mm"}
+  neck_polyline_yz_m: {v: [[0.115, 0.08], [0.17, 0.10], [0.232, 0.15], [0.252, 0.205], [0.24, 0.255], [0.20, 0.283], [0.14, 0.296], [0.09, 0.298]], src: photo_scaled, ref: "dims.json grill_world.neck (root behind the plate long edge, rear-most y_l 0.252)"}
+  foot_pad_centre_m:  {v: 0.145, src: photo_scaled, ref: "X-shaped 4 feet at 45 deg, drawing front feet +-173 mm"}
+  foot_pad_size_m:    {v: [0.05, 0.04, 0.01], src: photo_scaled, ref: "drawing front foot 135 px ~ 50 mm; thickness estimated"}
+  leg_arch_top_z_m:   {v: 0.072, src: photo_scaled, ref: "drawing (range 0.06-0.085)"}
+  body_diameter_m:    {v: 0.20, src: estimated, ref: "photo 1 chrome ring under the plate"}
+  body_z_m:           {v: [0.03, 0.08], src: estimated, ref: "dims.json grill_world.body"}
+  seat_z_m:           {v: 0.08, src: photo_scaled, ref: "plate sits on the ring without spacer (range 0.07-0.105)"}
+plate:
+  outer_m:            {v: [0.35, 0.198], src: user_measured, ref: "measured"}
+  inner_m:            {v: [0.325, 0.175], src: user_measured, ref: "measured; = heat-zone footprint"}
+  height_m:           {v: 0.02, src: user_measured, ref: "grill pan 35 x 20 x 2 cm (rim top 0.10 above the worktop)"}
+  floor_m:            {v: 0.003, src: estimated, ref: "v1 pan_wall_m"}
+  wall_m:             {v: 0.0015, src: estimated, ref: "sheet; the 12.5 mm outer lip is drawn as a flat flange"}
+rack:
+  length_m:           {v: 0.30, src: user_measured, ref: "measured"}
+  x_span_m:           {v: [-0.15, 0.15], src: authored, ref: "centred on the plate (world x 0.53-0.83)"}
+  notched_face_m:     {v: 0.05, src: user_measured, ref: "measured (fold line -> notch start = plate contact)"}
+  plain_face_m:       {v: 0.034, src: user_measured, ref: "measured"}
+  apex_height_m:      {v: 0.028, src: user_measured, ref: "measured"}
+  sheet_m:            {v: 0.001, src: estimated, ref: "thin stainless"}
+  apex_radius_m:      {v: 0.0008, src: estimated, ref: "bend radius of the fold; rounded contact line for the rods"}
+  outer_foot_y_l_m:   {v: 0.0875, src: derived, ref: "outer foot against the plate inner wall (inner half width 87.5 mm)"}
+  notches:            {v: 6, src: user_measured, ref: "measured; visual only, rods do not use them"}
+skewer:
+  kind:               {v: round_pointed, src: user_measured, ref: "plain round skewer (generator grill_assets.skewer_layout)"}
+  length_m:           {v: 0.40, src: user_measured, ref: "40 cm measured (48 cm = config variant)"}
+  shaft_diameter_m:   {v: 0.003, src: estimated, ref: "~3 mm round bamboo skewer", sensitivity: [0.0025, 0.004]}
+  tip_cone_m:         {v: 0.015, src: estimated, ref: "pointed end, cone ~1.5 cm"}
+  grasp_from_end_m:   {v: 0.035, src: authored, ref: "pinch centre from either end (blunt: grasp, pointed: grasp_tip); 35 mm keeps both hands >= 48 mm outside the lamp head (r 117) on the rack"}
+  marsh_centre_from_rod_centre_m: {v: 0.0, src: user_measured, ref: "marshmallow at the exact centre"}
+  mass_per_length_kg_m: {v: 0.00625, src: estimated, ref: "3 mm bamboo ~0.55-0.9 g/cm3 -> 2.0-3.2 g per 40 cm; 2.5 g / 40 cm, 3.0 g / 48 cm", sensitivity: [0.0045, 0.008]}
+  grip_height_m:      {v: 0.003, src: derived, ref: "round rod: grip height = shaft diameter (no paddle)"}
+  grip_thickness_m:   {v: 0.003, src: derived, ref: "round rod: grip thickness = shaft diameter (no paddle)"}
+  rolling_friction_m: {v: 0.003, src: estimated, ref: "rod <-> rack apex / supply contacts (condim 6), stands in for the faceted bamboo and soft food. Probe: racked rods after 3 s at table tilt 1/3/5 deg: 0 -> 36-68 deg roll (marshmallow flips), 0.2 mm -> same (soft-constraint creep), 1 mm -> 1.5/4.5/7.5 deg, 3 mm -> 0.17/0.5/0.84 deg"}
+  mount_weld_solimp:  {v: [0.99, 0.999, 0.001, 0.5, 2.0], src: authored, ref: "near-rigid skewer-marshmallow preload weld (supply sag 2.55 -> 0.09 deg)"}
+marshmallow:
+  size_m:             {v: [0.055, 0.045, 0.01], src: user_measured, ref: "[along rod, across, thickness], wide face up"}
+  top_end_from_tip_m: {v: 0.1725, src: derived, ref: "centred on the 40 cm rod: (400 - 55) / 2 mm; unused by the round skewer (marsh_centre_from_rod_centre_m rules)"}
+  mass_kg:            {v: 0.0075, src: estimated, ref: "~0.27 g/cm3 x 24.8 cm3"}
+food:
+  cracker_size_xyz_m: {v: [0.045, 0.045, 0.004], src: user_measured, ref: "real cracker 45x45x4 mm"}
+  cracker_mass_kg:    {v: 0.005, src: estimated, ref: "legacy5g retained; mass unmeasured", sensitivity: [0.003, 0.007]}
+  chocolate_size_xyz_m: {v: [0.034, 0.021, 0.007], src: user_measured, ref: "chocolate 34x21x7 mm; authored long axis world X"}
+  chocolate_mass_kg:  {v: 0.004, src: estimated, ref: "legacy4g retained; mass unmeasured", sensitivity: [0.003, 0.008]}
+  cracker_rgba: {v: [0.882353, 0.815686, 0.588235, 1], src: estimated, ref: "real-image-analysis: visual sRGB 225/208/150; uncalibrated", sensitivity: "RGB channels +/-20/255; rendering exploration, not measured error"}
+  cracker_dot_rgba: {v: [0.454902, 0.341176, 0.196078, 1], src: estimated, ref: "real-image-analysis: holes116/87/50", sensitivity: "RGB channels +/-20/255"}
+  chocolate_rgba: {v: [0.305882, 0.203922, 0.168627, 1], src: estimated, ref: "real-image-analysis: visual sRGB 78/52/43; uncalibrated", sensitivity: "RGB channels +/-15/255; rendering exploration"}
+
+layout:
+  table_center_xy_m: [0.61, 0.02]
+  table_size_xy_m: [0.82, 1.16]
+  continuous_worktop:
+    decision: rectangular_10mm_gap
+    shape: rectangle
+    preparation_depth_m: 0.82
+    full_station_depth_m: 1.12
+    added_blank_world_x_m: [0.92, 1.02]
+    original_seam_bridge_world_x_m: [1.02, 1.03]
+    top_thickness_m: 0.05
+    integral_mount_wings: []
+  bands_x_m: {human: [0.20, 0.47], shared: [0.47, 0.70], robot: [0.70, 0.92]}
+  rack_slot_x_m: [0.545, 0.6125, 0.7475, 0.815]
+  rack_centre_free_x_m: null
+  rack_tip_overhang_m: 0.045
+  holder:
+    style: on_table
+    human_x_m: [0.2745, 0.3215, 0.3685, 0.4155]
+    robot_x_m: [0.9045, 0.9515, 0.9985, 1.0455]
+    tip_y_m: -0.392
+    rest_from_tip_m: [0.035, 0.22]
+    rail_height_m: 0.03
+    rail_width_m: 0.016
+    separator_m: [0.003, 0.008]
+  boards: {human: [0.335, 0.0], robot: [0.98, 0.0], size_xyz_m: [0.16, 0.24, 0.015]}
+  ingredient_trays: {human: [0.335, 0.555], robot: [0.98, 0.555], size_xyz_m: [0.175, 0.245], floor_m: 0.004, rim_m: 0.015, wall_m: 0.004}
+  source_grid: {rows: 3, columns: 3, pitch_xy_m: [0.060, 0.080], origin_offset_xy_m: [-0.060, -0.080]}
+  ingredient_stacks: {cracker_stacks: 6, chocolate_stacks: 3, layers: 4, layer_gap_m: 0.0002}
+  discard_tray: {center_xy_m: [2.5, -2.5], size_xyz_m: [0.06, 0.30, 0.025], wall_m: 0.004}
+  plating:
+    x_m: [0.504, 0.816]
+    y_m: [-0.1215, 0.1215]
+    floor_m: 0.023
+    rim_m: 0.0
+    rows_x_m: [0.5625, 0.6275, 0.6925, 0.7575]
+    cols_marsh_y_m: [0.059]
+  shared_kitchen_assets:
+    counter_tops: {preparation_counter_island: {rgb: [1, 1, 1], texture: false}}
+    board: {asset: cutting_board/cutting_board_13, scale: 0.95}
+  real_layout: {enabled: false}
+  flat_layout:
+    contract: {id: R5BXp35, source: "offline layout search, candidate layout_R5('B', 0.35, 'Xp', pcx=0.60)", status: confirmed}
+    grill_center_xy_m: [0.35, 0.31]
+    plate_yaw_deg: 90.0
+    rack_offsets_y_m: [-0.105, -0.035, 0.035, 0.105]
+    rack_food_x_offset_m: 0.0
+    rack_axis_xy: [1.0, 0.0]
+    rack_axis_by_placer: {human: [1.0, 0.0], robot: [-1.0, 0.0]}
+    flat_board:
+      kind: box
+      center_xy_m: [0.60, -0.05]
+      size_xyz_m: [0.300, 0.200, 0.010]
+      yaw_deg: 90.0
+      rgba: [0.765, 0.627, 0.392, 1]
+    plating_slots_xy_m: [[0.60, -0.1475], [0.60, -0.0825], [0.60, -0.0175], [0.60, 0.0475]]
+    plating_rows_x_m: [0.5625, 0.6275, 0.6925, 0.7575]
+    plating_food_offset_y_m: 0.0
+    plating_axis_xy: [1.0, 0.0]
+    plating_axis_by_placer: {human: [1.0, 0.0], robot: [-1.0, 0.0]}
+    plating_pitch_deg: {v: 0.0, src: derived, ref: "centred marshmallow: level rod (LAYOUT40 analytic + native gate)"}
+    personal_boards_xy_m: null
+    supply_arrangement: on_board
+    supply_marsh_side: inner
+    supply_food_past_edge_m: 0.040
+    supply_boards_xy_m: {human: [0.56, -0.40], robot: [0.704, 0.31]}
+    supply_board_yaw_deg: {human: 90.0, robot: 90.0}
+    supply_blunt_dir_xy: {human: [-1.0, 0.0], robot: [1.0, 0.0]}
+    supply_x_offsets_m: [-0.09, -0.03, 0.03, 0.09]
+    supply_food_y_m: -0.357
+    dishes:
+      human: {chocolate: [0.265, -0.215], cracker_01: [0.265, -0.08], cracker_02: [0.265, 0.06]}
+      robot: {chocolate: [0.865, -0.255], cracker_01: [0.865, -0.12], cracker_02: [0.865, 0.02]}
+    cracker_rim_radius_m: 0.0496
+    cracker_inward_m: {v: 0.004, src: authored, ref: "4 mm inward, leaning ~25 deg on the dish (stable); rim width not measured"}
+    cracker_spawn_z_m: 0.0145
+    chocolate_pinwheel_gap_m: 0.001
+    chocolate_arrangement: rim_cross
+    chocolate_rim_inward_m: {v: 0.004, src: authored, ref: "same rule as the rim crackers; checked by a native settle"}
+    chocolate_rim_spawn_z_m: 0.016
+    ingredient_spawn_clearance_m: 0.0003
+    discard_regions:
+      robot: {rod_axis_xy: [1.0, 0.0], lanes_xy_m: [[0.715, 0.15]], center_xy_m: [0.715, 0.15], size_xy_m: [0.40, 0.06]}
+      human: {rod_axis_xy: [0.0, 1.0], lanes_xy_m: [[0.2475, -0.49], [0.3075, -0.49]], center_xy_m: [0.2775, -0.49], size_xy_m: [0.145, 0.10]}
+    putdown_region:
+      board_margin_m: 0.010
+      center_y_m: -0.45
+      size_y_m: 0.20
+      lane_pitch_m: 0.06
+    putdown_zones:
+      size_xy_m: [0.10, 0.34]
+      human: [0.56, -0.47]
+      robot: [0.76, -0.47]
+    supply_tip_spawn_clearance_m: 0.0005
+    chocolate_enabled: true
+  lamp_light:
+    enabled: true
+    diffuse: [0.55, 0.34, 0.14]
+    ambient: [0.0, 0.0, 0.0]
+    specular: [0.05, 0.03, 0.01]
+    cutoff_deg: 60
+    exponent: 2
+    attenuation: [1.0, 0.0, 0.0]
+    castshadow: false
+
+turner:
+  first_bend_from_front_m: {v: 0.090, src: user_measured, ref: "approximate cumulative distance, supersedes an earlier 80mm"}
+  second_bend_from_front_m: {v: 0.100, src: user_measured, ref: "approximate cumulative second bend"}
+  second_bend_height_m: {v: 0.014, src: user_measured, ref: "approximate height; datum interpreted separately"}
+  handle_end_height_m: {v: 0.050, src: user_measured, ref: "approximate height; datum interpreted separately"}
+  height_datum: {v: steel_underside_then_wood_top, src: estimated, ref: "no upper surface/centreline given: choose second-bend steel underside14mm and handle-end wood top50mm above blade underside; NOT confirmed", sensitivity: [steel_underside_then_wood_top, centreline]}
+  blade_front_width_m: {v: 0.105, src: user_measured, ref: "front edge 105 mm"}
+  blade_rear_width_m:  {v: 0.030, src: user_measured, ref: "width immediately before first bend30mm"}
+  blade_length_m:      {v: 0.090, src: derived, ref: "continuous105-to30mm blade taper ends at first bend90mm"}
+  blade_thickness_m:   {v: 0.0015, src: estimated, ref: "legacy draft, unmeasured sheet thickness", sensitivity: [0.001, 0.002]}
+  shoulder_length_m:   {v: 0.0, src: derived, ref: "first bend directly follows tapered blade; separate old shoulder removed"}
+  neck_width_m:        {v: 0.015, src: user_measured, ref: "narrow metal neck 15 mm"}
+  neck_thickness_m:    {v: 0.0025, src: estimated, ref: "legacy draft, unmeasured", sensitivity: [0.0015, 0.003]}
+  neck_flat_m:         {v: 0.0, src: derived, ref: "first bend starts at90mm"}
+  neck_rise_run_m:     {v: 0.010, src: derived, ref: "cumulative100 minus90mm; not previous40mm estimate"}
+  handle_rise_m:       {v: 0.014, src: derived, ref: "compatibility station at second bend; actual handle is sloped, use profile geometry"}
+  handle_length_m:     {v: 0.120, src: user_measured, ref: "wooden handle120mm"}
+  handle_width_m:      {v: 0.015, src: user_measured, ref: "approximate width15mm at both ends"}
+  handle_height_m:     {v: 0.018, src: user_measured, ref: "approx handle thickness18mm"}
+  steel_density:       {v: 7900, src: estimated, ref: "stainless draft; mass remains estimated", sensitivity: [7500, 8200]}
+  handle_density:      {v: 1100, src: estimated, ref: "wood + full tang effective draft, not weighed", sensitivity: [700, 1400]}
+  total_length_m:      {v: 0.243, src: user_measured, ref: "approximate cumulative front-to-handle-end243mm; adopted projected horizontal station datum"}
+  steel_rgba: {v: [0.686275, 0.705882, 0.725490, 1], src: estimated, ref: "real-image-analysis silver175/180/185; reflected colour is not material albedo", sensitivity: "rendering only; neutral silver"}
+  handle_rgba: {v: [0.568627, 0.364706, 0.243137, 1], src: estimated, ref: "real-image-analysis wood145/93/62", sensitivity: "RGB channels +/-25/255"}
+
+real_objects:
+  plating_tray:
+    size_xyz_m: {v: [0.312, 0.243, 0.023], src: user_measured, ref: "outer envelope and TOTAL height23mm"}
+    flat_size_xy_m: {v: [0.276, 0.207], src: estimated, ref: "provisional flat outside bottom; actual inner flat area unmeasured", sensitivity: [[0.256, 0.187], [0.292, 0.223]]}
+    floor_m: {v: 0.0015, src: estimated, ref: "unmeasured stainless floor", sensitivity: [0.0008, 0.002]}
+    inside_rim_height_m: {v: 0.0215, src: derived, ref: "23mm outer height minus estimated1.5mm floor; approximate inside21–23mm", sensitivity: [0.021, 0.023]}
+    wall_m: {v: 0.001, src: estimated, ref: "unmeasured steel sheet", sensitivity: [0.0006, 0.0015]}
+    corner_radius_m: {v: 0.020, src: estimated, ref: "image-analysis visual draft rounded corner", sensitivity: [0.010, 0.030]}
+    rgba: {v: [0.705882, 0.725490, 0.745098, 1], src: estimated, ref: "image-analysis neutral silver180/185/190", sensitivity: "reflections not albedo measurements"}
+  ingredient_dish:
+    size_xyz_m: {v: [0.100, 0.100, 0.012], src: user_measured, ref: "outside100x100x12mm"}
+    flat_size_xy_m: {v: [0.060, 0.060], src: estimated, ref: "image-analysis visual hypothesis only; effective inner base NOT measured", sensitivity: [[0.055, 0.055], [0.065, 0.065]]}
+    floor_m: {v: 0.001, src: estimated, ref: "unmeasured transparent plastic floor", sensitivity: [0.0006, 0.0015]}
+    wall_m: {v: 0.0008, src: estimated, ref: "unmeasured transparent wall", sensitivity: [0.0005, 0.0012]}
+    corner_radius_m: {v: 0.012, src: estimated, ref: "rounded-square visual draft", sensitivity: [0.008, 0.018]}
+    rgba: {v: [0.921569, 0.949020, 0.960784, 0.22], src: estimated, ref: "image-analysis colourless235/242/245; alpha is rendering setting", sensitivity: "alpha0.15–0.30; not measured transmission"}
+  skewer_board:
+    size_xyz_m: {v: [0.275, 0.090, 0.0115], src: user_measured, ref: "275x90x11–12mm, midpoint thickness", measured_range_z_m: [0.011, 0.012]}
+    corner_cut_m: {v: 0.010, src: estimated, ref: "image-analysis octagonal outline hypothesis", sensitivity: [0.005, 0.015]}
+    rgba: {v: [0.545098, 0.427451, 0.305882, 1], src: estimated, ref: "image-analysis wood139/109/78", sensitivity: "RGB channels +/-25/255"}

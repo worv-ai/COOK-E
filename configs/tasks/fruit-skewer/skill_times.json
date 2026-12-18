@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "median_s": {
+  "PickSkewer": 7.7,
+  "SkewerPiece": 35.9,
+  "TakeOffTop": 26.35,
+  "ServeSkewer": 12.8,
+  "TakeSkewerFromRobot": 7.5,
+  "HandSkewerToRobot": 15.8,
+  "PutPieceOnSaucer": 19.3,
+  "TakePieceFromSaucer": 39.1
+ },
+ "passed_rows": {
+  "PickSkewer": 19,
+  "SkewerPiece": 17,
+  "TakeOffTop": 10,
+  "ServeSkewer": 19,
+  "TakeSkewerFromRobot": 8,
+  "HandSkewerToRobot": 8,
+  "PutPieceOnSaucer": 9,
+  "TakePieceFromSaucer": 9
+ },
+ "gap_s": 0.6,
+ "sources": "the project's skill-check episodes of the Fruit skills (core skills, skewer hand-overs, saucer use); not included",
+ "files": 30,
+ "note": "median sim seconds of passed skill rows; gap = the pause between two skills"
+}

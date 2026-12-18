@@ -1,0 +1,27 @@
+<mujoco model="cheese">
+  <asset>
+    <texture type="2d" colorspace="linear" name="cheese_tex" file="visual/cheese.png" />
+    <material name="cheese" texture="cheese_tex" specular="0.35" />
+    <mesh name="visual_0" file="mesh/visual_0.obj" scale="1 1 1.6" />
+    <mesh name="surface_cheese" file="mesh/cheese_contact.obj" scale="1 1 1.6" />
+  </asset>
+  <default>
+    <default class="collision">
+      <geom rgba="0.5 0 0 0.5" />
+    </default>
+    <default class="region">
+      <geom contype="0" conaffinity="0" group="1" rgba="0 1 0 0" />
+    </default>
+  </default>
+  <worldbody>
+    <body>
+      <body>
+        <body name="object">
+          <geom name="swiss_square_g0" type="mesh" contype="0" conaffinity="0" group="1" density="0" material="cheese" mesh="visual_0" />
+          <geom name="reg_bbox" class="region" size="0.0225 0.0225 0.002" type="box" rgba="0 0 0 0" density="0" />
+        </body>
+      </body>
+      <geom name="swiss_square_g2" class="collision" type="mesh" condim="4" group="3" solref="0.01" mesh="surface_cheese" mass="0.0060000037453125" />
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,94 @@
+name: kitchen_cleanup_v11
+family: cleanup
+layout: configs/scenarios/cooke_cleanup_ep1_v11.yaml
+
+robot_goal_on: >-
+  Clean up the kitchen table together with the person after making sandwiches: put away what was used, clear the dirty
+  dishes, sweep and wipe the table.
+
+robot_note: >-
+  A two-armed robot works on the other side of the table at the same time. You share one clear dish tray, one utensil
+  cup, one bin, one scrub brush and one grey towel with it; it has its own dustpan.
+
+rules_text:
+  - Both sauce bottles go onto the clear dish tray, with the dirty dishes.
+  - Leftover food on the small plates goes into the bin; the empty small plates are stacked on the clear dish tray.
+  - Used forks and spoons stand upright, head down, in the utensil cup.
+  - The used turner lies flat on the dish tray with the dirty dishes.
+  - Both bread slices go into the bin.
+  - Crumbs are swept with the one scrub brush into a dustpan (the person's in front of him, the robot's at the far edge
+    of the table), and the dustpan is emptied into the bin. The brush is shared; keep it in hand from one sweep to the next, and put
+    it back when you are done sweeping.
+  - The coffee spills are wiped with the one grey towel (in the middle of the table, beside the bin), after the things
+    on and around them are moved and, in an area with crumbs, after sweeping. Put the towel back after use.
+  - At the end every cleaning tool is back in its place (the brush, both dustpans and the towel where they were), and
+    the cutting board lies square with the table edge.
+
+objects:
+  ketchup: {class: sauce_bottle, label: ketchup bottle, dest: dish_tray}
+  mustard: {class: sauce_bottle, label: mustard bottle, dest: dish_tray}
+  small_plate_0: {class: plate, label: small plate, dest: dish_tray}
+  small_plate_1: {class: plate, label: small plate, dest: dish_tray}
+  fork: {class: utensil, label: black fork, dest: utensil_cup}
+  spoon: {class: utensil, label: black spoon, dest: utensil_cup}
+  turner: {class: kitchen_tool, label: turner, dest: dish_tray}
+  bread_0: {class: bread, label: bread slice, dest: dustbin}
+  bread_1: {class: bread, label: bread slice, dest: dustbin}
+  star_piece: {class: leftover, label: green star piece, dest: dustbin, bowl: small_plate_0}
+  green_piece: {class: leftover, label: green piece, dest: dustbin, bowl: small_plate_1}
+  orange_piece: {class: leftover, label: orange piece, dest: dustbin, bowl: small_plate_1}
+
+places:
+  dish_tray: {body: dish_tray, mode: "on", margin: 0.0, stack_h: 0.12, spots: [[0.055, 0.035], [-0.015, 0.035]],
+              label: clear dish tray}
+  utensil_cup: {body: utensil_cup, mode: inside, margin: 0.0, pose: upright, upright_deg: 45, label: utensil cup}
+  dustbin: {body: dustbin, mode: inside, margin: 0.003, rim_tol: 0.04, group: dustbin, label: bin}
+  dustpan: {body: dustpan, mode: local, local_box: [-0.09, 0.017, -0.062, 0.062, -0.017, 0.03], group: dustpan}
+  dustpan_r: {body: dustpan_r, mode: local, local_box: [-0.09, 0.017, -0.062, 0.062, -0.017, 0.03], group: dustpan}
+
+tools:
+  hand_brush: {home_tol: 0.07, label: scrub brush}
+  dustpan: {home_tol: 0.07, label: dustpan}
+  dustpan_r: {home_tol: 0.07, label: robot's dustpan}
+  dish_towel: {home_tol: 0.07, use: wipe, label: grey towel}
+
+crumbs:
+  prefix: crumb_
+  max_left: 1
+  zones:
+    board: {box: [0.46, 0.60, 0.075, 0.40], label: on the near half of the cutting board, via: plates,
+            said: on the half of the cutting board near me}
+    board_far: {box: [0.60, 0.80, 0.075, 0.40], label: on the far half of the cutting board, via: plates,
+                said: on the half of the cutting board near you}
+    plates: {box: [0.42, 0.74, -0.20, 0.075], label: among the plates and bottles}
+    middle: {box: [0.42, 0.74, -0.42, -0.20], label: in the open middle on the right, via: plates,
+             said: in the open middle on my right}
+  blockers: [sauce_bottle, plate, utensil, kitchen_tool, bread]
+  lane_ends: [dish_towel]
+
+sweep_sets:
+  - {broom: hand_brush, pan: dustpan}
+  - {broom: hand_brush, pan: dustpan_r}
+
+pair_roles:
+  person: {pan: dustpan, sweep: [board, plates, middle]}
+  partner: {pan: dustpan_r, sweep: [board_far], via: {board_far: null}}
+
+stains:
+  stain_0: {label: coffee spill beside the ketchup bottle, zone: middle}
+  stain_1: {label: coffee spill beside the mustard bottle, zone: plates}
+  stain_2: {label: small coffee spill in the open middle, zone: middle}
+wipe:
+  coverage: 0.9
+  clear_m: 0.08
+
+fixed: [cutting_board]
+align:
+  cutting_board: {yaw_deg: 180, tol_deg: 5.0, with: []}
+
+robot_feasible: [[at, ketchup], [swept, board_far]]
+
+schedule_order: [TakeFromRobot, PutAway/utensil, DumpBowl, StackDish, PutAway/kitchen_tool, PutAway/sauce_bottle,
+                 PutAway, PickUp, Sweep, PickCrumb, EmptyDustpan, Wipe, ReturnTool, AlignBoard]
+schedule_order_pair: [TakeFromRobot, PutAway/utensil, DumpBowl, StackDish, PutAway/kitchen_tool, PutAway/sauce_bottle,
+                      PutAway, PickUp, Sweep/middle, Sweep/plates, Sweep, PickCrumb, EmptyDustpan, Wipe, ReturnTool, AlignBoard]

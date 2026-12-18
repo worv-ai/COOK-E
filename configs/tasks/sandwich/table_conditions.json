@@ -1,0 +1,12 @@
+{
+  "layouts": {
+    "short": {"width_m": 1.4, "depth_m": 0.82, "table_edge_x": 1.02, "source": "scripts/run/two_human/pair_scene.py existing crop"},
+    "long": {"width_m": 1.4, "depth_m": 1.1, "table_edge_x": 1.3, "source": "configs/kitchens/table.yaml original table"}
+  },
+  "conditions": {
+    "solo": {"people": 1, "human_policy": "state_engine_only", "robot": null, "layout": "short"},
+    "pair": {"people": 2, "human_policy": "state_engine_only", "robot": null, "layout": "short"},
+    "collab": {"people": 1, "human_policy": "qwen_greedy_candidates", "robot": "scripted", "layout": "long"},
+    "pair-qwen": {"people": 2, "human_policy": "qwen_greedy_candidates", "robot": null, "layout": "short"}
+  }
+}

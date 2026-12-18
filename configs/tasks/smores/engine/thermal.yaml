@@ -1,0 +1,95 @@
+version: 1
+variant_id: smores_flat
+model: uniform_top_lamp_volume_dose
+
+heat:
+  source: top_lamp
+  rate_inside: {value: 1.0, provenance: user_assumption, note: 'dose unit = seconds spent inside the heat volume (uniform; no measured distribution)'}
+  rate_outside: {value: 0.0, provenance: user_assumption}
+  height_decay: none
+  dose_monotonic: true
+  sample_point: item_center
+  zone:
+    scene_site: grill_heat_zone
+    anchor: grill_plate_floor
+    footprint_m: {value: [0.325, 0.175], provenance: user_measured, note: 'inside of the rectangular grill pan, 32.5 x 17.5 cm (anchor x = long side)'}
+    height_m: {value: 0.15, provenance: estimated, note: 'from the pan floor up to the lamp; not in the product spec, estimated'}
+
+stages:
+  order: [raw, browning, deep_brown, melt_fall]
+  browning_visible_start_s: {value: 30, provenance: user, note: 'light browning shows from 30 s'}
+  success_start_s: {value: 40, provenance: user, note: 'whole top brown = ready to take off'}
+  deep_brown_s: {value: 60, provenance: agent_judgment, note: 'keeps darkening after 40 s (visual stage), 10 s before the fall'}
+  droop_start_s: {value: 60, provenance: agent_judgment, visual_only: true, note: 'sags from 10 s before the fall; not used for judging'}
+  fall_s: {value: 70, provenance: user}
+
+judgment:
+  roast_ok: 'dose >= success_start_s and not fallen'
+  fall_fails_roast_atomic: true
+  quality_score: none
+
+fall:
+  release: every_weld_on_item
+  settle_s: {value: 0.35, provenance: agent_judgment, note: 'about 2.5 cm drop onto the pan plus bounce; then parked'}
+  after_settle: park_noncolliding
+
+item:
+  size_m: {value: [0.055, 0.045, 0.010], provenance: user_measured, note: '[along the skewer, across, thickness], wide face up'}
+  rod_axis_body: x
+  up_body: z
+  center_offset_body_m: [0.0, 0.0, 0.0]
+
+visual:
+  geom_group: 1
+  browning:
+    raw_rgb: [0.98, 0.965, 0.91]
+    golden_rgb: [0.82, 0.60, 0.33]
+    deep_rgb: [0.47, 0.27, 0.11]
+    golden_stop: 0.55
+    discs: 12
+    front_gamma: 0.6
+    front_full_stage: success
+    center_intensity_at_success: 0.75
+    edge_fade: 0.55
+    base_fade: 0.85
+    base_start_stage: browning_visible
+    base_full_stage: success
+    layer_m: 0.0001
+  droop:
+    center_width_m: 0.015
+    wing_segments: 2
+    hinge_max_deg: [30.0, 40.0]
+    ease_power: 1.25
+    crossfade_fraction: 0.24
+    average_samples: [8, 4]
+    average_soft_edge_m: 0.004
+  smoke:
+    start_stage: deep_brown
+    ramp_s: 10.0
+    onset_fraction: 0.25
+    heated_only: true
+    puffs: 18
+    lifetime_s: 3.0
+    rise_m: 0.09
+    radius_m: [0.003, 0.010]
+    alpha_max: 0.05
+    rgb_birth: [0.93, 0.93, 0.92]
+    rgb_death: [0.86, 0.86, 0.86]
+    spread_m: 0.012
+    base_offset_m: 0.003
+    fade_in: 0.15
+  residue:
+    puddle_half_m: [0.031, 0.027, 0.0018]
+    puddle_rgb: [0.86, 0.72, 0.50]
+    crust_half_m: [0.023, 0.018, 0.0012]
+    crust_rgb: [0.52, 0.29, 0.11]
+    spread_s: 2.0
+    min_scale: 0.75
+  material:
+    food_specular: 0.12
+    food_shininess: 0.2
+    smoke_emission: 0.9
+  quanta:
+    colour: 0.0039215686
+    length_m: 0.00002
+    quat: 0.0001

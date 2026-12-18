@@ -1,0 +1,17 @@
+name: canape_v1
+family: canape
+slots:
+  canape_1: salmon
+  canape_2: salmon
+  canape_3: salmon
+  canape_4: cucumber
+  canape_5: cucumber
+  canape_6: cucumber
+canapes:
+  salmon: {base: cracker, cheese: true, toppings: {salmon: 1, caper: 2}, order: [salmon, caper]}
+  cucumber: {base: cucumber, cheese: true, toppings: {shrimp: 1, dill: 1}, order: [shrimp, dill]}
+cheese: {min_dabs: 3}
+goal: ['complete(canape_1)', 'complete(canape_2)', 'complete(canape_3)', 'complete(canape_4)', 'complete(canape_5)', 'complete(canape_6)', nothing_held, safe]
+schedule_order: [PlaceCracker, PlaceCucumber, RollSalmon, PipeCheese, PlaceSalmonRoll, PlaceShrimp, PlaceCaper, PlaceDill]
+policies:
+  scheduler: exact

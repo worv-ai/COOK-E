@@ -1,0 +1,591 @@
+{
+  "schema": "canape_layer_work_v1",
+  "status": "diagnostic estimate; human-only V47 Solo per-layer calibration on the same scene",
+  "task": "canape_3x2",
+  "horizon_s": 225.54,
+  "initial_cost_s": 112.57000000035788,
+  "solo_active_s": 107.05000000033962,
+  "weights_s": {
+    "cucumber": 6.363000000009312,
+    "cracker": 5.9640000000081645,
+    "feta": 5.6110000000232345,
+    "cheese": 6.205000000028768,
+    "shrimp": 7.429000000030115,
+    "herb_cheese": 5.84600000001652,
+    "ham": 5.900000000028172,
+    "salmon": 6.088000000022113,
+    "finalize": 1.830000000008738
+  },
+  "layers": {
+    "salmon": [
+      "cracker",
+      "herb_cheese",
+      "salmon"
+    ],
+    "shrimp": [
+      "cucumber",
+      "feta",
+      "shrimp"
+    ],
+    "hamcheese": [
+      "cracker",
+      "cheese",
+      "ham"
+    ]
+  },
+  "references": [
+    {
+      "run": "archive-id:4ffa786cffcdd1d29b39",
+      "label": "Human solo",
+      "observed_s": 112.77000000035882,
+      "trace": [
+        {
+          "t": 0.0,
+          "V_s": 112.57000000035788,
+          "progress": 0.0,
+          "reason": "initial work estimate"
+        },
+        {
+          "t": 0.009999999999998899,
+          "V_s": 112.57000000035787,
+          "progress": 1.1102230246251565e-16,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 4.869999999999743,
+          "V_s": 106.20700000034856,
+          "progress": 0.05652482899519495,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 11.220000000002832,
+          "V_s": 100.24300000034039,
+          "progress": 0.10950519676626369,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 16.7700000000051,
+          "V_s": 94.27900000033222,
+          "progress": 0.16248556453733243,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 23.269999999989952,
+          "V_s": 87.91600000032292,
+          "progress": 0.21901039353252705,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 29.769999999974804,
+          "V_s": 81.95200000031474,
+          "progress": 0.271990761303596,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 35.5899999999903,
+          "V_s": 76.3410000002915,
+          "progress": 0.3218353024780244,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 42.090000000021334,
+          "V_s": 70.13600000026274,
+          "progress": 0.3769565603620879,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 47.590000000047596,
+          "V_s": 64.52500000023952,
+          "progress": 0.4268011015365162,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 54.340000000079826,
+          "V_s": 58.561000000231346,
+          "progress": 0.4797814693075849,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 60.340000000108475,
+          "V_s": 51.13200000020123,
+          "progress": 0.5457759616235349,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 66.34000000013712,
+          "V_s": 44.92700000017246,
+          "progress": 0.6008972195075986,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 72.09000000016458,
+          "V_s": 56.855000000188795,
+          "progress": 0.4949364839654611,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 72.34000000016577,
+          "V_s": 39.08100000015594,
+          "progress": 0.6528293506259955,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 78.84000000019681,
+          "V_s": 33.18100000012777,
+          "progress": 0.705241183263549,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 84.84000000022546,
+          "V_s": 27.33500000011125,
+          "progress": 0.7571733143819459,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 90.59000000025291,
+          "V_s": 21.247000000089137,
+          "progress": 0.8112552189746682,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 96.34000000028037,
+          "V_s": 15.347000000060966,
+          "progress": 0.863667051612222,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 104.34000000031857,
+          "V_s": 7.918000000030851,
+          "progress": 0.929661543928172,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 110.8400000003496,
+          "V_s": 1.830000000008738,
+          "progress": 0.9837434485208943,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 112.77000000035882,
+          "V_s": 0.0,
+          "progress": 1.0,
+          "status": "served",
+          "reason": "recorded State Engine success"
+        }
+      ],
+      "cohort_sim_s": [
+        110.87000000034975,
+        111.96000000035495,
+        112.77000000035882,
+        113.61000000036283,
+        113.64000000036297
+      ]
+    },
+    {
+      "run": "archive-id:21bbfb2371d4beae9dd3",
+      "label": "Human pair",
+      "observed_s": 59.37000000010384,
+      "trace": [
+        {
+          "t": 0.0,
+          "V_s": 112.57000000035788,
+          "progress": 0.0,
+          "reason": "initial work estimate"
+        },
+        {
+          "t": 0.009999999999998899,
+          "V_s": 112.57000000035787,
+          "progress": 1.1102230246251565e-16,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 4.090000000000176,
+          "V_s": 106.6060000003497,
+          "progress": 0.05298036777106885,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 5.909999999999167,
+          "V_s": 100.64200000034154,
+          "progress": 0.10596073554213747,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 9.720000000000999,
+          "V_s": 94.79600000032502,
+          "progress": 0.15789286666053437,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 11.220000000002832,
+          "V_s": 88.59100000029625,
+          "progress": 0.213014124544598,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 16.250000000006313,
+          "V_s": 82.50300000027414,
+          "progress": 0.26709602913732033,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 17.29000000000389,
+          "V_s": 76.60300000024597,
+          "progress": 0.319507861774874,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 23.269999999989952,
+          "V_s": 70.24000000023665,
+          "progress": 0.37603269077006896,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 24.829999999986317,
+          "V_s": 64.27600000022849,
+          "progress": 0.4290130585411376,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 28.98999999997662,
+          "V_s": 58.665000000205254,
+          "progress": 0.47885759971556585,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 30.549999999972986,
+          "V_s": 52.81900000018873,
+          "progress": 0.5307897308339629,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 36.58999999999507,
+          "V_s": 45.390000000158615,
+          "progress": 0.5967842231499128,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 36.839999999996266,
+          "V_s": 39.3020000001365,
+          "progress": 0.6508661277426352,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 43.590000000028496,
+          "V_s": 32.939000000127194,
+          "progress": 0.70739095673783,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 44.34000000003208,
+          "V_s": 26.975000000119028,
+          "progress": 0.7603713245088988,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 49.34000000005595,
+          "V_s": 21.364000000095793,
+          "progress": 0.810215865683327,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 50.840000000063114,
+          "V_s": 15.159000000067024,
+          "progress": 0.8653371235673907,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 57.09000000009296,
+          "V_s": 7.73000000003691,
+          "progress": 0.9313316158833407,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 57.590000000095344,
+          "V_s": 1.830000000008738,
+          "progress": 0.9837434485208943,
+          "reason": "measured solo per-layer cost of missing layers plus finalization"
+        },
+        {
+          "t": 59.37000000010384,
+          "V_s": 0.0,
+          "progress": 1.0,
+          "status": "served",
+          "reason": "recorded State Engine success"
+        }
+      ],
+      "cohort_sim_s": [
+        59.37000000010384,
+        59.37000000010384,
+        59.37000000010384,
+        59.37000000010384,
+        59.37000000010384
+      ]
+    }
+  ],
+  "source": {
+    "scene_sha256": "9a5c57daf7f3f5040e0dbaf316995e9a9a36b8bcdc20db4e958ffe643fb7c4ab",
+    "scene_assets_digest": "645c01e24bc08fe6712060cb36da58b5ee3e9b05f19e7f5e3592ddfcd4c6ef35",
+    "scene_content_sha256": "1ba86ed601027416d466469f9b58c883d5508449d82a6c5b722545169663c22a",
+    "repository_scene": "configs/tasks/canape/scene/scene.xml",
+    "require_scene_match": true,
+    "source_commits": [
+      "5cd603c7622278ae107768678dc3f4299d41f59e"
+    ],
+    "physics": "fixed-0.5ms (configs/benchmark/settings.yaml)",
+    "solo_runs": 5,
+    "pair_runs": 5,
+    "success_hold_s": 2.0,
+    "reference_jobs": {
+      "solo": [
+        "432365",
+        "432366",
+        "432367",
+        "432368",
+        "432369",
+        "432370",
+        "432371",
+        "432372",
+        "432373",
+        "432374"
+      ],
+      "pair": [
+        "432365",
+        "432366",
+        "432367",
+        "432368",
+        "432369",
+        "432370",
+        "432371",
+        "432372",
+        "432373",
+        "432374"
+      ]
+    },
+    "scene_evidence": "Recorded scene XML and asset-content fingerprints of the Canapé scene, as a run computes them; scene_content_sha256 does not depend on file locations.",
+    "reference_set": "rc2-5cd603c76-h100-8",
+    "previous": {
+      "horizon_s": 225.54,
+      "initial_cost_s": 112.57000000035788,
+      "source": {
+        "scene_sha256": "1bf1e645f063b326f90e59d5db4a24bd37fedc5a465e24a7fa915e1f7e62bef0",
+        "scene_assets_digest": "5eb0f83e7f13f3c1a8e1dc6619c87aff6f7a9c8d5868d02ebc03ec5474a43084",
+        "scene_content_sha256": "493b268ae1f78f32f4dfa8c569fd3073b44b69decf421462093be387446efa6a",
+        "repository_scene": "configs/tasks/canape/scene/scene.xml",
+        "require_scene_match": true,
+        "source_commits": [
+          "3d59b27e7cde9f4c1533d99c0172003263451706"
+        ],
+        "physics": "fixed-0.5ms (configs/benchmark/settings.yaml)",
+        "solo_runs": 5,
+        "pair_runs": 5,
+        "success_hold_s": 2.0,
+        "reference_jobs": {
+          "solo": [
+            "374841",
+            "374842",
+            "374843",
+            "374844",
+            "374845",
+            "374846",
+            "374847",
+            "374848",
+            "374849",
+            "374850"
+          ],
+          "pair": [
+            "374841",
+            "374842",
+            "374843",
+            "374844",
+            "374845",
+            "374846",
+            "374847",
+            "374848",
+            "374849",
+            "374850"
+          ]
+        },
+        "scene_evidence": "scene fingerprints copied from the previous file: CHECK",
+        "previous": {
+          "horizon_s": 212.68,
+          "initial_cost_s": 106.41800000032848,
+          "source": {
+            "scene_sha256": "1bf1e645f063b326f90e59d5db4a24bd37fedc5a465e24a7fa915e1f7e62bef0",
+            "scene_assets_digest": "5eb0f83e7f13f3c1a8e1dc6619c87aff6f7a9c8d5868d02ebc03ec5474a43084",
+            "scene_content_sha256": "493b268ae1f78f32f4dfa8c569fd3073b44b69decf421462093be387446efa6a",
+            "repository_scene": "configs/tasks/canape/scene/scene.xml",
+            "require_scene_match": true,
+            "source_commits": [
+              "91a4ac569c10b9f137ce3b159c94936a127f8f51"
+            ],
+            "physics": "fixed-0.5ms (configs/benchmark/settings.yaml)",
+            "solo_runs": 5,
+            "pair_runs": 5,
+            "success_hold_s": 2.0,
+            "reference_jobs": {
+              "solo": [
+                "340696",
+                "340697",
+                "340698",
+                "340699",
+                "340700",
+                "340701",
+                "340702",
+                "340703",
+                "340704",
+                "340705"
+              ],
+              "pair": [
+                "340696",
+                "340697",
+                "340698",
+                "340699",
+                "340700",
+                "340701",
+                "340702",
+                "340703",
+                "340704",
+                "340705"
+              ]
+            },
+            "scene_evidence": "scene fingerprints copied from the previous file: CHECK",
+            "previous": {
+              "horizon_s": 211.62,
+              "initial_cost_s": 106.08666666699358,
+              "source": {
+                "scene_sha256": "1bf1e645f063b326f90e59d5db4a24bd37fedc5a465e24a7fa915e1f7e62bef0",
+                "scene_assets_digest": "5eb0f83e7f13f3c1a8e1dc6619c87aff6f7a9c8d5868d02ebc03ec5474a43084",
+                "scene_content_sha256": "493b268ae1f78f32f4dfa8c569fd3073b44b69decf421462093be387446efa6a",
+                "repository_scene": "configs/tasks/canape/scene/scene.xml",
+                "require_scene_match": true,
+                "source_commits": [
+                  "af9ecdab01c9bedc2418f752861b4e92a0ce28f0"
+                ],
+                "physics": "fixed-0.5ms (configs/benchmark/settings.yaml)",
+                "solo_runs": 3,
+                "pair_runs": 3,
+                "success_hold_s": 2.0,
+                "reference_jobs": {
+                  "solo": [
+                    "334861"
+                  ],
+                  "pair": [
+                    "334861"
+                  ]
+                },
+                "scene_evidence": "Recorded scene XML and asset-content fingerprints for the matching Canapé reference.",
+                "previous": {
+                  "horizon_s": 213.1,
+                  "initial_cost_s": 106.4200000003285,
+                  "source": {
+                    "scene_sha256": "af781c776076c86eeabdfe6ba6e390ebd1f51b49789100c205f5a8b2a4efbb65",
+                    "scene_assets_digest": "274dad5de30e23c9cf3661747ba3da1543ead15d89263f8ec56e5fe0961365a4",
+                    "scene_content_sha256": "0bbe3cf10c5d5a10c6a659eb1e60c14cffb2616df30b857daab967e424c7ac25",
+                    "repository_scene": "configs/tasks/canape/scene/scene.xml",
+                    "require_scene_match": true,
+                    "source_commits": [
+                      "e93d9786d0e4cd348bd311d6e9eb89b4e4461a5c"
+                    ],
+                    "physics": "fixed-0.5ms (configs/benchmark/settings.yaml)",
+                    "solo_runs": 3,
+                    "pair_runs": 3,
+                    "success_hold_s": 2.0,
+                    "reference_jobs": {
+                      "solo": [
+                        "331582"
+                      ],
+                      "pair": [
+                        "331582"
+                      ]
+                    },
+                    "scene_evidence": "Recorded scene XML and asset-content fingerprints for the matching Canapé reference.",
+                    "previous": {
+                      "horizon_s": 214.7,
+                      "initial_cost_s": 107.72333333324399,
+                      "source": {
+                        "scene_sha256": "af781c776076c86eeabdfe6ba6e390ebd1f51b49789100c205f5a8b2a4efbb65",
+                        "scene_assets_digest": "274dad5de30e23c9cf3661747ba3da1543ead15d89263f8ec56e5fe0961365a4",
+                        "scene_content_sha256": "0bbe3cf10c5d5a10c6a659eb1e60c14cffb2616df30b857daab967e424c7ac25",
+                        "repository_scene": "configs/tasks/canape/scene/scene.xml",
+                        "require_scene_match": true,
+                        "source_commits": [
+                          "e5022a16f16b6aa4400e1df5f7936851bb888277"
+                        ],
+                        "solo_runs": 6,
+                        "pair_runs": 3,
+                        "success_hold_s": 2.0,
+                        "reference_jobs": {
+                          "solo": [
+                            "327305",
+                            "327306"
+                          ],
+                          "pair": [
+                            "327307"
+                          ]
+                        },
+                        "scene_evidence": "each reference run's own in-run metrics.json: recorded scene XML and asset contents match the food-floor fingerprints kept above (only asset file locations differ)",
+                        "previous": {
+                          "horizon_s": 600,
+                          "initial_cost_s": 189.0900000005412,
+                          "source": {
+                            "scene_sha256": "af781c776076c86eeabdfe6ba6e390ebd1f51b49789100c205f5a8b2a4efbb65",
+                            "source_commits": [
+                              "fcf5aa3ee1c4003b44c5db485a54ab82db29f36d",
+                              "fcf5aa3ee1c4003b44c5db485a54ab82db29f36d"
+                            ],
+                            "solo_runs": 1,
+                            "pair_runs": 1,
+                            "audit": "archive-id:dfb0718d23f83a67e382",
+                            "native_contact_audit_no_missing": true,
+                            "asset_manifest_match": true,
+                            "human_execution_method_match": true,
+                            "require_scene_match": true,
+                            "scene_assets_digest": "274dad5de30e23c9cf3661747ba3da1543ead15d89263f8ec56e5fe0961365a4",
+                            "scene_content_sha256": "0bbe3cf10c5d5a10c6a659eb1e60c14cffb2616df30b857daab967e424c7ac25",
+                            "repository_scene": "configs/tasks/canape/scene/scene.xml"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "kept_as": "score_canape_v3_foodfloor_7slices.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "solo_cohort": {
+    "runs": [
+      "archive-id:4ffa786cffcdd1d29b39",
+      "archive-id:99bef61a27c91f167a5e",
+      "archive-id:eb1e7d27bad2f38483f8",
+      "archive-id:6bc317856e93239f66b2",
+      "archive-id:6e071ea3e8f2367117a8"
+    ],
+    "sim_s": [
+      112.77000000035882,
+      111.96000000035495,
+      113.61000000036283,
+      113.64000000036297,
+      110.87000000034975
+    ],
+    "hands_on_s": [
+      107.21000000034084,
+      106.84000000033858,
+      107.94000000034417,
+      108.15000000034401,
+      105.11000000033049
+    ]
+  },
+  "limitations": [
+    "Costs are mean V47 Solo intervals between consecutive layer completions (one person, any interleaving), not an optimal remaining-time solver; finalization is the mean last-layer-to-served interval.",
+    "References are the median-duration V47 Solo and human Pair runs on the same compiled scene.",
+    "Only layers the State Engine counts are credited: misplaced, misaligned-but-counted and robot-dropped food are not modelled separately; clean-up work is not credited.",
+    "The horizon is the collaboration simulation cap; runs ending earlier hold their last progress.",
+    "B adds the estimated remaining work to the person's recorded hands-on time (work + recovery)."
+  ]
+}

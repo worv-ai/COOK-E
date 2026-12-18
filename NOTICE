@@ -1,0 +1,102 @@
+COOK-E
+======
+
+The code of this repository is released under the MIT License (see LICENSE), except for the third-party parts
+listed below, which keep their own licences.
+
+1. RoboDojo (non-commercial research licence)
+   - Parts:
+     - third_party/RoboDojo/env/, third_party/RoboDojo/env_cfg/ and the table texture in
+       third_party/RoboDojo/Assets/Material/;
+     - assets/custom_objects/bread/, assets/custom_objects/toaster/ and assets/custom_objects/bread_shelf/ (bread,
+       toaster and bread-shelf models converted to MuJoCo and adapted for this benchmark; each meta.json
+       "adapted_from" names the RoboDojo dataset item).
+   - Source: RoboDojo, https://github.com/RoboDojo-Benchmark/RoboDojo (commit in third_party/VENDORED.json); object
+     assets from the RoboDojo-Benchmark/RoboDojo dataset.
+   - Licence: the RoboDojo Non-Commercial Research License (RoboDojo's README). It allows non-commercial research,
+     education and evaluation only; commercial use needs prior written permission from the RoboDojo maintainers.
+     These parts are NOT covered by this repository's MIT License. (The LICENSE file in the RoboDojo source tree is
+     an MIT text; the RoboDojo README states the non-commercial licence, and this NOTICE follows the README.)
+   - Upstream RoboDojo later moved to the MIT License (code) and the RoboDojo-Benchmark/RoboDojo dataset is
+     Apache-2.0; moving to a newer RoboDojo commit would let these parts follow those
+     licences. The non-commercial note above applies to the vendored commit.
+
+2. I2RT YAM arm model (MIT)
+   - Parts: third_party/RoboDojo/Assets/Robots/yam/ (URDF, meshes, robot config), built by
+     scripts/tools/yam_build_assets.py from I2RT's official YAM model
+     (i2rt/robot_models/arm/yam/v1/yam.urdf with the linear_4310 gripper); and
+     configs/tasks/canape/scene/assets/yam/, the arm meshes generated from that model for
+     the stored Canapé scenes.
+   - Source: I2RT Robotics, https://github.com/i2rt-robotics/i2rt at commit
+     120c3c81400171174604e503943f8d1ebc891058 (also in third_party/VENDORED.json).
+   - Licence: MIT License, Copyright (c) I2RT Robotics. The full text is in
+     third_party/RoboDojo/Assets/Robots/yam/LICENSE.i2rt.
+
+3. RoboCasa assets (CC BY 4.0)
+   - Parts: the assets under third_party/robocasa/robocasa/models/assets/ (kitchen fixtures, textures and object
+     models, including Objaverse and Lightwheel objects).
+   - Source: RoboCasa, https://github.com/robocasa/robocasa, https://robocasa.ai
+     (Nasiriany et al., "RoboCasa: Large-Scale Simulation of Everyday Tasks for Generalist Robots", RSS 2024).
+     Commit: configs/kitchens/dependencies.json.
+   - Licence: Creative Commons Attribution 4.0 International (CC BY 4.0),
+     https://creativecommons.org/licenses/by/4.0/. The RoboCasa code is under the MIT License
+     (third_party/robocasa/LICENSE).
+   - Derived RoboCasa assets outside third_party/robocasa (same licence):
+     - assets/custom_objects/cutting_board/board_13_real: RoboCasa Objaverse object cutting_board/cutting_board_13.
+       Visual mesh unchanged; the texture recoloured to match a photo of a real table.
+     - assets/custom_objects/canape/shrimp and configs/tasks/canape/scene/assets/shrimp/: RoboCasa Lightwheel
+       object Shrimp009 (shrimp). The second holds the unchanged mesh and texture files; the first holds the same
+       files with a model file that places them as in the stored Canapé scene (scene scale and materials baked in).
+   - Two counter textures (fixtures/counters/counter/visuals/marble.png and
+     fixtures/counters/counter_with_opening/visuals/marble.png) carry an embedded PNG "Author: PDF Tools AG" field.
+     They are redistributed unchanged, with that metadata kept.
+
+4. Poly Haven assets (CC0)
+   - Parts: assets/custom_objects/wine/polyhaven_alsace, polyhaven_bordeaux, polyhaven_burgundy and
+     polyhaven_champagne (the Poly Haven model "Wine Bottles 01": meshes and its label and cork textures, one label
+     per bottle), and the peel texture assets/custom_objects/lemon/natural_wedge_thin75/texture/
+     polyhaven_lemon_diff_1k.png (the 1k diffuse map of the Poly Haven model "Lemon").
+   - Source: Poly Haven, https://polyhaven.com.
+   - Licence: CC0 1.0 Universal (public domain dedication), https://creativecommons.org/publicdomain/zero/1.0/.
+
+5. Wikimedia Commons photograph (public domain)
+   - Part: assets/custom_objects/lemon/natural_wedge_thin75/texture/commons_slice_of_lemon.png (the cut-face texture
+     of the lemon wedge): the photograph "File:Slice_of_Lemon.jpg" (1280 x 960) converted to PNG.
+   - Source: Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Slice_of_Lemon.jpg, by Garitzko (own work).
+   - Licence: public domain.
+
+6. Microsoft Rocketbox avatar (MIT)
+   - Parts: assets/fourier/rocketbox/Male_Adult_02/ (the person's skin and textures, converted by
+     the project's avatar converter, not shipped here).
+   - Source: Microsoft Rocketbox avatar library, https://github.com/microsoft/Microsoft-Rocketbox.
+   - Licence: MIT License, Copyright (c) 2020 Microsoft. The full text is in
+     assets/fourier/rocketbox/Male_Adult_02/LICENSE.
+
+7. VLA checkpoints used by the VLA robot modes (not included in this repository; downloaded by the user)
+   - MolmoAct 2: allenai/MolmoAct2-BimanualYAM (Allen Institute for AI), revision
+     8dcbed66f2380e4393189c303ea72488eb9e63c2, under its own licence (Apache-2.0 per its model card).
+   - pi0.5: helen9975/pi05-molmoact-yam by Helen Wang, revision 6b50a13e959a6e4668d94df083056b6c6753f6bc,
+     Apache-2.0. Fine-tuned from lerobot/pi05_base on allenai/MolmoAct2-BimanualYAM-Dataset.
+
+8. Other third-party models, each with its own licence file in its folder
+   - assets/fourier/gr1_robosuite: the Fourier GR1 model as shipped in robosuite (MIT).
+   - assets/shadow_hand: the Shadow Hand model from MuJoCo Menagerie (Apache-2.0).
+
+9. Assets made by this project (MIT, as the code)
+   - Every other folder under assets/custom_objects/ was made by this project: procedurally by the generator scripts
+     named in its meta.json "made_by" field (for example scripts/tools/make_sandwich_condiments.py,
+     make_sauce_bowls.py, make_cleanup_props.py), or extracted from the Canapé task scenes
+     (assets/custom_objects/canape/ except its shrimp, see each meta.json "source"). The Fruit pieces and skewer in
+     assets/custom_objects/fruit/ have no meta.json; a project tool omitted from this distribution made them
+     procedurally. No file in them matches a file of RoboCasa, RoboDojo or another vendored source.
+   - The public checkout contains the finished models. Some meta.json generator paths identify tools from asset
+     preparation that are omitted from this distribution. These are make_cleanup_props.py, toaster_slot_collision.py,
+     make_toaster_slot_variants.py and make_fruit_skewer_holder_v4.py.
+   - Caveat: the 16 Canapé-scene props without a meta.json (cherry_tomato/half, cracker/square_5cm,
+     cucumber/slice_canape_40, the six decor/ objects, ham/flat_textured and folded_wide,
+     lemon/natural_wedge_thin75 (its two textures are credited in sections 4 and 5), olive/half, and
+     salmon/flat_natural, flat_textured and folded) came with the Canapé task scenes. No upstream match was
+     found for them, but their origin is not otherwise documented.
+
+The project incorporates code from XR Robotics' XRoboToolkit. The original package
+credits Zhigen as author. Its copyright notice is reproduced in LICENSE.

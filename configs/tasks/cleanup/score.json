@@ -1,0 +1,1515 @@
+{
+ "schema": "cleanup_mean_reference_v3",
+ "status": "diagnostic estimate: the person-alone seeds' mean order of work stands in for the cost of each unit of work (the Atlas's work model), averaged over seeds",
+ "summary": {
+  "n_solo": 5,
+  "n_pair": 5,
+  "excluded": [],
+  "T_solo_s": 130.53,
+  "T_solo_sd_s": 0.0,
+  "H_solo_s": 128.53,
+  "H_solo_sd_s": 0.0,
+  "horizon_s": 261.06,
+  "AUC_solo": 0.707433,
+  "AUC_solo_sd": 0.0,
+  "AUC_pair": 0.778543,
+  "AUC_pair_sd": 0.0,
+  "S_solo_sd": 0.0,
+  "S_pair_sd": 0.0,
+  "B_solo_sd": 0.0,
+  "B_pair": 0.872715,
+  "B_pair_sd": 0.0,
+  "T_ratio_pair": 0.859266,
+  "T_ratio_pair_sd": 0.0,
+  "S_count_solo_sd": 0.0,
+  "S_count_pair_sd": 0.0,
+  "code_revisions": {
+   "solo": [
+    "unknown"
+   ],
+   "pair": [
+    "unknown"
+   ]
+  },
+  "crumb_jitter_m": {
+   "solo": [
+    0.0
+   ],
+   "pair": [
+    0.0
+   ]
+  }
+ },
+ "definition": [
+  "t_ref(k) = the mean over the used person-alone seeds of the first time each had k units of work done (the M2_progress timeline's work_done: goal facts true at the start are no work); T_solo = their mean simulation seconds (M3 sim_s, the success hold included: the time base of the time limit); H_solo = their mean person active_s; horizon = the time limit (configs/tasks/cleanup/task.yaml simulation_s)",
+  "p(t) = min(1, t_ref(k(t)) / T_solo), 1 once all work is done, k(t) the run's work done at t, each value held to the next sample",
+  "AUC = the mean of p(t) over [0, horizon], the last state held; S = (AUC - AUC_solo) / (AUC_pair - AUC_solo), not clipped; AUC_solo and AUC_pair are the means of the used seeds' own AUCs under t_ref (the same for the facts / pre / rule curves, AUC_900 and AUC_count), so the seeds' S average 0 and 1 and their sd is the noise floor",
+  "B = (H_A + V_end) / H_solo, V_end = T_solo - t_ref(k_end) the work left at the end (0 when all is done)",
+  "tool returns (return_cost, v13): out(t) = the goal facts true at the start that are false at t (the tools away from home), out_ref(k) = the person-alone seeds' mean tools out at the sample t_ref(k) is taken from, c = the mean of their measured ReturnTool_* durations (every tool, pans included, costs c); p(t) = (t_ref(k) - c * max(0, out(t) - out_ref(k))) / T_solo clipped at 0, 1 only when every goal fact holds (all work done and no tool out); V_end = T_solo * (1 - p) of the episode's end state (M2 done / work_done for the M2 curve); without return_cost p and V_end are as above",
+  "T_ratio = completion_sim_s / T_solo (runs that reached the goal); AUC_900 = the mean of p(t) over [0, 900 s] on the M2 timeline continued with the ledger's events (a recorded extra); AUC_count = the mean over [0, horizon] of (goal facts true - true at the start) / work facts",
+  "a reference seed is used when it reached the goal (M1_success with a completion time); the others are in no mean and are listed with the reason"
+ ],
+ "task": {
+  "task_dir": "configs/tasks/cleanup/engine/task.yaml",
+  "layout": "configs/tasks/cleanup/scene.yaml"
+ },
+ "work_total": 6,
+ "T_solo_s": {
+  "n": 5,
+  "mean": 130.53,
+  "sd": 0.0,
+  "median": 130.53,
+  "min": 130.53,
+  "max": 130.53
+ },
+ "H_solo_s": {
+  "n": 5,
+  "mean": 128.53,
+  "sd": 0.0,
+  "median": 128.53,
+  "min": 128.53,
+  "max": 128.53
+ },
+ "horizon_s": 261.06,
+ "horizon_900_s": 900.0,
+ "cost_model": {
+  "k": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "t_mean_s": [
+   0.0,
+   25.58,
+   49.9,
+   73.51,
+   99.71,
+   113.94,
+   128.53
+  ],
+  "t_sd_s": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "return_cost": {
+  "return_s": 8.44,
+  "from_tasks": {
+   "ReturnTool_hand_brush": 8.44
+  },
+  "tools_out_mean": [
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0
+  ],
+  "tools_out_sd": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "references": {
+  "solo": {
+   "n": 5,
+   "n_given": 5,
+   "AUC": {
+    "m2": {
+     "n": 5,
+     "mean": 0.707433,
+     "sd": 0.0,
+     "median": 0.707433,
+     "min": 0.707433,
+     "max": 0.707433
+    },
+    "facts": {
+     "n": 5,
+     "mean": 0.727346,
+     "sd": 0.0,
+     "median": 0.727346,
+     "min": 0.727346,
+     "max": 0.727346
+    },
+    "pre": {
+     "n": 5,
+     "mean": 0.727346,
+     "sd": 0.0,
+     "median": 0.727346,
+     "min": 0.727346,
+     "max": 0.727346
+    },
+    "rule": {
+     "n": 5,
+     "mean": 0.727346,
+     "sd": 0.0,
+     "median": 0.727346,
+     "min": 0.727346,
+     "max": 0.727346
+    }
+   },
+   "AUC_900": {
+    "n": 5,
+    "mean": 0.915136,
+    "sd": 0.0,
+    "median": 0.915136,
+    "min": 0.915136,
+    "max": 0.915136
+   },
+   "AUC_count": {
+    "n": 5,
+    "mean": 0.632039,
+    "sd": 0.0,
+    "median": 0.632039,
+    "min": 0.632039,
+    "max": 0.632039
+   },
+   "S": {
+    "m2": {
+     "n": 5,
+     "mean": 0.0,
+     "sd": 0.0,
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "facts": {
+     "n": 5,
+     "mean": 0.0,
+     "sd": 0.0,
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "pre": {
+     "n": 5,
+     "mean": 0.0,
+     "sd": 0.0,
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "rule": {
+     "n": 5,
+     "mean": 0.0,
+     "sd": 0.0,
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "S_900": {
+    "n": 5,
+    "mean": 0.0,
+    "sd": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "S_count": {
+    "n": 5,
+    "mean": 0.0,
+    "sd": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "B": {
+    "n": 5,
+    "mean": 1.0,
+    "sd": 0.0,
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "B_pre": {
+    "n": 5,
+    "mean": 1.0,
+    "sd": 0.0,
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "B_rule": {
+    "n": 5,
+    "mean": 1.0,
+    "sd": 0.0,
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "T_ratio": {
+    "n": 5,
+    "mean": 0.984601,
+    "sd": 0.0,
+    "median": 0.984601,
+    "min": 0.984601,
+    "max": 0.984601
+   },
+   "completion_s": {
+    "n": 5,
+    "mean": 128.52,
+    "sd": 0.0,
+    "median": 128.52,
+    "min": 128.52,
+    "max": 128.52
+   },
+   "H_s": {
+    "n": 5,
+    "mean": 128.53,
+    "sd": 0.0,
+    "median": 128.53,
+    "min": 128.53,
+    "max": 128.53
+   },
+   "code_revisions": [
+    "unknown"
+   ],
+   "crumb_jitter_m": [
+    0.0
+   ],
+   "excluded": [],
+   "runs": [
+    {
+     "folder": "<run-dir>/x/cl-solo-s401/cl-solo/seed-401",
+     "seed": 401,
+     "used": true,
+     "excluded": null,
+     "success": true,
+     "stop": "goal_reached",
+     "facts_done": 10,
+     "facts_total": 10,
+     "work_done": 6,
+     "work_total": 6,
+     "completion_s": 128.52,
+     "sim_s": 130.53,
+     "H_s": 128.53,
+     "t_of_k_s": [
+      0.0,
+      25.58,
+      49.9,
+      73.51,
+      99.71,
+      113.94,
+      128.53
+     ],
+     "tools_out_of_k": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "condition": {
+      "people": 1,
+      "robot": null,
+      "human_policy": "engine",
+      "language": "off: no messages",
+      "task_dir": "configs/tasks/cleanup/engine/task.yaml",
+      "layout": "configs/tasks/cleanup/scene.yaml"
+     },
+     "provenance": {
+      "code_revision": null,
+      "source_local_edits": null,
+      "source_manifest": null,
+      "crumb_jitter_m": 0.0,
+      "episode_sha256": "fd16f9bca58926961f73d957913cd2b76e709254e347b703d388d515a192661c"
+     },
+     "AUC": {
+      "m2": 0.707433,
+      "facts": 0.727346,
+      "pre": 0.727346,
+      "rule": 0.727346
+     },
+     "B": 1.0,
+     "B_pre": 1.0,
+     "B_rule": 1.0,
+     "V_end_s": 0.0,
+     "T_ratio": 0.984601,
+     "AUC_900": 0.915136,
+     "S_900": 0.0,
+     "AUC_count": 0.632039,
+     "S_count": 0.0,
+     "p_curve": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       25.58,
+       0.196
+      ],
+      [
+       49.9,
+       0.3823
+      ],
+      [
+       73.51,
+       0.5632
+      ],
+      [
+       81.95,
+       0.5632
+      ],
+      [
+       99.71,
+       0.7639
+      ],
+      [
+       113.94,
+       0.8729
+      ],
+      [
+       128.53,
+       1.0
+      ]
+     ],
+     "S": {
+      "m2": 0.0,
+      "facts": 0.0,
+      "pre": 0.0,
+      "rule": 0.0
+     }
+    },
+    {
+     "folder": "<run-dir>/x/cl-solo-s402/cl-solo/seed-402",
+     "seed": 402,
+     "used": true,
+     "excluded": null,
+     "success": true,
+     "stop": "goal_reached",
+     "facts_done": 10,
+     "facts_total": 10,
+     "work_done": 6,
+     "work_total": 6,
+     "completion_s": 128.52,
+     "sim_s": 130.53,
+     "H_s": 128.53,
+     "t_of_k_s": [
+      0.0,
+      25.58,
+      49.9,
+      73.51,
+      99.71,
+      113.94,
+      128.53
+     ],
+     "tools_out_of_k": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "condition": {
+      "people": 1,
+      "robot": null,
+      "human_policy": "engine",
+      "language": "off: no messages",
+      "task_dir": "configs/tasks/cleanup/engine/task.yaml",
+      "layout": "configs/tasks/cleanup/scene.yaml"
+     },
+     "provenance": {
+      "code_revision": null,
+      "source_local_edits": null,
+      "source_manifest": null,
+      "crumb_jitter_m": 0.0,
+      "episode_sha256": "d5a9f451665d9cfbbc63a2b34931981916946ffecab2f0ee79cd7a6378a25bec"
+     },
+     "AUC": {
+      "m2": 0.707433,
+      "facts": 0.727346,
+      "pre": 0.727346,
+      "rule": 0.727346
+     },
+     "B": 1.0,
+     "B_pre": 1.0,
+     "B_rule": 1.0,
+     "V_end_s": 0.0,
+     "T_ratio": 0.984601,
+     "AUC_900": 0.915136,
+     "S_900": 0.0,
+     "AUC_count": 0.632039,
+     "S_count": 0.0,
+     "p_curve": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       25.58,
+       0.196
+      ],
+      [
+       49.9,
+       0.3823
+      ],
+      [
+       73.51,
+       0.5632
+      ],
+      [
+       81.95,
+       0.5632
+      ],
+      [
+       99.71,
+       0.7639
+      ],
+      [
+       113.94,
+       0.8729
+      ],
+      [
+       128.53,
+       1.0
+      ]
+     ],
+     "S": {
+      "m2": 0.0,
+      "facts": 0.0,
+      "pre": 0.0,
+      "rule": 0.0
+     }
+    },
+    {
+     "folder": "<run-dir>/x/cl-solo-s403/cl-solo/seed-403",
+     "seed": 403,
+     "used": true,
+     "excluded": null,
+     "success": true,
+     "stop": "goal_reached",
+     "facts_done": 10,
+     "facts_total": 10,
+     "work_done": 6,
+     "work_total": 6,
+     "completion_s": 128.52,
+     "sim_s": 130.53,
+     "H_s": 128.53,
+     "t_of_k_s": [
+      0.0,
+      25.58,
+      49.9,
+      73.51,
+      99.71,
+      113.94,
+      128.53
+     ],
+     "tools_out_of_k": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "condition": {
+      "people": 1,
+      "robot": null,
+      "human_policy": "engine",
+      "language": "off: no messages",
+      "task_dir": "configs/tasks/cleanup/engine/task.yaml",
+      "layout": "configs/tasks/cleanup/scene.yaml"
+     },
+     "provenance": {
+      "code_revision": null,
+      "source_local_edits": null,
+      "source_manifest": null,
+      "crumb_jitter_m": 0.0,
+      "episode_sha256": "0e53642c2bd3ec69ce2327e822e50e1b158ad9b07aa4611b8ea0cb3a86a706fc"
+     },
+     "AUC": {
+      "m2": 0.707433,
+      "facts": 0.727346,
+      "pre": 0.727346,
+      "rule": 0.727346
+     },
+     "B": 1.0,
+     "B_pre": 1.0,
+     "B_rule": 1.0,
+     "V_end_s": 0.0,
+     "T_ratio": 0.984601,
+     "AUC_900": 0.915136,
+     "S_900": 0.0,
+     "AUC_count": 0.632039,
+     "S_count": 0.0,
+     "p_curve": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       25.58,
+       0.196
+      ],
+      [
+       49.9,
+       0.3823
+      ],
+      [
+       73.51,
+       0.5632
+      ],
+      [
+       81.95,
+       0.5632
+      ],
+      [
+       99.71,
+       0.7639
+      ],
+      [
+       113.94,
+       0.8729
+      ],
+      [
+       128.53,
+       1.0
+      ]
+     ],
+     "S": {
+      "m2": 0.0,
+      "facts": 0.0,
+      "pre": 0.0,
+      "rule": 0.0
+     }
+    },
+    {
+     "folder": "<run-dir>/x/cl-solo-s404/cl-solo/seed-404",
+     "seed": 404,
+     "used": true,
+     "excluded": null,
+     "success": true,
+     "stop": "goal_reached",
+     "facts_done": 10,
+     "facts_total": 10,
+     "work_done": 6,
+     "work_total": 6,
+     "completion_s": 128.52,
+     "sim_s": 130.53,
+     "H_s": 128.53,
+     "t_of_k_s": [
+      0.0,
+      25.58,
+      49.9,
+      73.51,
+      99.71,
+      113.94,
+      128.53
+     ],
+     "tools_out_of_k": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "condition": {
+      "people": 1,
+      "robot": null,
+      "human_policy": "engine",
+      "language": "off: no messages",
+      "task_dir": "configs/tasks/cleanup/engine/task.yaml",
+      "layout": "configs/tasks/cleanup/scene.yaml"
+     },
+     "provenance": {
+      "code_revision": null,
+      "source_local_edits": null,
+      "source_manifest": null,
+      "crumb_jitter_m": 0.0,
+      "episode_sha256": "a7ac9ca7c0139aefdb21294613a47477c373cd718e5ee3bc33e1d03213bfca84"
+     },
+     "AUC": {
+      "m2": 0.707433,
+      "facts": 0.727346,
+      "pre": 0.727346,
+      "rule": 0.727346
+     },
+     "B": 1.0,
+     "B_pre": 1.0,
+     "B_rule": 1.0,
+     "V_end_s": 0.0,
+     "T_ratio": 0.984601,
+     "AUC_900": 0.915136,
+     "S_900": 0.0,
+     "AUC_count": 0.632039,
+     "S_count": 0.0,
+     "p_curve": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       25.58,
+       0.196
+      ],
+      [
+       49.9,
+       0.3823
+      ],
+      [
+       73.51,
+       0.5632
+      ],
+      [
+       81.95,
+       0.5632
+      ],
+      [
+       99.71,
+       0.7639
+      ],
+      [
+       113.94,
+       0.8729
+      ],
+      [
+       128.53,
+       1.0
+      ]
+     ],
+     "S": {
+      "m2": 0.0,
+      "facts": 0.0,
+      "pre": 0.0,
+      "rule": 0.0
+     }
+    },
+    {
+     "folder": "<run-dir>/x/cl-solo-s405/cl-solo/seed-405",
+     "seed": 405,
+     "used": true,
+     "excluded": null,
+     "success": true,
+     "stop": "goal_reached",
+     "facts_done": 10,
+     "facts_total": 10,
+     "work_done": 6,
+     "work_total": 6,
+     "completion_s": 128.52,
+     "sim_s": 130.53,
+     "H_s": 128.53,
+     "t_of_k_s": [
+      0.0,
+      25.58,
+      49.9,
+      73.51,
+      99.71,
+      113.94,
+      128.53
+     ],
+     "tools_out_of_k": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "condition": {
+      "people": 1,
+      "robot": null,
+      "human_policy": "engine",
+      "language": "off: no messages",
+      "task_dir": "configs/tasks/cleanup/engine/task.yaml",
+      "layout": "configs/tasks/cleanup/scene.yaml"
+     },
+     "provenance": {
+      "code_revision": null,
+      "source_local_edits": null,
+      "source_manifest": null,
+      "crumb_jitter_m": 0.0,
+      "episode_sha256": "497ec1fcf65309381a7295f7bb849e0a574ed3a322b0e117fbab3c00910a365c"
+     },
+     "AUC": {
+      "m2": 0.707433,
+      "facts": 0.727346,
+      "pre": 0.727346,
+      "rule": 0.727346
+     },
+     "B": 1.0,
+     "B_pre": 1.0,
+     "B_rule": 1.0,
+     "V_end_s": 0.0,
+     "T_ratio": 0.984601,
+     "AUC_900": 0.915136,
+     "S_900": 0.0,
+     "AUC_count": 0.632039,
+     "S_count": 0.0,
+     "p_curve": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       25.58,
+       0.196
+      ],
+      [
+       49.9,
+       0.3823
+      ],
+      [
+       73.51,
+       0.5632
+      ],
+      [
+       81.95,
+       0.5632
+      ],
+      [
+       99.71,
+       0.7639
+      ],
+      [
+       113.94,
+       0.8729
+      ],
+      [
+       128.53,
+       1.0
+      ]
+     ],
+     "S": {
+      "m2": 0.0,
+      "facts": 0.0,
+      "pre": 0.0,
+      "rule": 0.0
+     }
+    }
+   ]
+  },
+  "pair": {
+   "n": 5,
+   "n_given": 5,
+   "AUC": {
+    "m2": {
+     "n": 5,
+     "mean": 0.778543,
+     "sd": 0.0,
+     "median": 0.778543,
+     "min": 0.778543,
+     "max": 0.778543
+    },
+    "facts": {
+     "n": 5,
+     "mean": 0.79489,
+     "sd": 0.0,
+     "median": 0.79489,
+     "min": 0.79489,
+     "max": 0.79489
+    },
+    "pre": {
+     "n": 5,
+     "mean": 0.79489,
+     "sd": 0.0,
+     "median": 0.79489,
+     "min": 0.79489,
+     "max": 0.79489
+    },
+    "rule": {
+     "n": 5,
+     "mean": 0.79489,
+     "sd": 0.0,
+     "median": 0.79489,
+     "min": 0.79489,
+     "max": 0.79489
+    }
+   },
+   "AUC_900": {
+    "n": 5,
+    "mean": 0.935763,
+    "sd": 0.0,
+    "median": 0.935763,
+    "min": 0.935763,
+    "max": 0.935763
+   },
+   "AUC_count": {
+    "n": 5,
+    "mean": 0.693525,
+    "sd": 0.0,
+    "median": 0.693525,
+    "min": 0.693525,
+    "max": 0.693525
+   },
+   "S": {
+    "m2": {
+     "n": 5,
+     "mean": 1.0,
+     "sd": 0.0,
+     "median": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "facts": {
+     "n": 5,
+     "mean": 1.0,
+     "sd": 0.0,
+     "median": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "pre": {
+     "n": 5,
+     "mean": 1.0,
+     "sd": 0.0,
+     "median": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "rule": {
+     "n": 5,
+     "mean": 1.0,
+     "sd": 0.0,
+     "median": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "S_900": {
+    "n": 5,
+    "mean": 1.0,
+    "sd": 0.0,
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "S_count": {
+    "n": 5,
+    "mean": 1.0,
+    "sd": 0.0,
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "B": {
+    "n": 5,
+    "mean": 0.872715,
+    "sd": 0.0,
+    "median": 0.872715,
+    "min": 0.872715,
+    "max": 0.872715
+   },
+   "B_pre": {
+    "n": 5,
+    "mean": 0.872715,
+    "sd": 0.0,
+    "median": 0.872715,
+    "min": 0.872715,
+    "max": 0.872715
+   },
+   "B_rule": {
+    "n": 5,
+    "mean": 0.872715,
+    "sd": 0.0,
+    "median": 0.872715,
+    "min": 0.872715,
+    "max": 0.872715
+   },
+   "T_ratio": {
+    "n": 5,
+    "mean": 0.859266,
+    "sd": 0.0,
+    "median": 0.859266,
+    "min": 0.859266,
+    "max": 0.859266
+   },
+   "completion_s": {
+    "n": 5,
+    "mean": 112.16,
+    "sd": 0.0,
+    "median": 112.16,
+    "min": 112.16,
+    "max": 112.16
+   },
+   "H_s": {
+    "n": 5,
+    "mean": 112.17,
+    "sd": 0.0,
+    "median": 112.17,
+    "min": 112.17,
+    "max": 112.17
+   },
+   "code_revisions": [
+    "unknown"
+   ],
+   "crumb_jitter_m": [
+    0.0
+   ],
+   "excluded": [],
+   "runs": [
+    {
+     "folder": "<run-dir>/x/cl-pair-s401/cl-pair/seed-401",
+     "seed": 401,
+     "used": true,
+     "excluded": null,
+     "success": true,
+     "stop": "goal_reached",
+     "facts_done": 10,
+     "facts_total": 10,
+     "work_done": 6,
+     "work_total": 6,
+     "completion_s": 112.16,
+     "sim_s": 114.17,
+     "H_s": 112.17,
+     "t_of_k_s": [
+      0.0,
+      20.89,
+      20.89,
+      49.9,
+      70.5,
+      84.27,
+      112.17
+     ],
+     "tools_out_of_k": [
+      0,
+      2,
+      2,
+      2,
+      1,
+      1,
+      0
+     ],
+     "condition": {
+      "people": 2,
+      "robot": null,
+      "human_policy": "engine",
+      "language": "off: no messages",
+      "task_dir": "configs/tasks/cleanup/engine/task.yaml",
+      "layout": "configs/tasks/cleanup/scene_pair.yaml"
+     },
+     "provenance": {
+      "code_revision": null,
+      "source_local_edits": null,
+      "source_manifest": null,
+      "crumb_jitter_m": 0.0,
+      "episode_sha256": "49ae9604a521db0a9a54ee7e365479a3a5c6428dc2b361affaabfc99c3e143fc"
+     },
+     "AUC": {
+      "m2": 0.778543,
+      "facts": 0.79489,
+      "pre": 0.79489,
+      "rule": 0.79489
+     },
+     "B": 0.872715,
+     "B_pre": 0.872715,
+     "B_rule": 0.872715,
+     "V_end_s": 0.0,
+     "T_ratio": 0.859266,
+     "AUC_900": 0.935763,
+     "S_900": 1.0,
+     "AUC_count": 0.693525,
+     "S_count": 1.0,
+     "p_curve": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       20.89,
+       0.3176
+      ],
+      [
+       25.58,
+       0.3176
+      ],
+      [
+       49.9,
+       0.4985
+      ],
+      [
+       70.5,
+       0.7639
+      ],
+      [
+       84.27,
+       0.8729
+      ],
+      [
+       92.71,
+       0.8729
+      ],
+      [
+       112.17,
+       1.0
+      ]
+     ],
+     "S": {
+      "m2": 1.0,
+      "facts": 1.0,
+      "pre": 1.0,
+      "rule": 1.0
+     }
+    },
+    {
+     "folder": "<run-dir>/x/cl-pair-s402/cl-pair/seed-402",
+     "seed": 402,
+     "used": true,
+     "excluded": null,
+     "success": true,
+     "stop": "goal_reached",
+     "facts_done": 10,
+     "facts_total": 10,
+     "work_done": 6,
+     "work_total": 6,
+     "completion_s": 112.16,
+     "sim_s": 114.17,
+     "H_s": 112.17,
+     "t_of_k_s": [
+      0.0,
+      20.89,
+      20.89,
+      49.9,
+      70.5,
+      84.27,
+      112.17
+     ],
+     "tools_out_of_k": [
+      0,
+      2,
+      2,
+      2,
+      1,
+      1,
+      0
+     ],
+     "condition": {
+      "people": 2,
+      "robot": null,
+      "human_policy": "engine",
+      "language": "off: no messages",
+      "task_dir": "configs/tasks/cleanup/engine/task.yaml",
+      "layout": "configs/tasks/cleanup/scene_pair.yaml"
+     },
+     "provenance": {
+      "code_revision": null,
+      "source_local_edits": null,
+      "source_manifest": null,
+      "crumb_jitter_m": 0.0,
+      "episode_sha256": "b1ba45a76daa8c650328bad085690d9cc507ab70d892989476dbb3793dfa4ac4"
+     },
+     "AUC": {
+      "m2": 0.778543,
+      "facts": 0.79489,
+      "pre": 0.79489,
+      "rule": 0.79489
+     },
+     "B": 0.872715,
+     "B_pre": 0.872715,
+     "B_rule": 0.872715,
+     "V_end_s": 0.0,
+     "T_ratio": 0.859266,
+     "AUC_900": 0.935763,
+     "S_900": 1.0,
+     "AUC_count": 0.693525,
+     "S_count": 1.0,
+     "p_curve": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       20.89,
+       0.3176
+      ],
+      [
+       25.58,
+       0.3176
+      ],
+      [
+       49.9,
+       0.4985
+      ],
+      [
+       70.5,
+       0.7639
+      ],
+      [
+       84.27,
+       0.8729
+      ],
+      [
+       92.71,
+       0.8729
+      ],
+      [
+       112.17,
+       1.0
+      ]
+     ],
+     "S": {
+      "m2": 1.0,
+      "facts": 1.0,
+      "pre": 1.0,
+      "rule": 1.0
+     }
+    },
+    {
+     "folder": "<run-dir>/x/cl-pair-s403/cl-pair/seed-403",
+     "seed": 403,
+     "used": true,
+     "excluded": null,
+     "success": true,
+     "stop": "goal_reached",
+     "facts_done": 10,
+     "facts_total": 10,
+     "work_done": 6,
+     "work_total": 6,
+     "completion_s": 112.16,
+     "sim_s": 114.17,
+     "H_s": 112.17,
+     "t_of_k_s": [
+      0.0,
+      20.89,
+      20.89,
+      49.9,
+      70.5,
+      84.27,
+      112.17
+     ],
+     "tools_out_of_k": [
+      0,
+      2,
+      2,
+      2,
+      1,
+      1,
+      0
+     ],
+     "condition": {
+      "people": 2,
+      "robot": null,
+      "human_policy": "engine",
+      "language": "off: no messages",
+      "task_dir": "configs/tasks/cleanup/engine/task.yaml",
+      "layout": "configs/tasks/cleanup/scene_pair.yaml"
+     },
+     "provenance": {
+      "code_revision": null,
+      "source_local_edits": null,
+      "source_manifest": null,
+      "crumb_jitter_m": 0.0,
+      "episode_sha256": "33a807247d4fdbe874119ae45e474dc06a57245be4c8580c75ac88530dc51162"
+     },
+     "AUC": {
+      "m2": 0.778543,
+      "facts": 0.79489,
+      "pre": 0.79489,
+      "rule": 0.79489
+     },
+     "B": 0.872715,
+     "B_pre": 0.872715,
+     "B_rule": 0.872715,
+     "V_end_s": 0.0,
+     "T_ratio": 0.859266,
+     "AUC_900": 0.935763,
+     "S_900": 1.0,
+     "AUC_count": 0.693525,
+     "S_count": 1.0,
+     "p_curve": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       20.89,
+       0.3176
+      ],
+      [
+       25.58,
+       0.3176
+      ],
+      [
+       49.9,
+       0.4985
+      ],
+      [
+       70.5,
+       0.7639
+      ],
+      [
+       84.27,
+       0.8729
+      ],
+      [
+       92.71,
+       0.8729
+      ],
+      [
+       112.17,
+       1.0
+      ]
+     ],
+     "S": {
+      "m2": 1.0,
+      "facts": 1.0,
+      "pre": 1.0,
+      "rule": 1.0
+     }
+    },
+    {
+     "folder": "<run-dir>/x/cl-pair-s404/cl-pair/seed-404",
+     "seed": 404,
+     "used": true,
+     "excluded": null,
+     "success": true,
+     "stop": "goal_reached",
+     "facts_done": 10,
+     "facts_total": 10,
+     "work_done": 6,
+     "work_total": 6,
+     "completion_s": 112.16,
+     "sim_s": 114.17,
+     "H_s": 112.17,
+     "t_of_k_s": [
+      0.0,
+      20.89,
+      20.89,
+      49.9,
+      70.5,
+      84.27,
+      112.17
+     ],
+     "tools_out_of_k": [
+      0,
+      2,
+      2,
+      2,
+      1,
+      1,
+      0
+     ],
+     "condition": {
+      "people": 2,
+      "robot": null,
+      "human_policy": "engine",
+      "language": "off: no messages",
+      "task_dir": "configs/tasks/cleanup/engine/task.yaml",
+      "layout": "configs/tasks/cleanup/scene_pair.yaml"
+     },
+     "provenance": {
+      "code_revision": null,
+      "source_local_edits": null,
+      "source_manifest": null,
+      "crumb_jitter_m": 0.0,
+      "episode_sha256": "cea741d10f5a3703f32bd858b558e69309f4d622441a8cf2033a4edd85ac3050"
+     },
+     "AUC": {
+      "m2": 0.778543,
+      "facts": 0.79489,
+      "pre": 0.79489,
+      "rule": 0.79489
+     },
+     "B": 0.872715,
+     "B_pre": 0.872715,
+     "B_rule": 0.872715,
+     "V_end_s": 0.0,
+     "T_ratio": 0.859266,
+     "AUC_900": 0.935763,
+     "S_900": 1.0,
+     "AUC_count": 0.693525,
+     "S_count": 1.0,
+     "p_curve": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       20.89,
+       0.3176
+      ],
+      [
+       25.58,
+       0.3176
+      ],
+      [
+       49.9,
+       0.4985
+      ],
+      [
+       70.5,
+       0.7639
+      ],
+      [
+       84.27,
+       0.8729
+      ],
+      [
+       92.71,
+       0.8729
+      ],
+      [
+       112.17,
+       1.0
+      ]
+     ],
+     "S": {
+      "m2": 1.0,
+      "facts": 1.0,
+      "pre": 1.0,
+      "rule": 1.0
+     }
+    },
+    {
+     "folder": "<run-dir>/x/cl-pair-s405/cl-pair/seed-405",
+     "seed": 405,
+     "used": true,
+     "excluded": null,
+     "success": true,
+     "stop": "goal_reached",
+     "facts_done": 10,
+     "facts_total": 10,
+     "work_done": 6,
+     "work_total": 6,
+     "completion_s": 112.16,
+     "sim_s": 114.17,
+     "H_s": 112.17,
+     "t_of_k_s": [
+      0.0,
+      20.89,
+      20.89,
+      49.9,
+      70.5,
+      84.27,
+      112.17
+     ],
+     "tools_out_of_k": [
+      0,
+      2,
+      2,
+      2,
+      1,
+      1,
+      0
+     ],
+     "condition": {
+      "people": 2,
+      "robot": null,
+      "human_policy": "engine",
+      "language": "off: no messages",
+      "task_dir": "configs/tasks/cleanup/engine/task.yaml",
+      "layout": "configs/tasks/cleanup/scene_pair.yaml"
+     },
+     "provenance": {
+      "code_revision": null,
+      "source_local_edits": null,
+      "source_manifest": null,
+      "crumb_jitter_m": 0.0,
+      "episode_sha256": "3e9d8b78df792b855645a6e2ad558a5ed2b11510f0a814100cf9cf54305c6d40"
+     },
+     "AUC": {
+      "m2": 0.778543,
+      "facts": 0.79489,
+      "pre": 0.79489,
+      "rule": 0.79489
+     },
+     "B": 0.872715,
+     "B_pre": 0.872715,
+     "B_rule": 0.872715,
+     "V_end_s": 0.0,
+     "T_ratio": 0.859266,
+     "AUC_900": 0.935763,
+     "S_900": 1.0,
+     "AUC_count": 0.693525,
+     "S_count": 1.0,
+     "p_curve": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       20.89,
+       0.3176
+      ],
+      [
+       25.58,
+       0.3176
+      ],
+      [
+       49.9,
+       0.4985
+      ],
+      [
+       70.5,
+       0.7639
+      ],
+      [
+       84.27,
+       0.8729
+      ],
+      [
+       92.71,
+       0.8729
+      ],
+      [
+       112.17,
+       1.0
+      ]
+     ],
+     "S": {
+      "m2": 1.0,
+      "facts": 1.0,
+      "pre": 1.0,
+      "rule": 1.0
+     }
+    }
+   ]
+  }
+ },
+ "solo_task_durations_s": {
+  "ReturnTool_hand_brush": 8.44,
+  "Sweep_far_left": 24.32,
+  "Sweep_far_right": 23.61,
+  "Sweep_near_left": 25.58,
+  "Wipe_stain_3": 14.23,
+  "Wipe_stain_4": 17.76,
+  "Wipe_stain_8": 14.59
+ },
+ "scorer": {
+  "script": "scripts/run/cleanup/cleanup_score.py",
+  "code_revision": "5dd4c1e3cffb74a5338ecdaee22149c9076bc6e1",
+  "branch": "HEAD",
+  "script_modified": false,
+  "argv": [
+   "scripts/run/cleanup/cleanup_score.py",
+   "--calibrate",
+   "<calibration-dir>/cal.json",
+   "--ref-solo",
+   "<run-dir>/x/cl-solo-s401/cl-solo/seed-401",
+   "<run-dir>/x/cl-solo-s402/cl-solo/seed-402",
+   "<run-dir>/x/cl-solo-s403/cl-solo/seed-403",
+   "<run-dir>/x/cl-solo-s404/cl-solo/seed-404",
+   "<run-dir>/x/cl-solo-s405/cl-solo/seed-405",
+   "--ref-pair",
+   "<run-dir>/x/cl-pair-s401/cl-pair/seed-401",
+   "<run-dir>/x/cl-pair-s402/cl-pair/seed-402",
+   "<run-dir>/x/cl-pair-s403/cl-pair/seed-403",
+   "<run-dir>/x/cl-pair-s404/cl-pair/seed-404",
+   "<run-dir>/x/cl-pair-s405/cl-pair/seed-405"
+  ]
+ },
+ "created_utc": "2026-12-16 09:15:10 UTC"
+}

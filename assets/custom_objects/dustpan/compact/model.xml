@@ -1,0 +1,35 @@
+<mujoco model="dustpan_compact">
+  <asset>
+    <material name="pan" specular="0.5" shininess="0.6" reflectance="0.02" rgba="0.32 0.36 0.42 1" />
+    <mesh name="visual_0" file="visual/visual_0.obj" />
+    <mesh name="visual_1" file="visual/visual_1.obj" />
+    <mesh name="visual_2" file="visual/visual_2.obj" />
+    <mesh name="visual_3" file="visual/visual_3.obj" />
+    <mesh name="visual_4" file="visual/visual_4.obj" />
+  </asset>
+  <default>
+    <default class="region">
+      <geom group="1" conaffinity="0" contype="0" rgba="0 1 0 0" />
+    </default>
+    <default class="collision">
+      <geom group="0" rgba="0.5 0 0 0.5" density="1000.0" />
+    </default>
+  </default>
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom type="mesh" mesh="visual_0" material="pan" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_1" material="pan" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_2" material="pan" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_3" material="pan" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_4" material="pan" contype="0" conaffinity="0" group="1" density="0" />
+        <geom class="region" name="reg_bbox" type="box" pos="0 0 0" size="0.090000 0.065000 0.018000" />
+        <geom class="collision" type="box" size="0.055000 0.065000 0.001000" pos="-0.035000 0.000000 -0.017000" friction="0.25 0.005 0.0001" priority="1" />
+        <geom class="collision" type="box" size="0.055000 0.001500 0.012500" pos="-0.035000 0.063500 -0.004500" friction="0.25 0.005 0.0001" priority="1" />
+        <geom class="collision" type="box" size="0.055000 0.001500 0.012500" pos="-0.035000 -0.063500 -0.004500" friction="0.25 0.005 0.0001" priority="1" />
+        <geom class="collision" type="box" size="0.001500 0.065000 0.017500" pos="0.018500 0.000000 0.000500" friction="0.25 0.005 0.0001" priority="1" />
+        <geom class="collision" type="box" size="0.035000 0.012000 0.007000" pos="0.055000 0.000000 0.011000" friction="0.25 0.005 0.0001" priority="1" />
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

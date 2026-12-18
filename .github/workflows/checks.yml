@@ -1,0 +1,45 @@
+name: Repository checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  policy:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11"]
+    steps:
+      - name: Free disk space (the GPU build of PyTorch needs several GB)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install the CPU renderer for MuJoCo (MUJOCO_GL=osmesa)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libosmesa6
+      - name: Create development environment
+        run: make setup PYTHON=python CONSTRAINTS=requirements/runtime.txt
+      - name: Run the repository gate
+        run: make verify
+      - name: Test wheel installation
+        shell: bash
+        run: |
+          smoke_env="${RUNNER_TEMP}/wheel-smoke"
+          python -m venv "${smoke_env}"
+          "${smoke_env}/bin/python" -m pip install --disable-pip-version-check --no-deps dist/*.whl
+          # -I: ignore the checkout (current folder, PYTHONPATH) so the import must come from the installed wheel
+          "${smoke_env}/bin/python" -I -c "import sys, cooke, cooke.state_engine as g; paths = [cooke.__file__, g.__file__]; print(*paths); sys.exit(0 if all(p.startswith(sys.prefix) for p in paths) else 'imported from outside the wheel environment')"

@@ -1,0 +1,93 @@
+version: 1
+variant_id: smores_flat
+intention_provenance: authored intentions, not inferred mental states
+recovery_profiles:
+  pick_place: {strategy: pick_place, max_attempts: 2, active_time_s: 90.0, max_clearances: 3}
+atomics:
+  RecoverReleasedSkewer:
+    description: Retrieve one released displaced or crooked skewer into hand; preserve its actual roast history.
+    completion: The same skewer is held clear of its former support; no cooking or product credit.
+    skill: {motion: smores_native, backends: [native], catalogue: {kind: human}}
+    pre: ['recovery_ready(a,x)']
+    success: ['recovery_effect(a,x)']
+    actor_intentions: {human: Retrieve a displaced skewer for valid reassembly or physical discard.}
+  TakeOffSmoresLayer:
+    description: Lift one exposed layer from an incomplete or crooked assembly for reuse or parking.
+    completion: This single layer is physically held clear; no product credit.
+    skill: {motion: smores_native, backends: [native], catalogue: {kind: human}}
+    pre: ['recovery_ready(a,x)']
+    success: ['recovery_effect(a,x)']
+    actor_intentions: {human: Disassemble one exposed layer so the support can be repaired.}
+  ParkHeldMaterial:
+    description: Put the actually held ingredient in an empty own-side ingredient-dish cell to free the hand.
+    completion: The same ingredient is released and natively supported by the dish.
+    skill: {motion: smores_native, backends: [native], catalogue: {kind: human}}
+    pre: ['recovery_ready(a,x)']
+    success: ['recovery_effect(a,x)']
+    actor_intentions: {human: Retain a usable ingredient while freeing my hand for another repair.}
+  ParkHeldSkewer:
+    description: Park an actually held valid cooked skewer in the put-down region while retaining roast history.
+    completion: The same skewer is released and stable in the region; no heat or completion credit.
+    skill: {motion: smores_native, backends: [native], catalogue: {kind: human}}
+    pre: ['recovery_ready(a,x)']
+    success: ['recovery_effect(a,x)']
+    actor_intentions: {human: Free my hand to repair a receiving base without reheating the skewer.}
+  TakeLoadedSkewer:
+    description: Take a preloaded skewer by its near end; retain the mounted marshmallow.
+    completion: The loaded skewer is physically held and clear of its supply.
+    skill: {motion: smores_native, backends: [native], catalogue: {kind: human}}
+    pre: [hand_free(a), 'own_supply(a,s)', in_holder(s), 'mounted(m,s)', not_heat_started(m)]
+    success: ['held(a,s)', out_of_holder(s), 'mounted(m,s)']
+    actor_intentions: {human: Start a new roast when the retrieval deadlines allow it., human2: Start a new roast when the retrieval deadlines allow it.}
+  PlaceOnRack:
+    description: Put the held loaded skewer on a free pair of heater supports.
+    completion: Both supports touch the released skewer and the hand is free.
+    skill: {motion: smores_native, backends: [native], catalogue: {kind: human}}
+    pre: ['held(a,s)', 'mounted(m,s)', rack_free(r), rack_eligible(m)]
+    success: ['on_rack(s,r)', released(s), hand_free(a)]
+    actor_intentions: {human: Begin roasting with the grip toward the robot side and free the hand., human2: Begin roasting with the grip toward the robot side and free the hand.}
+  RemoveFromRack:
+    description: Retrieve a visibly toasted skewer before its marshmallow falls.
+    completion: The skewer is held, off its supports and outside the heat.
+    skill: {motion: smores_native, backends: [native], catalogue: {kind: human}}
+    pre: [hand_free(a), 'on_rack(s,r)']
+    success: ['held(a,s)', off_rack(s), removed_from_heat(s)]
+    actor_intentions: {human: Protect any roasting marshmallow before it falls whoever placed it., human2: Protect any roasting marshmallow before it falls whoever placed it.}
+  PlaceBottomCracker:
+    description: Place a bottom cracker on a free central shared assembly position.
+    completion: The released bottom cracker has native support at its assembly position.
+    skill: {motion: smores_native, backends: [native], catalogue: {kind: human}}
+    recovery: pick_place
+    pre: [hand_free(a), assembly_empty(p), exposed_material(c)]
+    success: ['bottom_supported(c,p)', released(c)]
+    actor_intentions: {human: Prepare a shared base my partner can continue., human2: Prepare a shared base my partner can continue.}
+  PlaceChocolate:
+    description: Put chocolate on a supported bottom cracker.
+    completion: Released chocolate is natively supported by that bottom cracker.
+    skill: {motion: smores_native, backends: [native], catalogue: {kind: human}}
+    recovery: pick_place
+    pre: [hand_free(a), 'bottom_supported(c,p)', exposed_material(h), chocolate_layer()]
+    success: ['chocolate_on_bottom(h,c)', released(h)]
+    actor_intentions: {human: Make a base ready before the next retrieval., human2: Continue any open shared base.}
+  AssembleSkewer:
+    description: Place the roasted marshmallow and its retained skewer on a prepared shared base.
+    completion: The released mounted marshmallow rests on the base after a valid first heat exit.
+    skill: {motion: smores_native, backends: [native], catalogue: {kind: human}}
+    pre: ['held(a,s)', outside_heat(m), roast_ok_at_exit(m), 'base_ready(p)']
+    success: ['marsh_on_base(m,p)', released(s), 'mounted(m,s)']
+    actor_intentions: {human: Finish the prepared shared work with the roasted skewer., human2: Finish the prepared shared work with the roasted skewer.}
+  PlaceTopCracker:
+    description: Put a top cracker on the roasted marshmallow, leaving its skewer in place.
+    completion: The released top cracker is supported by the mounted marshmallow.
+    skill: {motion: smores_native, backends: [native], catalogue: {kind: human}}
+    recovery: pick_place
+    pre: [hand_free(a), 'marsh_on_base(m,p)', released(s), exposed_material(t)]
+    success: ['top_on_marsh(t,m)', released(t)]
+    actor_intentions: {human: Finish any released assembly without touching its skewer., human2: Finish any released assembly without touching its skewer.}
+  DiscardSkewer:
+    description: Lay a failed skewer flat in a free own-side put-down area.
+    completion: The skewer is released inside the put-down region.
+    skill: {motion: smores_native, backends: [native], catalogue: {kind: human}}
+    pre: ['held(a,s)', failed_or_underdone(s)]
+    success: [discarded(s), released(s)]
+    actor_intentions: {human: Put the failed skewer down in my marked zone., human2: Put the failed skewer down in my marked zone.}

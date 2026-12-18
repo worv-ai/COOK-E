@@ -1,0 +1,85 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cooke"
+version = "1.0.3"
+description = "COOK-E: a simulated human-robot collaboration benchmark (five kitchen tasks)"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = {text = "MIT"}
+authors = [
+    {name = "COOK-E Authors"}
+]
+dependencies = [
+    "mujoco",
+    "numpy",
+    "scipy",
+    "meshcat",
+    "placo>=0.9.20",
+    "torch",
+    
+    "opencv-python",
+    "tyro",
+    "PyYAML>=6",
+]
+
+[project.optional-dependencies]
+astra = ["openai", "PyJWT[crypto]>=2.8,<3", "matplotlib>=3.6", "Pillow>=9"]
+viser = ["viser>=1.1.1,<2", "trimesh>=4,<5", "matplotlib>=3.6"]
+
+assets = ["coacd>=1.0"]
+
+export = ["pyarrow>=15", "tqdm>=4.66"]
+
+avatars = ["bpy"]
+dev = [
+    "jsonschema>=4,<5",
+    
+    "ruff==0.17.6",
+    "pytest>=8",
+    "build>=1",
+    "cooke[astra,export]",
+]
+
+[tool.setuptools.packages.find]
+
+
+
+where = ["."]
+include = ["cooke", "cooke.*"]
+exclude = ["cooke.state_engine.tests", "cooke.state_engine.tests.*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+cooke = ["**/*.json", "**/*.yaml", "**/*.yml", "**/*.c", "**/*.md"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+
+
+select = ["F", "E9", "B"]
+ignore = [
+    "B006",  
+    "B007",  
+    "B008",  
+    "B017",  
+    "B020",  
+    "B023",  
+    "B035",  
+    "B904",  
+    "B905",  
+]
+
+[tool.ruff.lint.per-file-ignores]
+
+"scripts/run/cleanup/cleanup_score.py" = ["F401", "F841"]
+"scripts/run/cleanup/score_metrics.py" = ["F841"]
+"scripts/run/fruit_skewer/skills_world.py" = ["F401"]
+"scripts/run/hybrid_run.py" = ["F401"]
+"scripts/run/replay_grid.py" = ["F401"]
+"tests/test_fruit_pattern4x4.py" = ["F401"]

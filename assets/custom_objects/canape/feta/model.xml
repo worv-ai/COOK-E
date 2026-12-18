@@ -1,0 +1,18 @@
+<mujoco model="feta">
+  <asset>
+    <material name="feta" specular="0.07" shininess="0.12" rgba="0.95 0.94 0.86 1" />
+    <material name="porous" specular="0.02" rgba="0.85 0.83 0.73 1" />
+    <mesh name="surface_feta" file="mesh/feta_contact.obj" />
+  </asset>
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom name="feta_visual" size="0.012 0.012 0.00375" type="box" contype="0" conaffinity="0" group="1" density="0" material="feta" />
+        <geom name="crumb_1" size="0.0011" pos="0.005 -0.003 0.00385" contype="0" conaffinity="0" group="1" density="0" material="porous" />
+        <geom name="crumb_2" size="0.0008" pos="-0.006 0.004 0.00385" contype="0" conaffinity="0" group="1" density="0" material="porous" />
+        <geom name="crumb_3" size="0.001" pos="0.001 0.007 0.00385" contype="0" conaffinity="0" group="1" density="0" material="porous" />
+      </body>
+      <geom name="feta_contact" type="mesh" condim="4" group="3" solref="0.01" rgba="0 0 0 0" mesh="surface_feta" mass="0.00549998111392" />
+    </body>
+  </worldbody>
+</mujoco>

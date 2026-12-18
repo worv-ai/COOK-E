@@ -1,0 +1,18 @@
+{
+  "_about": "Upstream sources committed under third_party/ (see README.md). Large files are not committed; not_committed says how to restore them.",
+  "robocasa": {
+    "url": "https://github.com/robocasa/robocasa.git",
+    "commit": "4f8a2980def75a55dff96b990745b83540425f09",
+    "not_committed": "Kitchen fixtures/textures (several GB) and Objaverse/datasets: bash scripts/tools/setup_kitchen.sh --download-assets (add --with-objects for Objaverse)"
+  },
+  "RoboDojo": {
+    "url": "https://github.com/RoboDojo-Benchmark/RoboDojo.git",
+    "commit": "726e9aabfaa642203722eb126f5eaf0f37f3e1ad",
+    "not_committed": "Only the I2RT YAM arm model (Assets/Robots/yam), one table material, env/ and env_cfg/ are committed here; the rest of RoboDojo is not needed by this benchmark"
+  },
+  "i2rt": {
+    "url": "https://github.com/i2rt-robotics/i2rt.git",
+    "commit": "120c3c81400171174604e503943f8d1ebc891058",
+    "not_committed": "Not vendored here. RoboDojo/Assets/Robots/yam is built from its yam/v1 model (MIT) by scripts/tools/yam_build_assets.py; licence in RoboDojo/Assets/Robots/yam/LICENSE.i2rt"
+  }
+}

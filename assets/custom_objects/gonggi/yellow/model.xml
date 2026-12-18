@@ -1,0 +1,23 @@
+<mujoco model="gonggi_yellow">
+  <asset>
+    <material name="plastic" specular="0.7" shininess="0.8" reflectance="0.04" rgba="0.96 0.8 0.12 1" />
+    <mesh name="visual_0" file="visual/visual_0.obj" />
+  </asset>
+  <default>
+    <default class="region">
+      <geom group="1" conaffinity="0" contype="0" rgba="0 1 0 0" />
+    </default>
+    <default class="collision">
+      <geom group="0" rgba="0.5 0 0 0.5" density="1000.0" />
+    </default>
+  </default>
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom type="mesh" mesh="visual_0" material="plastic" contype="0" conaffinity="0" group="1" density="0" />
+        <geom class="region" name="reg_bbox" type="box" pos="0 0 0" size="0.007840 0.008500 0.007689" />
+        <geom class="collision" type="box" size="0.004704 0.005100 0.007689" pos="0.000000 0.000000 0.000000" />
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

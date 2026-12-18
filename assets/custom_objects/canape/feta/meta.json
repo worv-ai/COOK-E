@@ -1,0 +1,11 @@
+{
+ "id": "custom/canape/feta",
+ "source": "Extracted from an earlier compiled Canapé development scene (not shipped); source_sha256 identifies its bytes.",
+ "source_sha256": "4d147dea6b3ee58a4713d658f2f40d70c849386ccc794d4ae08bba594a3c930c",
+ "note": "Baked as-is from the compiled scene (geometry, mesh scales, materials). The scene loader re-applies its own collision contact defaults and mass normalisation.",
+ "files": {
+  "mesh/feta_contact.obj": "feta_contact.obj"
+ },
+ "scene_root_inertial": null,
+ "root_geoms_wrapped": true
+}

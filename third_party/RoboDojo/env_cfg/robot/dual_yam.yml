@@ -1,0 +1,19 @@
+# Two I2RT YAM arms (Assets/Robots/yam, built by scripts/robodojo/yam_build_assets.py in the repo root) at exactly the
+# ARX X5 root poses of dual_x5.yml. "yam" is registered at runtime by scripts/robodojo/yam_robodojo_robot.py.
+robots:
+  - {
+    robot_type: arm,
+    robot_name: yam,
+    coupled: False,
+    default_root_pos: [-0.3, -0.45, 0.765],
+    default_root_rot: [0.707, 0, 0, 0.707],
+    grasp_perfect_direction: "top_down_little_right"
+  }
+  - {
+    robot_type: arm,
+    robot_name: yam,
+    coupled: False,
+    default_root_pos: [0.3, -0.45, 0.765],
+    default_root_rot: [0.707, 0, 0, 0.707],
+    grasp_perfect_direction: "top_down_little_left"
+  }

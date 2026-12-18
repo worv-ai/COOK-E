@@ -1,0 +1,415 @@
+name: sandwich
+sauce_visual_scale: 1.0
+title: 'Kitchen Cleanup (the YAM table): sweep and wipe with two shared tools'
+assembly: plate
+multiccd: true
+proxy_version: sandwich-physical-proxies-v1
+director: auto
+counter: preparation_counter_island
+guide: Clean up the kitchen table together. Sweep the crumbs into a dustpan with the one scrub brush and wipe
+  the coffee spills with the one grey towel; put both back where they were.
+layout: table.yaml
+kitchen:
+  arm: yam
+  base: fixed
+  counter_tops:
+    preparation_counter_island:
+      rgb:
+      - 1.0
+      - 1.0
+      - 1.0
+      texture: false
+objects:
+  bread:
+    kind: bread
+    xy:
+    - 0.41
+    - 0.16
+    mass: 0.04
+    yaw: 0.0001
+    z: 0.014
+    removed: true
+  bread_top:
+    kind: bread
+    xy:
+    - 0.41
+    - -0.16
+    mass: 0.04
+    yaw: 0.0001
+    z: 0.014
+    removed: true
+  turkey:
+    kind: turkey_slice
+    xy:
+    - 0.27
+    - 0.16
+    mass: 0.03
+    yaw: 0.0
+    removed: true
+  pickle:
+    kind: pickle_slice
+    xy:
+    - 0.25
+    - 0.0
+    mass: 0.025
+    yaw: -0.0
+    removed: true
+  tomato:
+    kind: tomato
+    xy:
+    - 0.26
+    - 0.31
+    mass: 0.12
+    cut_variant: tomato_slice
+    yaw: 1.5708
+    z: 0.014
+    removed: true
+  tomato_slice:
+    kind: tomato_slice
+    parked: true
+    xy:
+    - 0.26
+    - 0.31
+    mass: 0.03
+    removed: true
+  plate:
+    kind: plate
+    xy:
+    - 0.6518
+    - 0.0105
+    mass: 0.14
+    fixed: true
+    asset: plate/plate_1
+    scale: 1.1
+    yaw: 0.0128
+    removed: true
+  mayonnaise:
+    kind: condiment
+    xy:
+    - 0.8537
+    - 0.5279
+    color:
+    - 0.95
+    - 0.93
+    - 0.8
+    - 1
+    mass: 0.11
+    pour:
+      color:
+      - 0.97
+      - 0.95
+      - 0.84
+      fill: 1.0
+    yaw: 0.0
+    removed: true
+  toaster_0:
+    yaw: -1.5708
+    scale: 1.0
+    kind: fixture
+    asset: custom/toaster/toaster_0
+    xy:
+    - 10.0
+    - -0.0064
+  toaster_4:
+    yaw: -3.1416
+    scale: 1.0
+    kind: fixture
+    asset: custom/toaster/toaster_4slot_30mm_dualcontrol
+    xy:
+    - 10.0
+    - -0.47
+  cutting_board:
+    label: cutting_board_human
+    xy:
+    - 0.594
+    - 0.228
+    size:
+    - 0.3
+    - 0.22
+    thickness: 0.018
+    yaw: 3.4616
+    asset: custom/cutting_board/board_13_real
+    scale: 1.0
+    removed: true
+  dish_towel:
+    kind: objaverse
+    asset: custom/cloth/microfibre_real
+    xy:
+    - 0.739
+    - -0.07
+    yaw: 0.0
+    scale: 1.0
+    mass: 0.05
+  dustpan:
+    kind: objaverse
+    asset: custom/dustpan/compact_yellow
+    xy:
+    - 0.405
+    - 0.0
+    yaw: 3.1416
+    scale: 1.0
+    mass: 0.12
+  dustpan_r:
+    kind: objaverse
+    asset: custom/dustpan/compact_yellow
+    xy:
+    - 1.1
+    - 0.0
+    yaw: 0.0
+    scale: 1.0
+    mass: 0.12
+  hand_brush:
+    kind: objaverse
+    asset: custom/broom/iron_brush
+    xy:
+    - 0.74
+    - 0.077
+    yaw: 0.0
+    scale: 1.0
+    mass: 0.08
+  crumb_9:
+    kind: objaverse
+    asset: custom/gonggi/yellow
+    xy:
+    - 0.735
+    - 0.464
+    yaw: 0.0
+    scale: 1.0
+    mass: 0.0045
+  crumb_13:
+    kind: objaverse
+    asset: custom/gonggi/yellow
+    xy:
+    - 0.737
+    - 0.3735
+    yaw: 0.7
+    scale: 1.0
+    mass: 0.0045
+  crumb_20:
+    kind: objaverse
+    asset: custom/gonggi/yellow
+    xy:
+    - 0.737
+    - -0.2809
+    yaw: 1.4
+    scale: 1.0
+    mass: 0.0045
+  crumb_21:
+    kind: objaverse
+    asset: custom/gonggi/yellow
+    xy:
+    - 0.737
+    - -0.1924
+    yaw: 2.0999999999999996
+    scale: 1.0
+    mass: 0.0045
+  crumb_14:
+    kind: objaverse
+    asset: custom/gonggi/yellow
+    xy:
+    - 0.41
+    - 0.37
+    yaw: 2.8
+    scale: 1.0
+    mass: 0.0045
+  stain_4:
+    kind: objaverse
+    asset: custom/coffee_spot/spill_4
+    xy:
+    - 0.718
+    - 0.2372
+    yaw: 0.5
+    scale: 1.0
+    mass: 0.002
+    fixed: true
+  stain_3:
+    kind: objaverse
+    asset: custom/coffee_spot/spill_4
+    xy:
+    - 0.72
+    - -0.4143
+    yaw: 2.6
+    scale: 1.0
+    mass: 0.002
+    fixed: true
+  stain_8:
+    kind: objaverse
+    asset: custom/coffee_spot/spill_4
+    xy:
+    - 0.4553
+    - -0.3461
+    yaw: 0.5
+    scale: 1.0
+    mass: 0.002
+    fixed: true
+stations:
+  counter_human:
+    label: Person zone
+    xy:
+    - 0.38
+    - -0.0001
+    size:
+    - 0.3
+    - 1.3
+    color:
+    - 0.3
+    - 0.55
+    - 0.85
+    - 0.0
+    yaw: 0.0001
+  counter_robot:
+    label: Robot zone
+    xy:
+    - 0.9224
+    - -0.0
+    size:
+    - 0.3
+    - 1.3
+    color:
+    - 0.3
+    - 0.55
+    - 0.85
+    - 0.0
+    yaw: 0.0
+  fixture_zone:
+    label: Fixture zone
+    xy:
+    - 0.5939
+    - -0.3817
+    size:
+    - 0.4
+    - 0.4
+    color:
+    - 0.3
+    - 0.55
+    - 0.85
+    - 0.0
+    yaw: 0.0001
+  final_serving_area:
+    label: Serving plate
+    xy:
+    - 0.65
+    - 0.0075
+    size:
+    - 0.23
+    - 0.23
+    color:
+    - 0.12
+    - 0.72
+    - 0.46
+    - 0.0
+    yaw: 0.0006
+cameras:
+  first_person:
+    show: true
+    record: true
+  gr1_wrists:
+    show: true
+    offset:
+    - 0.06
+    - 0.07
+    - 0.12
+    fov: 85.0
+  panda_wrist:
+    show: true
+  robot:
+    show: all
+  third_person:
+    record: true
+  top_down:
+    record: false
+  human_right:
+    pos:
+    - 0.95
+    - 0.15
+    - 1.65
+    target:
+    - -0.3
+    - -0.25
+    - 1.05
+    fov: 50.0
+    show: false
+    record: false
+  human_left:
+    pos:
+    - -1.55
+    - 0.15
+    - 1.65
+    target:
+    - -0.3
+    - -0.25
+    - 1.05
+    fov: 50.0
+    show: false
+    record: false
+  camera_0:
+    label: top_down
+    pos:
+    - -0.3
+    - 0.05
+    - 2.4
+    yaw: 0.0
+    fov: 70.0
+    show: true
+    record: true
+  camera_1:
+    label: human_right
+    pos:
+    - 0.95
+    - 0.15
+    - 1.65
+    target:
+    - -0.3
+    - -0.25
+    - 1.05
+    fov: 50.0
+    show: true
+    record: true
+  camera_2:
+    label: human_left
+    pos:
+    - -1.55
+    - 0.15
+    - 1.65
+    target:
+    - -0.3
+    - -0.25
+    - 1.05
+    fov: 50.0
+    show: true
+    record: true
+  camera_3:
+    label: human_over
+    pos:
+    - -0.0281
+    - -0.5393
+    - 1.9601
+    target:
+    - -0.0315
+    - -0.0426
+    - 1.3717
+    fov: 75.0
+    show: true
+    record: true
+robots:
+  gr1:
+    base:
+      xy:
+      - -0.0233
+      - -0.0
+      yaw: 0.0001
+    l_shoulder_pitch: 0.15
+    l_shoulder_roll: 0.14
+    l_shoulder_yaw: 0.0
+    l_elbow_pitch: -0.38
+    l_wrist_yaw: 1.3
+    l_wrist_roll: 0.0
+    l_wrist_pitch: 0.0
+    r_shoulder_pitch: 0.15
+    r_shoulder_roll: -0.14
+    r_shoulder_yaw: 0.0
+    r_elbow_pitch: -0.38
+    r_wrist_yaw: -1.3
+    r_wrist_roll: 0.0
+    r_wrist_pitch: 0.0
+initial_stacks: []

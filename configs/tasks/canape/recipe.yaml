@@ -1,0 +1,103 @@
+name: canape
+layout: configs/tasks/canape/scene.yaml
+task_dir: configs/tasks/canape/engine
+goal:
+  scene_note: >-
+    Plate 1 is for the salmon canapes, plate 2 for the shrimp canapes and plate 3 for the ham-and-cheese canapes. Two
+    canapes go on each plate; a plate has no fixed spots.
+person:
+  style: disclosure
+  workspace: You use only the one set of ingredients at your own station.
+items:
+  ingredients:
+    cracker:
+      assets:
+      - custom/cracker/*
+      - custom/canape/cracker
+      kind: base
+    cucumber:
+      assets:
+      - custom/cucumber/*
+      - custom/canape/cucumber
+      kind: base
+    herb_cheese:
+      assets:
+      - custom/canape/herb_cheese
+      kind: topping
+    feta:
+      assets:
+      - custom/canape/feta
+      kind: topping
+    salmon:
+      assets:
+      - custom/canape/salmon
+      kind: topping
+    shrimp:
+      assets:
+      - lightwheel/shrimp/*
+      - custom/canape/shrimp
+      kind: topping
+    cheese:
+      assets:
+      - custom/cheese/swiss_square
+      - custom/canape/cheese
+      kind: topping
+    ham:
+      assets:
+      - custom/canape/ham
+      kind: topping
+  sauces: {}
+  spreads: []
+  containers:
+    bowl:
+      assets:
+      - custom/sauce_bowl/*
+      - custom/canape/sauce_bowl_*
+    bread_shelf:
+      assets:
+      - custom/bread_shelf/*
+    tray:
+      assets:
+      - tray/*
+  serving_plate: plate_1
+  serving_plates:
+  - plate_1
+  - plate_2
+  - plate_3
+  serving_station: final_serving_area
+  tools:
+    assets: []
+profile_schema:
+  bread:
+    values:
+    - none
+  toast:
+    values:
+    - none
+  cheese:
+    values:
+    - none
+  sauces:
+    subset_of: []
+  fillings:
+    counts_of: []
+    max: 0
+  must_not:
+    subset_of:
+    - shrimp
+profile:
+  sauces: []
+  fillings: {}
+  must_not: []
+recipe:
+  dwell_s: 0.5
+  steps:
+    salmon_canapes:
+      count: 2
+    shrimp_canapes:
+      count: 2
+    hamcheese_canapes:
+      count: 2
+sauce: {}
+served:
+  robot_says_done: false

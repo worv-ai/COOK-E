@@ -1,0 +1,58 @@
+version: 1
+goal_version: smores-free-board
+family: smores
+name: preloaded_rod_retaining_smores_flat
+variant_id: smores_flat
+scene_config: configs/tasks/smores/scene.yaml
+scene_variant: flat
+thermal_source: configs/tasks/smores/engine/thermal.yaml
+parameters:
+  N: {default: 4, domain: [1, 2, 3, 4], meaning: complete roasted s'mores}
+  K: {default: 4, domain: [1, 2, 3, 4], meaning: simultaneous rack occupancy (four positions along Y)}
+  spares_per_side: 0
+  holder: flat_supply_board
+  reheat: intact_underdone
+  chocolate: {default: true, source: runtime.yaml process.chocolate, meaning: chocolate layer flag}
+  top_cracker: {default: true, source: experiment task.smores.top_cracker (applied to runtime process.top_cracker),
+                meaning: "top cracker layer; false ends each s'more at the assembled toasted marshmallow"}
+actors:
+  human: {kind: human_proxy, embodiment: GR1, preemptive: false, uses_skills: true}
+  human2: {kind: human_proxy, embodiment: GR1, preemptive: false, uses_skills: true}
+  robot: {kind: external_policy, embodiment: dual_YAM_fixed, uses_skills: false}
+interruptions:
+  default_atomic_preemption: false
+  explicit_stop_continue: inherited contract (stop freezes hand motion only; heat and partner continue)
+resources:
+  supply: {per_side: 4, total_preloaded_rods: 8, spares_per_side: 0,
+           layout: one row on each supply board}
+  ingredients: {source_pools: [human, robot], crackers_per_smore: 2, chocolates_per_smore: 1, per_side: {cracker: 8, chocolate: 4},
+                dishes_per_side: {cracker: 2, chocolate: 1}, spares: 0}
+  assembly: {shared: true, slots: 4, location: one row on the central flat board, support: flat_board_floor, claim: per_atomic}
+  rack: {kind: continuous_apex_pair, authored_targets: 4, simultaneous_max: K, rod_axis: X with blunt end toward the placer}
+  putdown: {kind: "side-specific invisible worktop lanes from scene discard_regions; Robot X lane, Human two Y lanes",
+            replaces: discard bin}
+initial_state: [heater_on(), preloaded(s), raw(m), outside_heat(m)]
+dag:
+  roast: [TakeLoadedSkewer, PlaceOnRack, Roast, RemoveFromRack, AssembleSkewer]
+  base: [PlaceBottomCracker, PlaceChocolate, AssembleSkewer, PlaceTopCracker]
+  recovery: [RemoveFromRack, DiscardSkewer, TakeLoadedSkewer]
+  underdone_recovery: [RemoveFromRack, PlaceOnRack, Roast, RemoveFromRack]
+  autonomous_process: {Roast: irreversible measured dose, starts: physical_heat_entry, ends: physical_heat_exit,
+                       actor_resource: false}
+  temporal_window: {success: '40 <= cumulative_dose_at_latest_exit < 70 and intact and not discarded and no_forbidden_reentry', source: thermal.yaml}
+goal:
+  description: >-
+    make four s'mores together directly on the central shared board.
+  count: N
+  predicates: [bottom_supported(c,p), chocolate_on_bottom(h,c), marsh_on_base(m,p), roast_ok_at_exit(m),
+               top_on_marsh(t,m), mounted(m,s), all_released(p), stable(p), layer_order(p),
+               both_rod_ends_protrude(s), no_rod_cookie_penetration(s,p)]
+  chocolate_off: chocolate_on_bottom is dropped and the marshmallow rests on the bottom cracker
+  top_cracker_off: PlaceTopCracker is not offered and top_on_marsh is dropped; top crackers stay unused in the supply
+  distinct: each slot counts distinct skewer, marshmallow and materials
+  evidence: shared native pose/support/contact/dwell checks; no actor-specific correction
+failure_conditions: [insufficient_unfailed_supply, insufficient_materials, episode_limit, unrecoverable_error]
+atomic_failure_is_not_episode_failure: a fall fails that roast; with no spares solo can only continue while
+  enough unfailed skewers remain, H+H may use the partner's side
+execution_errors: {unsupported_motion_or_atomic: stop and record incomplete episode, retry: no silent success}
+notes: No turner or tray. Supply, rack and plated rods lie along X; the row of plating food centres runs along Y. Own supply blunt ends face their owner's standing side.

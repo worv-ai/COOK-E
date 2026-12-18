@@ -1,0 +1,17 @@
+{
+ "names": [
+  "grey towel",
+  "microfibre towel",
+  "dish towel",
+  "cloth"
+ ],
+ "mass": 0.04,
+ "grasp": "across its middle, from above",
+ "id": "custom/cloth/microfibre_real",
+ "size_m": [
+  0.15,
+  0.075,
+  0.0165
+ ],
+ "made_by": "scripts/tools/make_cleanup_props.py"
+}

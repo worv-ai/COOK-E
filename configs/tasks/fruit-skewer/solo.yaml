@@ -1,0 +1,11 @@
+version: 1
+task:
+  scene: configs/tasks/fruit-skewer/scene.yaml
+  recipe: configs/tasks/fruit-skewer/recipe.yaml
+  flags: configs/tasks/fruit-skewer/solo_profile.yaml
+limits:
+  simulation_s: 1800
+  wall_minutes: 240
+  success_hold_s: 2
+recording:
+  state_hz: 10

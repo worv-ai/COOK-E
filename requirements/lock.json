@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "external": {
+    "robocasa": {
+      "type": "git",
+      "repository": "https://github.com/robocasa/robocasa.git",
+      "revision": "4f8a2980def75a55dff96b990745b83540425f09"
+    },
+    "mujoco_menagerie": {
+      "type": "git",
+      "repository": "https://github.com/google-deepmind/mujoco_menagerie.git",
+      "revision": "e4049d0a3bfd58d2a3081614e6777d4007e3f86a"
+    },
+    "robosuite": {
+      "type": "git",
+      "repository": "https://github.com/ARISE-Initiative/robosuite.git",
+      "revision": "5ce6643f3092639d08f7b0f90ed1c6a84f50552c"
+    },
+    "molmoact2_bimanual_yam": {
+      "type": "huggingface_model",
+      "repository": "allenai/MolmoAct2-BimanualYAM",
+      "revision": "8dcbed66f2380e4393189c303ea72488eb9e63c2"
+    },
+    "pi05_molmoact_yam": {
+      "type": "huggingface_model",
+      "repository": "helen9975/pi05-molmoact-yam",
+      "revision": "6b50a13e959a6e4668d94df083056b6c6753f6bc"
+    },
+    "paligemma_tokenizer": {
+      "type": "huggingface_model",
+      "repository": "google/paligemma-3b-pt-224",
+      "revision": "35e4f46485b4d07967e7e9935bc3786aad50687c"
+    }
+  },
+  "runtime": {
+    "python": ">=3.11,<3.12",
+    "mujoco": "3.13.0",
+    "numpy": "2.2.5",
+    "numba": "0.61.2",
+    "scipy": "1.15.3"
+  },
+  "benchmark": {
+    "requirements": "requirements/benchmark.txt",
+    "python": "3.11.15",
+    "mujoco": "3.13.0",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "note": "the exact environment of the release's reference and H-R runs (verify_refs env.json); the 'runtime' block is an older teleoperation environment (requirements/runtime.txt)"
+  },
+  "kitchen": {
+    "sources": "configs/kitchens/dependencies.json",
+    "requirements": "requirements/benchmark.txt",
+    "note": "one environment: robosuite (pinned git commit) and its packages are in requirements/benchmark.txt, installed with --no-deps (robosuite declares mujoco<3.10; the kitchen builder runs on the benchmark's MuJoCo 3.13.0 and gives the same kitchens). RoboCasa 4f8a2980def75a55dff96b990745b83540425f09 is vendored in third_party/robocasa"
+  }
+}

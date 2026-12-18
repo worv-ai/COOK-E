@@ -1,0 +1,26 @@
+{
+  "simulation_s": 222.74,
+  "simulation_s_note": "the evaluation's time limit: 2 x 111.37 s, the one-human references of the ingredient_mats layout (variants.ingredient_mats)",
+  "target": 3,
+  "variants": {
+    "ingredient_mats": {
+      "recipe_options": {
+        "top_cracker": false
+      },
+      "scene_layout": "ingredient_mats",
+      "switch": "experiment task.scene_layout: ingredient_mats with task.smores.top_cracker: false",
+      "target": 3,
+      "simulation_s": 222.74,
+      "horizon": {
+        "status": "qualified",
+        "rule": "2 x the one-human completion_s of this variant (median of the reference seeds, rounded to 0.01 s)",
+        "solo_s": 111.37,
+        "measured_solo_s": 111.37000000034975,
+        "source_revision": "3d59b27e7cde9f4c1533d99c0172003263451706",
+        "evidence": [
+          "one-human references (seeds 0-4, 111.37 s each)"
+        ]
+      }
+    }
+  }
+}

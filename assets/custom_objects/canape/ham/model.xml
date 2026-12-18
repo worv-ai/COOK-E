@@ -1,0 +1,24 @@
+<mujoco model="ham">
+  <asset>
+    <texture type="2d" colorspace="linear" name="ham_tex" file="visual/ham.png" />
+    <material name="ham" texture="ham_tex" specular=".18" shininess=".12" texrepeat="1 1" texuniform="false" />
+    <mesh name="flat_ham" file="mesh/visual.obj" scale="1 1 2" />
+  </asset>
+  <default>
+    <default class="collision">
+      <geom rgba="0.5 0 0 0.5" />
+    </default>
+    <default class="region">
+      <geom contype="0" conaffinity="0" group="1" rgba="0 1 0 0" density="0" />
+    </default>
+  </default>
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom name="flat_visual" type="mesh" mesh="flat_ham" material="ham" contype="0" conaffinity="0" group="1" density="0" />
+        <geom class="collision" name="collision_00" type="mesh" mesh="flat_ham" group="3" mass=".008" condim="4" friction="1.5 .01 .001" solref=".01 1" />
+        <geom class="region" name="reg_bbox" type="box" size="0.025575 0.015 0.0025" rgba="0 0 0 0" />
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

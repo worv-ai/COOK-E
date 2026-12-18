@@ -1,0 +1,67 @@
+<mujoco model="cucumber">
+  <asset>
+    <texture type="2d" colorspace="linear" name="cucumber_tex" file="visual/cucumber.png" />
+    <material name="cucumber" texture="cucumber_tex" specular="0.35" />
+    <mesh name="visual_0" file="mesh/visual_0.obj" scale="1.17647 1.17647 1.75" />
+    <mesh name="surface_cucumber" file="mesh/cucumber_contact.obj" scale="1 1 1.75" />
+  </asset>
+  <default>
+    <default class="collision">
+      <geom rgba="0.5 0 0 0.5" />
+    </default>
+    <default class="region">
+      <geom contype="0" conaffinity="0" group="1" rgba="0 1 0 0" />
+    </default>
+  </default>
+  <worldbody>
+    <body>
+      <geom name="spread_dab0" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab1" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab2" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab3" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab4" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab5" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab6" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab7" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab8" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab9" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab10" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab11" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab12" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab13" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab14" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab15" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab16" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab17" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab18" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab19" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab20" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab21" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab22" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab23" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab24" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab25" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab26" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab27" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab28" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab29" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab30" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab31" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab32" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab33" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab34" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab35" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab36" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab37" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab38" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <geom name="spread_dab39" size="0.0125 0.0125 0.0011" type="ellipsoid" contype="0" conaffinity="0" group="1" rgba="1 1 1 0" density="0" />
+      <body>
+        <body name="object">
+          <geom name="slice_canape_40_g0" type="mesh" contype="0" conaffinity="0" group="1" density="0" material="cucumber" mesh="visual_0" />
+          <geom name="reg_bbox" class="region" size="0.02 0.02 0.0035" type="box" rgba="0 0 0 0" density="0" />
+        </body>
+      </body>
+      <geom name="slice_canape_40_g2" class="collision" type="mesh" condim="4" group="3" solref="0.01" mesh="surface_cucumber" mass="0.005999997621491581" />
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,17 @@
+{
+ "id": "custom/pickle/chip",
+ "names": [
+  "pickle slice",
+  "sliced pickle",
+  "pickle chips"
+ ],
+ "kind": "chip",
+ "pieces": 1,
+ "mass": 0.004,
+ "size_m": [
+  0.0342,
+  0.034,
+  0.0052
+ ],
+ "made_by": "scripts/tools/make_sandwich_condiments.py"
+}

@@ -1,0 +1,4 @@
+version: 1
+instructions_file: ../../../prompts/robot/instructions.md
+extra_files: [../../../prompts/robot/comm_on.md]
+goal_file: robot_goal.md

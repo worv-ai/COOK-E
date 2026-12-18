@@ -1,0 +1,146 @@
+{
+ "schema": "fruit_skillcheck/1",
+ "note": "Fruit skill duration measurements. build_costs uses successful examples for step families absent from the solo reference.",
+ "rows": [
+  {
+   "task": "PickSkewer_3",
+   "ok": true,
+   "t_start": 0.9,
+   "t_end": 12.58,
+   "episode": "v4bowls_00"
+  },
+  {
+   "task": "SkewerPiece_strawberry_3",
+   "ok": true,
+   "t_start": 13.19,
+   "t_end": 21.99,
+   "episode": "v4bowls_00"
+  },
+  {
+   "task": "TakeOffTop_3",
+   "ok": true,
+   "t_start": 22.6,
+   "t_end": 40.08,
+   "episode": "v4bowls_00"
+  },
+  {
+   "task": "SkewerPiece_strawberry_3",
+   "ok": true,
+   "t_start": 40.69,
+   "t_end": 50.28,
+   "episode": "v4bowls_00"
+  },
+  {
+   "task": "SkewerPiece_strawberry_3",
+   "ok": true,
+   "t_start": 50.89,
+   "t_end": 59.5,
+   "episode": "v4bowls_00"
+  },
+  {
+   "task": "SkewerPiece_strawberry_3",
+   "ok": true,
+   "t_start": 60.11,
+   "t_end": 68.29,
+   "episode": "v4bowls_00"
+  },
+  {
+   "task": "ServeSkewer_3",
+   "ok": true,
+   "t_start": 68.9,
+   "t_end": 76.97,
+   "episode": "v4bowls_00"
+  },
+  {
+   "task": "PickSkewer_3",
+   "ok": true,
+   "t_start": 0.9,
+   "t_end": 12.58,
+   "episode": "v4bowls_04"
+  },
+  {
+   "task": "SkewerPiece_pineapple_3",
+   "ok": true,
+   "t_start": 13.19,
+   "t_end": 22.56,
+   "episode": "v4bowls_04"
+  },
+  {
+   "task": "TakeOffTop_3",
+   "ok": false,
+   "t_start": 23.17,
+   "t_end": 48.8,
+   "episode": "v4bowls_04"
+  },
+  {
+   "task": "SkewerPiece_pineapple_3",
+   "ok": true,
+   "t_start": 49.41,
+   "t_end": 58.21,
+   "episode": "v4bowls_04"
+  },
+  {
+   "task": "SkewerPiece_pineapple_3",
+   "ok": true,
+   "t_start": 58.82,
+   "t_end": 67.38,
+   "episode": "v4bowls_04"
+  },
+  {
+   "task": "SkewerPiece_pineapple_3",
+   "ok": true,
+   "t_start": 67.99,
+   "t_end": 76.9,
+   "episode": "v4bowls_04"
+  },
+  {
+   "task": "ServeSkewer_3",
+   "ok": true,
+   "t_start": 77.51,
+   "t_end": 84.81,
+   "episode": "v4bowls_04"
+  },
+  {
+   "task": "PickSkewer_3",
+   "ok": true,
+   "t_start": 0.9,
+   "t_end": 12.58,
+   "episode": "v4bowls_06"
+  },
+  {
+   "task": "SkewerPiece_kiwi_3",
+   "ok": true,
+   "t_start": 13.19,
+   "t_end": 23.85,
+   "episode": "v4bowls_06"
+  },
+  {
+   "task": "TakeOffTop_3",
+   "ok": true,
+   "t_start": 24.46,
+   "t_end": 44.48,
+   "episode": "v4bowls_06"
+  },
+  {
+   "task": "SkewerPiece_kiwi_3",
+   "ok": true,
+   "t_start": 45.09,
+   "t_end": 54.63,
+   "episode": "v4bowls_06"
+  },
+  {
+   "task": "SkewerPiece_kiwi_3",
+   "ok": true,
+   "t_start": 55.24,
+   "t_end": 64.36,
+   "episode": "v4bowls_06"
+  },
+  {
+   "task": "ServeSkewer_3",
+   "ok": true,
+   "t_start": 64.97,
+   "t_end": 73.25,
+   "episode": "v4bowls_06"
+  }
+ ]
+}

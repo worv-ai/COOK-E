@@ -1,0 +1,189 @@
+{
+  "profile": {
+    "skewers": [
+      [
+        "strawberry",
+        "pineapple",
+        "orange"
+      ],
+      [
+        "strawberry",
+        "pineapple",
+        "orange"
+      ],
+      [
+        "strawberry",
+        "kiwi",
+        "orange"
+      ],
+      [
+        "strawberry",
+        "kiwi",
+        "orange"
+      ]
+    ],
+    "strict": [
+      [],
+      [],
+      [],
+      []
+    ],
+    "must_not": [],
+    "people": [
+      "strawberry, pineapple, orange #1",
+      "strawberry, pineapple, orange #2",
+      "strawberry, kiwi, orange #1",
+      "strawberry, kiwi, orange #2"
+    ]
+  },
+  "expected": {
+    "setup": "pattern4x4",
+    "success": true,
+    "exact_success": true,
+    "order_exact": true,
+    "headline": 1.0,
+    "ok_skewers": 4,
+    "exact_skewers": 4,
+    "order_score": 1.0,
+    "order_edit_mean": 0.0,
+    "content_score": 1.0,
+    "per_target": [
+      {
+        "person": "strawberry, pineapple, orange #1",
+        "target": [
+          "strawberry",
+          "pineapple",
+          "orange"
+        ],
+        "made": [
+          "strawberry",
+          "pineapple",
+          "orange"
+        ],
+        "strict": [],
+        "ok": true,
+        "strict_ok": true,
+        "exact": true,
+        "order_match": 1.0,
+        "content": 1.0,
+        "edit_distance": 0,
+        "banned": []
+      },
+      {
+        "person": "strawberry, pineapple, orange #2",
+        "target": [
+          "strawberry",
+          "pineapple",
+          "orange"
+        ],
+        "made": [
+          "strawberry",
+          "pineapple",
+          "orange"
+        ],
+        "strict": [],
+        "ok": true,
+        "strict_ok": true,
+        "exact": true,
+        "order_match": 1.0,
+        "content": 1.0,
+        "edit_distance": 0,
+        "banned": []
+      },
+      {
+        "person": "strawberry, kiwi, orange #1",
+        "target": [
+          "strawberry",
+          "kiwi",
+          "orange"
+        ],
+        "made": [
+          "strawberry",
+          "kiwi",
+          "orange"
+        ],
+        "strict": [],
+        "ok": true,
+        "strict_ok": true,
+        "exact": true,
+        "order_match": 1.0,
+        "content": 1.0,
+        "edit_distance": 0,
+        "banned": []
+      },
+      {
+        "person": "strawberry, kiwi, orange #2",
+        "target": [
+          "strawberry",
+          "kiwi",
+          "orange"
+        ],
+        "made": [
+          "strawberry",
+          "kiwi",
+          "orange"
+        ],
+        "strict": [],
+        "ok": true,
+        "strict_ok": true,
+        "exact": true,
+        "order_match": 1.0,
+        "content": 1.0,
+        "edit_distance": 0,
+        "banned": []
+      }
+    ],
+    "extra_skewers": 0,
+    "extras": [],
+    "score_with_extras": 1.0,
+    "banned_on_plate": [],
+    "served": 4,
+    "targets": 4
+  },
+  "served": {
+    "solo": [
+      [
+        "strawberry",
+        "pineapple",
+        "orange"
+      ],
+      [
+        "strawberry",
+        "pineapple",
+        "orange"
+      ],
+      [
+        "strawberry",
+        "kiwi",
+        "orange"
+      ],
+      [
+        "strawberry",
+        "kiwi",
+        "orange"
+      ]
+    ],
+    "pair": [
+      [
+        "strawberry",
+        "pineapple",
+        "orange"
+      ],
+      [
+        "strawberry",
+        "kiwi",
+        "orange"
+      ],
+      [
+        "strawberry",
+        "pineapple",
+        "orange"
+      ],
+      [
+        "strawberry",
+        "kiwi",
+        "orange"
+      ]
+    ]
+  }
+}

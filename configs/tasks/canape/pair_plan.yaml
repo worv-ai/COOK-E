@@ -1,0 +1,20 @@
+version: 1
+tasks:
+  - {id: cracker_1, skill: PlaceCracker_canape_1, actors: ["0"], duration_s: 5.44}
+  - {id: herbcheese_1, skill: PlaceHerbCheese_canape_1, actors: ["0"], duration_s: 6.41, after: {cracker_1: 0}}
+  - {id: salmon_1, skill: PlaceSalmon_canape_1, actors: ["0"], duration_s: 6.09, after: {herbcheese_1: 0}}
+  - {id: cucumber_4, skill: PlaceCucumber_canape_4, actors: ["0"], duration_s: 6.31, after: {salmon_1: 0}}
+  - {id: feta_4, skill: PlaceFeta_canape_4, actors: ["0"], duration_s: 6.99, after: {cucumber_4: 0}}
+  - {id: shrimp_4, skill: PlaceShrimp_canape_4, actors: ["0"], duration_s: 7.39, after: {feta_4: 0}}
+  - {id: cucumber_5, skill: PlaceCucumber_canape_5, actors: ["0"], duration_s: 6.81, after: {shrimp_4: 0}}
+  - {id: feta_5, skill: PlaceFeta_canape_5, actors: ["0"], duration_s: 5.61, after: {cucumber_5: 0}}
+  - {id: shrimp_5, skill: PlaceShrimp_canape_5, actors: ["0"], duration_s: 6.76, after: {feta_5: 0}}
+  - {id: cracker_7, skill: PlaceCracker_canape_7, actors: ["1"], duration_s: 5.16}
+  - {id: cheese_7, skill: PlaceCheese_canape_7, actors: ["1"], duration_s: 5.6, after: {cracker_7: 0}}
+  - {id: ham_7, skill: PlaceHam_canape_7, actors: ["1"], duration_s: 6.65, after: {cheese_7: 0}}
+  - {id: cracker_2, skill: PlaceCracker_canape_2, actors: ["1"], duration_s: 6.52, after: {ham_7: 0}}
+  - {id: herbcheese_2, skill: PlaceHerbCheese_canape_2, actors: ["1"], duration_s: 5.93, after: {cracker_2: 0}}
+  - {id: salmon_2, skill: PlaceSalmon_canape_2, actors: ["1"], duration_s: 7.05, after: {herbcheese_2: 0}}
+  - {id: cracker_8, skill: PlaceCracker_canape_8, actors: ["1"], duration_s: 5.57, after: {salmon_2: 0}}
+  - {id: cheese_8, skill: PlaceCheese_canape_8, actors: ["1"], duration_s: 6.15, after: {cracker_8: 0}}
+  - {id: ham_8, skill: PlaceHam_canape_8, actors: ["1"], duration_s: 5.96, after: {cheese_8: 0}}

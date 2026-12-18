@@ -1,0 +1,43 @@
+<mujoco model="spread_jar_blueberry_jam">
+  <asset>
+    <material name="glass" rgba="0.86 0.93 0.95 0.32" specular="1" shininess="0.9" reflectance="0.05" />
+    <mesh name="visual_0" file="visual/visual_0.obj" />
+    <texture type="2d" name="label_tex" file="visual/label.png" />
+    <material name="label" rgba="1 1 1 1" specular="0.2" shininess="0.3" texture="label_tex" />
+    <mesh name="visual_1" file="visual/visual_1.obj" />
+  </asset>
+  <default>
+    <default class="region">
+      <geom group="1" conaffinity="0" contype="0" rgba="0 1 0 0" />
+    </default>
+    <default class="collision">
+      <geom group="0" rgba="0.5 0 0 0.5" density="1000.0" />
+    </default>
+  </default>
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom type="mesh" mesh="visual_0" material="glass" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_1" material="label" contype="0" conaffinity="0" group="1" density="0" />
+        <geom class="region" name="reg_bbox" type="box" pos="0 0 0" size="0.035400 0.035400 0.047500" />
+        <geom class="collision" type="cylinder" size="0.034000 0.003000" pos="0.000000 0.000000 -0.044500" />
+        <geom class="collision" type="box" size="0.003250 0.006858 0.047500" pos="0.031140 0.006194 0.000000" quat="0.995185 0.000000 0.000000 0.098017" />
+        <geom class="collision" type="box" size="0.003250 0.006858 0.047500" pos="0.026399 0.017639 0.000000" quat="0.956940 0.000000 0.000000 0.290285" />
+        <geom class="collision" type="box" size="0.003250 0.006858 0.047500" pos="0.017639 0.026399 0.000000" quat="0.881921 0.000000 0.000000 0.471397" />
+        <geom class="collision" type="box" size="0.003250 0.006858 0.047500" pos="0.006194 0.031140 0.000000" quat="0.773010 0.000000 0.000000 0.634393" />
+        <geom class="collision" type="box" size="0.003250 0.006858 0.047500" pos="-0.006194 0.031140 0.000000" quat="0.634393 0.000000 0.000000 0.773010" />
+        <geom class="collision" type="box" size="0.003250 0.006858 0.047500" pos="-0.017639 0.026399 0.000000" quat="0.471397 0.000000 0.000000 0.881921" />
+        <geom class="collision" type="box" size="0.003250 0.006858 0.047500" pos="-0.026399 0.017639 0.000000" quat="0.290285 0.000000 0.000000 0.956940" />
+        <geom class="collision" type="box" size="0.003250 0.006858 0.047500" pos="-0.031140 0.006194 0.000000" quat="0.098017 0.000000 0.000000 0.995185" />
+        <geom class="collision" type="box" size="0.003250 0.006858 0.047500" pos="-0.031140 -0.006194 0.000000" quat="-0.098017 0.000000 0.000000 0.995185" />
+        <geom class="collision" type="box" size="0.003250 0.006858 0.047500" pos="-0.026399 -0.017639 0.000000" quat="-0.290285 0.000000 0.000000 0.956940" />
+        <geom class="collision" type="box" size="0.003250 0.006858 0.047500" pos="-0.017639 -0.026399 0.000000" quat="-0.471397 0.000000 0.000000 0.881921" />
+        <geom class="collision" type="box" size="0.003250 0.006858 0.047500" pos="-0.006194 -0.031140 0.000000" quat="-0.634393 0.000000 0.000000 0.773010" />
+        <geom class="collision" type="box" size="0.003250 0.006858 0.047500" pos="0.006194 -0.031140 0.000000" quat="-0.773010 0.000000 0.000000 0.634393" />
+        <geom class="collision" type="box" size="0.003250 0.006858 0.047500" pos="0.017639 -0.026399 0.000000" quat="-0.881921 0.000000 0.000000 0.471397" />
+        <geom class="collision" type="box" size="0.003250 0.006858 0.047500" pos="0.026399 -0.017639 0.000000" quat="-0.956940 0.000000 0.000000 0.290285" />
+        <geom class="collision" type="box" size="0.003250 0.006858 0.047500" pos="0.031140 -0.006194 0.000000" quat="-0.995185 0.000000 0.000000 0.098017" />
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

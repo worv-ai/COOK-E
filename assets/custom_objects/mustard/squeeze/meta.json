@@ -1,0 +1,17 @@
+{
+ "id": "custom/mustard/squeeze",
+ "names": [
+  "mustard bottle",
+  "mustard squeeze bottle",
+  "condiment bottle"
+ ],
+ "kind": "squeeze",
+ "mass": 0.11,
+ "spout": "top centre",
+ "size_m": [
+  0.0428,
+  0.069,
+  0.162
+ ],
+ "made_by": "scripts/tools/make_sandwich_condiments.py"
+}

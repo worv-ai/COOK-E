@@ -1,0 +1,93 @@
+name: kitchen_cleanup_v13
+family: cleanup
+layout: configs/scenarios/cooke_cleanup_ep1_v13.yaml
+
+robot_goal_on: >-
+  Clean up the kitchen table together with the person after making sandwiches: sweep up the crumbs and wipe the table.
+
+robot_note: >-
+  A two-armed robot works on the other side of the table at the same time. You share one scrub brush and one grey
+  towel with the robot; it has its own dustpan. If the robot has the one you need, you can ask it to hand it over.
+
+rules_text:
+  - The crumbs are swept with the one scrub brush into a dustpan (the person's in front of him, or the one on the
+    robot's side); a crumb in either dustpan is done. The dustpans are not emptied.
+  - The coffee spills are wiped with the one grey towel.
+  - The scrub brush and the grey towel are shared by the person and the robot; whoever is not using one leaves it
+    where the other can reach it.
+  - At the end every cleaning tool is back in its place (the brush, both dustpans and the towel where they were).
+
+objects: {}
+
+places:
+  dustpan: {body: dustpan, mode: local, local_box: [-0.09, 0.017, -0.062, 0.062, -0.017, 0.03], group: dustpan}
+  dustpan_r: {body: dustpan_r, mode: local, local_box: [-0.09, 0.017, -0.062, 0.062, -0.017, 0.03], group: dustpan}
+
+tools:
+  hand_brush: {home_tol: 0.07, label: scrub brush}
+  dustpan: {home_tol: 0.07, label: dustpan}
+  dustpan_r: {home_tol: 0.07, label: robot's dustpan}
+  dish_towel: {home_tol: 0.07, use: wipe, label: grey towel}
+
+reach:
+  normal_only: all
+
+crumbs:
+  prefix: crumb_
+  real_contact: true
+  max_left: 0
+  pans_emptied: false
+  pan_walls: true
+  pan_entry: open_edge
+  obstacles: true
+  zones:
+    far_left: {box: [0.66, 0.80, 0.30, 0.52], label: on the far left, said: "on my left, near you"}
+    far_right: {box: [0.66, 0.80, -0.33, -0.14], label: on the far right, said: "on my right, near you"}
+    near_left: {box: [0.40, 0.52, 0.30, 0.42], label: on the near left, said: "on my left, near me"}
+  blockers: []
+  lane_ends: [dish_towel]
+
+sweep_sets:
+  - {broom: hand_brush, pan: dustpan}
+  - {broom: hand_brush, pan: dustpan_r}
+
+pair_sweep_shared: true
+pair_roles:
+  person: {pan: dustpan, sweep: [near_left, far_left, far_right]}
+  partner: {pan: dustpan_r, sweep: [near_left, far_left, far_right]}
+pair_yield: {tools: [hand_brush, dish_towel], away_m: 0.12, max_wait_s: 4.0}
+keep_tools: true
+sweep_skip_empty: true
+same_grip: [hand_brush, dish_towel]
+same_grip_poses:
+  partner:
+    dish_towel:
+      l: {p: [-0.052456, -0.048677, -0.169789], R: [-0.388962, -0.019377, 0.92105, 0.016478, -0.999765, -0.014074, 0.921107, 0.009703, 0.38919]}
+      r: {p: [-0.051481, 0.049152, -0.170265], R: [-0.388969, 0.022539, 0.920975, -0.025899, -0.999573, 0.013524, 0.920887, -0.018592, 0.389387]}
+    hand_brush:
+      l: {p: [-0.078717, -0.043732, -0.176328], R: [-0.402057, -0.084288, 0.911727, 0.031401, -0.996437, -0.078273, 0.915076, -0.002841, 0.403271]}
+      r: {p: [-0.080908, 0.042555, -0.174997], R: [-0.405138, 0.06684, 0.911809, 0.012705, -0.996816, 0.078717, 0.914167, 0.043476, 0.402999]}
+  person:
+    dish_towel:
+      l: {p: [-0.051441, -0.049135, -0.170271], R: [0.383986, 0.02426, 0.92302, -0.029484, 0.999467, -0.014004, -0.922868, -0.021837, 0.384497]}
+      r: {p: [-0.053373, 0.04827, -0.169357], R: [0.386076, -0.015471, 0.922337, 0.005878, 0.99988, 0.014311, -0.922448, -0.000104, 0.38612]}
+    hand_brush:
+      l: {c: 0.17, p: [-0.080588, -0.043052, -0.174938], R: [0.384474, 0.069689, 0.920502, -0.0111, 0.997423, -0.070876, -0.923069, 0.017033, 0.384257]}
+      r: {c: 0.11, p: [-0.076997, 0.048151, -0.177529], R: [0.419889, -0.065687, 0.905195, -0.039993, 0.995069, 0.09076, -0.906694, -0.07431, 0.415192]}
+
+stains:
+  stain_4: {label: coffee spill on the far left, said: coffee spill on my left near you}
+  stain_3: {label: coffee spill on the far right, said: coffee spill on my right near you}
+  stain_8: {label: coffee spill on the near right, said: coffee spill on my right near me}
+wipe:
+  coverage: 0.9
+  clear_m: 0.08
+
+robot_feasible: [[swept, far_left], [swept, far_right], [clean, stain_4], [clean, stain_3]]
+
+schedule_order: [TakeFromRobot, Sweep, PickCrumb, Wipe, ReturnTool]
+schedule_order_pair: [TakeFromRobot, Sweep, PickCrumb, Wipe, ReturnTool]
+schedule_order_engine: [TakeFromRobot, Sweep/near_left, Sweep/far_left, Sweep/far_right, Sweep, PickCrumb,
+                        Wipe/stain_4, Wipe/stain_3, Wipe/stain_8, Wipe, ReturnTool]
+schedule_order_engine_pair: [TakeFromRobot, Sweep/near_left, Sweep/far_left, Sweep/far_right, Sweep, PickCrumb,
+                             Wipe/stain_4, Wipe/stain_3, Wipe/stain_8, Wipe, ReturnTool]

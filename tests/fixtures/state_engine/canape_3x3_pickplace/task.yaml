@@ -1,0 +1,85 @@
+name: canape_3x3
+family: canape
+variant: pickplace_cheese_and_garnish
+serving:
+  plate_1: {menu: salmon, count: 3}
+  plate_2: {menu: shrimp, count: 3}
+  plate_3: {menu: hamcheese, count: 3}
+slots:
+  canape_1: salmon
+  canape_2: salmon
+  canape_3: salmon
+  canape_4: shrimp
+  canape_5: shrimp
+  canape_6: shrimp
+  canape_7: hamcheese
+  canape_8: hamcheese
+  canape_9: hamcheese
+canapes:
+  salmon:
+    base: cracker
+    cheese: false
+    toppings:
+      herb_cheese: 1
+      salmon: 1
+      caperberry: 1
+    order:
+    - herb_cheese
+    - salmon
+    - caperberry
+  shrimp:
+    base: cucumber
+    cheese: false
+    toppings:
+      feta: 1
+      shrimp: 1
+      lemon: 1
+    order:
+    - feta
+    - shrimp
+    - lemon
+  hamcheese:
+    base: cracker
+    cheese: false
+    toppings:
+      cheese: 1
+      ham: 1
+      olive: 1
+    order:
+    - cheese
+    - ham
+    - olive
+actor_sets:
+  person: h
+  person:other: r
+  robot: r
+goal:
+- complete(canape_1)
+- complete(canape_2)
+- complete(canape_3)
+- complete(canape_4)
+- complete(canape_5)
+- complete(canape_6)
+- complete(canape_7)
+- complete(canape_8)
+- complete(canape_9)
+- menu_on_plate(salmon, plate_1)
+- menu_on_plate(shrimp, plate_2)
+- menu_on_plate(hamcheese, plate_3)
+- nothing_held
+- safe
+schedule_order:
+- PlaceCracker
+- PlaceCucumber
+- PlaceHerbCheese
+- PlaceFeta
+- PlaceCheese
+- PlaceSalmon
+- PlaceShrimp
+- PlaceHam
+- PlaceCaperberry
+- PlaceLemon
+- PlaceOlive
+policies:
+  scheduler: exact
+  tie_break: seeded_random

@@ -1,0 +1,9 @@
+version: 1
+task:
+  scene: configs/tasks/sandwich/scene.yaml
+  recipe: configs/tasks/sandwich/recipe.yaml
+simulation_s: 142.32
+human:
+  task_times: configs/tasks/sandwich/task_times.json
+evaluation:
+  calibration: configs/tasks/sandwich/score.json

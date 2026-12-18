@@ -1,0 +1,53 @@
+name: scene
+title: Fruit skewers (robot rig at x 1.02; four bowls of strawberry, orange, kiwi and pineapple pieces at 1.25 x)
+layout: table.yaml
+kitchen: {arm: yam, base: fixed, rig: {xy: [1.02, 0.0], yaw: -3.1416}, counter_tops: {preparation_counter_island: {rgb: [1.0, 1.0, 1.0], texture: false}}}
+objects:
+  plate: {yaw: 0.0005, scale: 1.3, mass: 0.14, fixed: true, kind: objaverse, xy: [0.636, -0.12], asset: plate/plate_1, label: serving_plate, pose: {pos: [0.63595, -0.12004, -0.00781], quat: [1.0, 5.0e-06, -2.4e-05, 0.000237]}}
+  board_person: {yaw: -3.1388, scale: 1.5, mass: 0.15, kind: objaverse, asset: cutting_board/cutting_board_13, xy: [0.38, -0.0], label: cutting_board_human, pose: {pos: [0.37875, -0.00024, -0.0107], quat: [0.001404, 0.0, 0.0, -0.999999]}}
+  board_robot: {yaw: 0.0001, scale: 1.5, mass: 0.15, kind: objaverse, asset: cutting_board/cutting_board_13, xy: [0.89, -0.0], label: cutting_board_robot, pose: {pos: [0.89001, -0.0, -0.0107], quat: [1.0, 0.0, -0.0, 6.8e-05]}}
+  bowl_pineapple: {yaw: -0.0002, scale: 1.2, mass: 0.15, kind: objaverse, asset: custom/sauce_bowl/shallow_14cm, xy: [0.6382, -0.5282], label: bowl_pineapple, pose: {pos: [0.63819, -0.52817, -0.00063], quat: [1.000000, 0.000001, 0.000000, -0.000078]}}
+  bowl_strawberry: {yaw: 0.0002, scale: 1.2, mass: 0.15, kind: objaverse, asset: custom/sauce_bowl/shallow_14cm, xy: [0.6382, -0.3518], label: bowl_strawberry, pose: {pos: [0.63821, -0.35178, -0.00063], quat: [1.000000, 0.000002, 0.000001, 0.000119]}}
+  bowl_orange: {yaw: -0.0, scale: 1.2, mass: 0.15, kind: objaverse, asset: custom/sauce_bowl/shallow_14cm, xy: [0.6382, 0.5282], label: bowl_orange, pose: {pos: [0.63820, 0.52820, -0.00063], quat: [1.000000, 0.000001, 0.000000, -0.000003]}}
+  bowl_kiwi: {yaw: -0.0002, scale: 1.2, mass: 0.15, kind: objaverse, asset: custom/sauce_bowl/shallow_14cm, xy: [0.6382, 0.3518], label: bowl_kiwi, pose: {pos: [0.63819, 0.35181, -0.00063], quat: [1.000000, -0.000004, -0.000006, -0.000104]}}
+  holder_shared: {yaw: -0.0006, scale: 1.0, mass: 1.0, kind: objaverse, asset: custom/skewer_holder, xy: [0.6212, 0.1259], label: skewer_holder_shared, pose: {pos: [0.6212, 0.1259, -0.01507], quat: [1.0, 3.4e-05, 6.0e-05, -0.000287]}}
+  skewer_1: {yaw: -0.7381, scale: 1.0, mass: 0.004, kind: objaverse, asset: custom/fruit/skewer, xy: [0.5864, 0.1605], pose: {pos: [0.58641, 0.16051, 0.13943], quat: [0.248111, -0.710834, 0.294847, 0.588406]}}
+  skewer_2: {yaw: -1.5713, scale: 1.0, mass: 0.004, kind: objaverse, asset: custom/fruit/skewer, xy: [0.6212, 0.1750], pose: {pos: [0.62125, 0.17504, 0.13941], quat: [-0.450662, 0.544792, -0.543941, -0.451923]}}
+  skewer_3: {yaw: -0.0005, scale: 1.0, mass: 0.004, kind: objaverse, asset: custom/fruit/skewer, xy: [0.5722, 0.1259], pose: {pos: [0.57223, 0.12592, 0.13949], quat: [0.000258, -0.768892, 0.000275, 0.639378]}}
+  skewer_4: {yaw: 0.7449, scale: 1.0, mass: 0.004, kind: objaverse, asset: custom/fruit/skewer, xy: [0.5862, 0.0915], pose: {pos: [0.58618, 0.09149, 0.13943], quat: [0.249608, 0.710799, 0.294959, -0.587758]}}
+  skewer_5: {yaw: 1.5693, scale: 1.0, mass: 0.004, kind: objaverse, asset: custom/fruit/skewer, xy: [0.6212, 0.0767], pose: {pos: [0.62119, 0.07675, 0.13940], quat: [0.451037, 0.544568, 0.544199, -0.451507]}}
+  skewer_6: {yaw: -2.4008, scale: 1.0, mass: 0.004, kind: objaverse, asset: custom/fruit/skewer, xy: [0.6562, 0.1603], pose: {pos: [0.65621, 0.16034, 0.13942], quat: [-0.587669, 0.295203, -0.710742, -0.249691]}}
+  skewer_7: {yaw: 3.1408, scale: 1.0, mass: 0.004, kind: objaverse, asset: custom/fruit/skewer, xy: [0.6702, 0.1259], pose: {pos: [0.67021, 0.12586, 0.13948], quat: [0.639267, -0.000372, 0.768985, 0.000561]}}
+  skewer_8: {yaw: 2.4446, scale: 1.0, mass: 0.004, kind: objaverse, asset: custom/fruit/skewer, xy: [0.6554, 0.0907], pose: {pos: [0.65544, 0.09069, 0.13943], quat: [-0.586522, -0.301724, -0.708020, 0.252313]}}
+  strawberry_1: {yaw: 0.0606, scale: 1.25, mass: 0.012, kind: objaverse, asset: custom/fruit/strawberry, xy: [0.60040, -0.35192], pose: {pos: [0.60040, -0.35192, 0.00451], quat: [0.998771, -0.000498, 0.039268, 0.030251]}}
+  strawberry_2: {yaw: -0.0259, scale: 1.25, mass: 0.012, kind: objaverse, asset: custom/fruit/strawberry, xy: [0.63823, -0.38882], pose: {pos: [0.63823, -0.38882, 0.00433], quat: [0.998946, -0.044027, 0.000206, -0.012955]}}
+  strawberry_3: {yaw: -0.0545, scale: 1.25, mass: 0.012, kind: objaverse, asset: custom/fruit/strawberry, xy: [0.63917, -0.31513], pose: {pos: [0.63917, -0.31513, 0.00430], quat: [0.998691, 0.043309, -0.000828, -0.027215]}}
+  strawberry_4: {yaw: 0.0596, scale: 1.25, mass: 0.012, kind: objaverse, asset: custom/fruit/strawberry, xy: [0.67490, -0.35181], pose: {pos: [0.67490, -0.35181, 0.00445], quat: [0.998849, 0.000366, -0.037617, 0.029757]}}
+  orange_1: {yaw: -0.0149, scale: 1.25, mass: 0.006, kind: objaverse, asset: custom/fruit/orange, xy: [0.60051, 0.52781], pose: {pos: [0.60051, 0.52781, -0.00098], quat: [0.998685, -0.000759, 0.050734, -0.007364]}}
+  orange_2: {yaw: -0.0111, scale: 1.25, mass: 0.006, kind: objaverse, asset: custom/fruit/orange, xy: [0.63822, 0.49103], pose: {pos: [0.63822, 0.49103, -0.00076], quat: [0.999259, -0.038086, 0.000017, -0.005552]}}
+  orange_3: {yaw: -0.0463, scale: 1.25, mass: 0.006, kind: objaverse, asset: custom/fruit/orange, xy: [0.63933, 0.56476], pose: {pos: [0.63933, 0.56476, -0.00080], quat: [0.999046, 0.037031, -0.000386, -0.023134]}}
+  orange_4: {yaw: -0.0549, scale: 1.25, mass: 0.006, kind: objaverse, asset: custom/fruit/orange, xy: [0.67444, 0.52826], pose: {pos: [0.67444, 0.52826, -0.00106], quat: [0.998509, 0.000118, -0.047235, -0.027362]}}
+  kiwi_1: {yaw: 1.0354, scale: 1.25, mass: 0.006, kind: objaverse, asset: custom/fruit/kiwi, xy: [0.60128, 0.35125], pose: {pos: [0.60128, 0.35125, -0.00248], quat: [0.868615, 0.022429, 0.027959, 0.494189]}}
+  kiwi_2: {yaw: 1.0019, scale: 1.25, mass: 0.006, kind: objaverse, asset: custom/fruit/kiwi, xy: [0.63861, 0.31505], pose: {pos: [0.63861, 0.31505, -0.00249], quat: [0.876367, -0.027829, 0.021656, 0.480351]}}
+  kiwi_3: {yaw: 1.0285, scale: 1.25, mass: 0.006, kind: objaverse, asset: custom/fruit/kiwi, xy: [0.63809, 0.38874], pose: {pos: [0.63809, 0.38874, -0.00247], quat: [0.869898, 0.027377, -0.023004, 0.491934]}}
+  kiwi_4: {yaw: 1.0483, scale: 1.25, mass: 0.006, kind: objaverse, asset: custom/fruit/kiwi, xy: [0.66355, 0.35147], pose: {pos: [0.66355, 0.35147, -0.00313], quat: [0.865464, -0.022314, -0.015280, 0.500240]}}
+  pineapple_1: {yaw: -0.0151, scale: 1.25, mass: 0.006, kind: objaverse, asset: custom/fruit/pineapple, xy: [0.60031, -0.52865], pose: {pos: [0.60031, -0.52865, 0.00582], quat: [0.999087, -0.000073, 0.042043, -0.007525]}}
+  pineapple_2: {yaw: -0.0113, scale: 1.25, mass: 0.006, kind: objaverse, asset: custom/fruit/pineapple, xy: [0.63820, -0.56529], pose: {pos: [0.63820, -0.56529, 0.00578], quat: [0.999151, -0.040806, 0.000103, -0.005639]}}
+  pineapple_3: {yaw: -0.0465, scale: 1.25, mass: 0.006, kind: objaverse, asset: custom/fruit/pineapple, xy: [0.63932, -0.49166], pose: {pos: [0.63932, -0.49166, 0.00575], quat: [0.998932, 0.039929, -0.000812, -0.023215]}}
+  pineapple_4: {yaw: -0.0553, scale: 1.25, mass: 0.006, kind: objaverse, asset: custom/fruit/pineapple, xy: [0.67454, -0.52808], pose: {pos: [0.67454, -0.52808, 0.00575], quat: [0.998818, -0.000493, -0.040000, -0.027610]}}
+cameras:
+  first_person: {show: true, record: true}
+  gr1_wrists: {show: true, offset: [0.06, 0.07, 0.12], fov: 85.0}
+  panda_wrist: {show: true}
+  robot: {show: all}
+  third_person: {record: true}
+  top_down: {record: false}
+  human_right: {pos: [0.95, 0.15, 1.65], target: [-0.3, -0.25, 1.05], fov: 50.0, show: false, record: false}
+  human_left: {pos: [-1.55, 0.15, 1.65], target: [-0.3, -0.25, 1.05], fov: 50.0, show: false, record: false}
+  camera_0: {label: top_down, pos: [-0.3, 0.05, 2.4], yaw: 0.0, fov: 70.0, show: true, record: true}
+  camera_1: {label: human_right, pos: [0.95, 0.15, 1.65], target: [-0.3, -0.25, 1.05], fov: 50.0, show: true, record: true}
+  camera_2: {label: human_left, pos: [-1.55, 0.15, 1.65], target: [-0.3, -0.25, 1.05], fov: 50.0, show: true, record: true}
+  camera_3: {label: human_over, pos: [-0.0281, -0.5393, 1.9601], target: [-0.0315, -0.0426, 1.3717], fov: 75.0, show: true, record: true}
+contact_overrides: [{geoms: prop_skewer_\w+_(stick|tip), friction: [2.5, 0.05, 0.0001], why: 'effective fruit-on-skewer grip (a scene property, the same for everyone)'}, {geoms: prop_(holder_shared|plate)\w*, priority: 1, why: holder/plate contacts with the shaft keep the holder and plate friction}]
+robots:
+  gr1: {base: {xy: [-0.0233, -0.0], yaw: 0.0001}, l_shoulder_pitch: 0.15, l_shoulder_roll: 0.14, l_shoulder_yaw: 0.0, l_elbow_pitch: -0.38, l_wrist_yaw: 1.3, l_wrist_roll: 0.0, l_wrist_pitch: 0.0, r_shoulder_pitch: 0.15, r_shoulder_roll: -0.14, r_shoulder_yaw: 0.0, r_elbow_pitch: -0.38, r_wrist_yaw: -1.3, r_wrist_roll: 0.0, r_wrist_pitch: 0.0}

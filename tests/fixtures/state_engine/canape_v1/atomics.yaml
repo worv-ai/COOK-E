@@ -1,0 +1,194 @@
+version: 2
+atomics:
+  PlaceCracker:
+    description: PlaceCracker for {variant}; follow the observed canape recipe and menu
+      plate.
+    completion: Released at the correct recipe layer with measured support on the menu
+      plate.
+    skill:
+      motion: canape
+      backends:
+      - dedicated
+      catalogue:
+        source: canape
+        order: 0
+        slot: 0
+        variants:
+        - canape_1
+        - canape_2
+        - canape_3
+        - canape_4
+        - canape_5
+        - canape_6
+    settle:
+      seconds: 2.0
+      predicates:
+      - base_on_menu_plate
+      - base_in_slot
+      - topping_in_slot
+    pre: ['slot_free({slot})', 'slot_kind({slot}, salmon)']
+    success: ['released({item})', 'base_in_slot({item}, {slot})']
+  PlaceCucumber:
+    description: PlaceCucumber for {variant}; follow the observed canape recipe and menu
+      plate.
+    completion: Released at the correct recipe layer with measured support on the menu
+      plate.
+    skill:
+      motion: canape
+      backends:
+      - dedicated
+      catalogue:
+        source: canape
+        order: 0
+        slot: 1
+        variants:
+        - canape_1
+        - canape_2
+        - canape_3
+        - canape_4
+        - canape_5
+        - canape_6
+    settle:
+      seconds: 2.0
+      predicates:
+      - base_on_menu_plate
+      - base_in_slot
+      - topping_in_slot
+    pre: ['slot_free({slot})', 'slot_kind({slot}, cucumber)']
+    success: ['released({item})', 'base_in_slot({item}, {slot})']
+  PipeCheese:
+    description: PipeCheese for {variant}; follow the observed canape recipe and menu
+      plate.
+    completion: Released at the correct recipe layer with measured support on the menu
+      plate.
+    skill:
+      motion: canape
+      backends:
+      - dedicated
+      catalogue:
+        source: canape
+        order: 0
+        slot: 2
+        variants:
+        - canape_1
+        - canape_2
+        - canape_3
+        - canape_4
+        - canape_5
+        - canape_6
+    pre: ['base_in_slot({target}, {slot})', 'no_cheese({target})']
+    success: ['cheese_on({target})', 'tool_released(piping_bag)']
+  RollSalmon:
+    pre: ['unrolled({item})', 'board_free({board})']
+    success: ['rolled({item})', 'released({item})', 'on_board({item}, {board})']
+  PlaceSalmonRoll:
+    description: PlaceSalmonRoll for {variant}; follow the observed canape recipe and
+      menu plate.
+    completion: Released at the correct recipe layer with measured support on the menu
+      plate.
+    skill:
+      motion: canape
+      backends:
+      - dedicated
+      catalogue:
+        source: canape
+        order: 0
+        slot: 4
+        variants:
+        - canape_1
+        - canape_2
+        - canape_3
+        - canape_4
+        - canape_5
+        - canape_6
+    settle:
+      seconds: 2.0
+      predicates:
+      - base_on_menu_plate
+      - base_in_slot
+      - topping_in_slot
+    pre: ['rolled({item})', 'base_in_slot({target}, {slot})', 'cheese_on({target})', 'slot_kind({slot}, salmon)', 'needs_topping({slot}, salmon)']
+    success: ['released({item})', 'topping_in_slot({item}, {slot})']
+  PlaceCaper:
+    description: PlaceCaper for {variant}; follow the observed canape recipe and menu
+      plate.
+    completion: Released at the correct recipe layer with measured support on the menu
+      plate.
+    skill:
+      motion: canape
+      backends:
+      - dedicated
+      catalogue:
+        source: canape
+        order: 0
+        slot: 5
+        variants:
+        - canape_1
+        - canape_2
+        - canape_3
+        - canape_4
+        - canape_5
+        - canape_6
+    settle:
+      seconds: 2.0
+      predicates:
+      - base_on_menu_plate
+      - base_in_slot
+      - topping_in_slot
+    pre: ['topping_present({slot}, salmon)', 'needs_topping({slot}, caper)']
+    success: ['released({item})', 'topping_in_slot({item}, {slot})']
+  PlaceShrimp:
+    description: PlaceShrimp for {variant}; follow the observed canape recipe and menu
+      plate.
+    completion: Released at the correct recipe layer with measured support on the menu
+      plate.
+    skill:
+      motion: canape
+      backends:
+      - dedicated
+      catalogue:
+        source: canape
+        order: 0
+        slot: 6
+        variants:
+        - canape_1
+        - canape_2
+        - canape_3
+        - canape_4
+        - canape_5
+        - canape_6
+    settle:
+      seconds: 2.0
+      predicates:
+      - base_on_menu_plate
+      - base_in_slot
+      - topping_in_slot
+    pre: ['base_in_slot({target}, {slot})', 'cheese_on({target})', 'slot_kind({slot}, cucumber)', 'needs_topping({slot}, shrimp)']
+    success: ['released({item})', 'topping_in_slot({item}, {slot})']
+  PlaceDill:
+    description: PlaceDill for {variant}; follow the observed canape recipe and menu plate.
+    completion: Released at the correct recipe layer with measured support on the menu
+      plate.
+    skill:
+      motion: canape
+      backends:
+      - dedicated
+      catalogue:
+        source: canape
+        order: 0
+        slot: 7
+        variants:
+        - canape_1
+        - canape_2
+        - canape_3
+        - canape_4
+        - canape_5
+        - canape_6
+    settle:
+      seconds: 2.0
+      predicates:
+      - base_on_menu_plate
+      - base_in_slot
+      - topping_in_slot
+    pre: ['topping_present({slot}, shrimp)', 'needs_topping({slot}, dill)']
+    success: ['released({item})', 'topping_in_slot({item}, {slot})']

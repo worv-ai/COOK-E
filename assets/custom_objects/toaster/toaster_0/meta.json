@@ -1,0 +1,80 @@
+{
+ "id": "custom/toaster/toaster_0",
+ "source": "Assets/Object/RoboDojo/Articulation/toaster/00000",
+ "kind": "Articulation",
+ "license": "RoboDojo asset (HF dataset RoboDojo-Benchmark/RoboDojo); RoboDojo's README: non-commercial research, education and evaluation only",
+ "adapted_from": {
+  "project": "RoboDojo (https://github.com/RoboDojo-Benchmark/RoboDojo), HF dataset RoboDojo-Benchmark/RoboDojo",
+  "item": "Assets/Object/RoboDojo/Articulation/toaster/00000",
+  "former_id": "robodojo/toaster/toaster_0",
+  "note": "Converted to MuJoCo from the RoboDojo dataset and adapted for COOK-E; it stays under RoboDojo's licence (non-commercial research, education and evaluation only; see license and NOTICE)."
+ },
+ "uuid": "b51c3ce5-78a8-40fa-a511-0f4e6c2fe5b7",
+ "mass": null,
+ "friction": null,
+ "stats": {
+  "joints": [
+   {
+    "name": "joint_0",
+    "type": "hinge",
+    "range": null,
+    "ref": null,
+    "stiffness": "7.65792e-08",
+    "damping": "3.06317e-07"
+   },
+   {
+    "name": "joint_1",
+    "type": "slide",
+    "range": "-0.013800 0.064200",
+    "ref": "0.000642617",
+    "stiffness": null,
+    "damping": "0.130405"
+   },
+   {
+    "name": "joint_2",
+    "type": "slide",
+    "range": "-0.039600 0.037200",
+    "ref": "-1.1325e-07",
+    "stiffness": "0.00244513",
+    "damping": "0.00978051"
+   }
+  ],
+  "materials": 9,
+  "collision_hulls": 12,
+  "textured": false,
+  "source_triangles": 777,
+  "contact_excludes": 3,
+  "size_m": [
+   0.2273,
+   0.1593,
+   0.1622
+  ],
+  "visual_triangles": 777
+ },
+ "collision": {
+  "kind": "slot boxes",
+  "made_by": "scripts/tools/toaster_slot_collision.py",
+  "boxes": 46,
+  "slots": [
+   {
+    "slot": 0,
+    "size_mm": [
+     156,
+     26
+    ],
+    "depth_mm": 82,
+    "carriage": false
+   },
+   {
+    "slot": 1,
+    "size_mm": [
+     156,
+     26
+    ],
+    "depth_mm": 82,
+    "carriage": false
+   }
+  ],
+  "carriages": []
+ }
+}

@@ -1,0 +1,4692 @@
+{
+ "base_env": {
+  "HOME": "/home/user",
+  "LANG": "C.UTF-8",
+  "PATH": "/usr/bin:/bin"
+ },
+ "cases": [
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/two_human/pair_run.py"
+   ],
+   "condition": "solo",
+   "env": {
+    "BENCHMARK_SEED": "0",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.02",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {},
+   "experiment": null,
+   "kwargs": {},
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/two_human/pair_run.py"
+    ],
+    "benchmark_setting": null,
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "state_engine",
+    "condition": "solo",
+    "configuration": {
+     "human_policy": "state_engine_only",
+     "layout": "short",
+     "people": 1,
+     "robot": null
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": null,
+    "experiment_settings": null,
+    "human_obstruction_response": "yield",
+    "layout": "short",
+    "seed": 0,
+    "seed_scope": "Python and NumPy RNG; fixed scene and deterministic scheduler",
+    "table": {
+     "depth_m": 0.82,
+     "source": "scripts/run/two_human/pair_scene.py existing crop",
+     "table_edge_x": 1.02,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "solo"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/two_human/pair_run.py"
+   ],
+   "condition": "solo",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "150",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_PREVIEW_HZ": "0.5",
+    "PAIR_SCHEDULE_ORDER": "PressToasterLever,ToastBread,TakeOff,TakeToastOut",
+    "PAIR_STATE_HZ": "10",
+    "PAIR_SUCCESS_HOLD_S": "2",
+    "PAIR_TABLE_EDGE": "1.02",
+    "PAIR_WALL_CAP": "3600",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {},
+   "experiment": [
+    "file",
+    "configs/tasks/sandwich/solo.yaml"
+   ],
+   "kwargs": {
+    "seed": 204
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/two_human/pair_run.py"
+    ],
+    "benchmark_setting": null,
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "state_engine",
+    "condition": "solo",
+    "configuration": {
+     "human_policy": "state_engine_only",
+     "layout": "short",
+     "people": 1,
+     "robot": null
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<ROOT>/configs/tasks/sandwich/solo.yaml",
+    "experiment_settings": {
+     "human_schedule_order": [
+      "PressToasterLever",
+      "ToastBread",
+      "TakeOff",
+      "TakeToastOut"
+     ],
+     "preview_hz": 0.5,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 150,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "wall_cap_min": 60
+    },
+    "human_obstruction_response": "yield",
+    "layout": "short",
+    "seed": 204,
+    "seed_scope": "Python and NumPy RNG; fixed scene and deterministic scheduler",
+    "table": {
+     "depth_m": 0.82,
+     "source": "scripts/run/two_human/pair_scene.py existing crop",
+     "table_edge_x": 1.02,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "solo-reference"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/two_human/pair_run.py"
+   ],
+   "condition": "pair",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "150",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_PLAN": "<ROOT>/configs/tasks/sandwich/pair_plan.yaml",
+    "PAIR_PREVIEW_HZ": "0.5",
+    "PAIR_STATE_HZ": "10",
+    "PAIR_SUCCESS_HOLD_S": "2",
+    "PAIR_TABLE_EDGE": "1.02",
+    "PAIR_WALL_CAP": "3600",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "2"
+   },
+   "env_extra": {},
+   "experiment": [
+    "file",
+    "configs/tasks/sandwich/pair.yaml"
+   ],
+   "kwargs": {
+    "seed": 204
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/two_human/pair_run.py"
+    ],
+    "benchmark_setting": null,
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "state_engine",
+    "condition": "pair",
+    "configuration": {
+     "human_policy": "state_engine_only",
+     "layout": "short",
+     "people": 2,
+     "robot": null
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<ROOT>/configs/tasks/sandwich/pair.yaml",
+    "experiment_settings": {
+     "human_plan": "<ROOT>/configs/tasks/sandwich/pair_plan.yaml",
+     "preview_hz": 0.5,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 150,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "wall_cap_min": 60
+    },
+    "human_obstruction_response": "yield",
+    "layout": "short",
+    "seed": 204,
+    "seed_scope": "Python and NumPy RNG; fixed scene and deterministic scheduler",
+    "table": {
+     "depth_m": 0.82,
+     "source": "scripts/run/two_human/pair_scene.py existing crop",
+     "table_edge_x": 1.02,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "pair-reference"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/two_human/pair_run.py"
+   ],
+   "condition": "solo",
+   "env": {
+    "BENCHMARK_SEED": "5",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "150",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_PREVIEW_HZ": "0.5",
+    "PAIR_SCHEDULE_ORDER": "PressToasterLever,ToastBread,TakeOff,TakeToastOut",
+    "PAIR_STATE_HZ": "10",
+    "PAIR_SUCCESS_HOLD_S": "2",
+    "PAIR_TABLE_EDGE": "1.3",
+    "PAIR_WALL_CAP": "3600",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {},
+   "experiment": [
+    "file",
+    "configs/tasks/sandwich/solo.yaml"
+   ],
+   "kwargs": {
+    "layout": "long",
+    "seed": 5
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/two_human/pair_run.py"
+    ],
+    "benchmark_setting": null,
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "state_engine",
+    "condition": "solo",
+    "configuration": {
+     "human_policy": "state_engine_only",
+     "layout": "short",
+     "people": 1,
+     "robot": null
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<ROOT>/configs/tasks/sandwich/solo.yaml",
+    "experiment_settings": {
+     "human_schedule_order": [
+      "PressToasterLever",
+      "ToastBread",
+      "TakeOff",
+      "TakeToastOut"
+     ],
+     "preview_hz": 0.5,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 150,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "wall_cap_min": 60
+    },
+    "human_obstruction_response": "yield",
+    "layout": "long",
+    "seed": 5,
+    "seed_scope": "Python and NumPy RNG; fixed scene and deterministic scheduler",
+    "table": {
+     "depth_m": 1.1,
+     "source": "configs/kitchens/table.yaml original table",
+     "table_edge_x": 1.3,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "solo-long"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/two_human/pair_run.py"
+   ],
+   "condition": "solo",
+   "env": {
+    "BENCHMARK_SEED": "5",
+    "COOKE_ORIGINAL_PNP_DIRECT": "0",
+    "COOKE_ORIGINAL_PNP_OUTPUT": "/runs/sandwich/seed-204/pnp",
+    "COOKE_PNP_ROUTE": "fallback",
+    "COOKE_PNP_SHARED": "1",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "150",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_PREVIEW_HZ": "0.5",
+    "PAIR_SCHEDULE_ORDER": "PressToasterLever,ToastBread,TakeOff,TakeToastOut",
+    "PAIR_STATE_HZ": "10",
+    "PAIR_SUCCESS_HOLD_S": "2",
+    "PAIR_TABLE_EDGE": "1.02",
+    "PAIR_WALL_CAP": "3600",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {},
+   "experiment": [
+    "file",
+    "configs/tasks/sandwich/solo.yaml"
+   ],
+   "kwargs": {
+    "pnp_fallback": true,
+    "seed": 5
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/two_human/pair_run.py"
+    ],
+    "benchmark_setting": null,
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "state_engine",
+    "condition": "solo",
+    "configuration": {
+     "human_policy": "state_engine_only",
+     "layout": "short",
+     "people": 1,
+     "robot": null
+    },
+    "executor": "human skills with shared-world PnP fallback",
+    "experiment": "<ROOT>/configs/tasks/sandwich/solo.yaml",
+    "experiment_settings": {
+     "human_schedule_order": [
+      "PressToasterLever",
+      "ToastBread",
+      "TakeOff",
+      "TakeToastOut"
+     ],
+     "preview_hz": 0.5,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 150,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "wall_cap_min": 60
+    },
+    "human_obstruction_response": "yield",
+    "layout": "short",
+    "seed": 5,
+    "seed_scope": "Python and NumPy RNG; fixed scene and deterministic scheduler",
+    "table": {
+     "depth_m": 0.82,
+     "source": "scripts/run/two_human/pair_scene.py existing crop",
+     "table_edge_x": 1.02,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "solo-pnp"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/two_human/pair_run.py"
+   ],
+   "condition": "solo",
+   "env": {
+    "BENCHMARK_SEED": "5",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "150",
+    "PAIR_ENGINE_SMOKE": "1",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_PREVIEW_HZ": "0.5",
+    "PAIR_SCHEDULE_ORDER": "PressToasterLever,ToastBread,TakeOff,TakeToastOut",
+    "PAIR_STATE_HZ": "10",
+    "PAIR_SUCCESS_HOLD_S": "2",
+    "PAIR_TABLE_EDGE": "1.02",
+    "PAIR_WALL_CAP": "3600",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {},
+   "experiment": [
+    "file",
+    "configs/tasks/sandwich/solo.yaml"
+   ],
+   "kwargs": {
+    "seed": 5,
+    "validate": true
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/two_human/pair_run.py"
+    ],
+    "benchmark_setting": null,
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "state_engine",
+    "condition": "solo",
+    "configuration": {
+     "human_policy": "state_engine_only",
+     "layout": "short",
+     "people": 1,
+     "robot": null
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<ROOT>/configs/tasks/sandwich/solo.yaml",
+    "experiment_settings": {
+     "human_schedule_order": [
+      "PressToasterLever",
+      "ToastBread",
+      "TakeOff",
+      "TakeToastOut"
+     ],
+     "preview_hz": 0.5,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 150,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "wall_cap_min": 60
+    },
+    "human_obstruction_response": "yield",
+    "layout": "short",
+    "seed": 5,
+    "seed_scope": "Python and NumPy RNG; fixed scene and deterministic scheduler",
+    "table": {
+     "depth_m": 0.82,
+     "source": "scripts/run/two_human/pair_scene.py existing crop",
+     "table_edge_x": 1.02,
+     "width_m": 1.4
+    },
+    "validation_only": true
+   },
+   "name": "solo-validate"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/two_human/pair_run.py"
+   ],
+   "condition": "pair",
+   "env": {
+    "BENCHMARK_SEED": "5",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "150",
+    "PAIR_ENGINE_SMOKE": "1",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_PLAN": "<ROOT>/configs/tasks/sandwich/pair_plan.yaml",
+    "PAIR_PREVIEW_HZ": "0.5",
+    "PAIR_STATE_HZ": "10",
+    "PAIR_SUCCESS_HOLD_S": "2",
+    "PAIR_TABLE_EDGE": "1.02",
+    "PAIR_WALL_CAP": "3600",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "2"
+   },
+   "env_extra": {},
+   "experiment": [
+    "file",
+    "configs/tasks/sandwich/pair.yaml"
+   ],
+   "kwargs": {
+    "seed": 5,
+    "validate": true
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/two_human/pair_run.py"
+    ],
+    "benchmark_setting": null,
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "state_engine",
+    "condition": "pair",
+    "configuration": {
+     "human_policy": "state_engine_only",
+     "layout": "short",
+     "people": 2,
+     "robot": null
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<ROOT>/configs/tasks/sandwich/pair.yaml",
+    "experiment_settings": {
+     "human_plan": "<ROOT>/configs/tasks/sandwich/pair_plan.yaml",
+     "preview_hz": 0.5,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 150,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "wall_cap_min": 60
+    },
+    "human_obstruction_response": "yield",
+    "layout": "short",
+    "seed": 5,
+    "seed_scope": "Python and NumPy RNG; fixed scene and deterministic scheduler",
+    "table": {
+     "depth_m": 0.82,
+     "source": "scripts/run/two_human/pair_scene.py existing crop",
+     "table_edge_x": 1.02,
+     "width_m": 1.4
+    },
+    "validation_only": true
+   },
+   "name": "pair-validate"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/two_human/pair_run.py"
+   ],
+   "condition": "solo",
+   "env": {
+    "BENCHMARK_SEED": "17",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.02",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {
+    "BENCHMARK_SEED": "17"
+   },
+   "experiment": null,
+   "kwargs": {},
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/two_human/pair_run.py"
+    ],
+    "benchmark_setting": null,
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "state_engine",
+    "condition": "solo",
+    "configuration": {
+     "human_policy": "state_engine_only",
+     "layout": "short",
+     "people": 1,
+     "robot": null
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": null,
+    "experiment_settings": null,
+    "human_obstruction_response": "yield",
+    "layout": "short",
+    "seed": 17,
+    "seed_scope": "Python and NumPy RNG; fixed scene and deterministic scheduler",
+    "table": {
+     "depth_m": 0.82,
+     "source": "scripts/run/two_human/pair_scene.py existing crop",
+     "table_edge_x": 1.02,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "solo-seed-from-env"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/two_human/pair_run.py"
+   ],
+   "condition": "solo",
+   "env": {
+    "BENCHMARK_SEED": "1",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "150",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_PREVIEW_HZ": "0.5",
+    "PAIR_SCHEDULE_ORDER": "PressToasterLever,ToastBread,TakeOff,TakeToastOut",
+    "PAIR_STATE_HZ": "10",
+    "PAIR_SUCCESS_HOLD_S": "2",
+    "PAIR_TABLE_EDGE": "1.02",
+    "PAIR_WALL_CAP": "3600",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {
+    "COOKE_ORIGINAL_PNP_OUTPUT": "/stale",
+    "COOKE_PNP_ROUTE": "stale",
+    "COOKE_TASK": "other",
+    "COOKE_TASK_DIR": "/elsewhere",
+    "GR1_STALE": "1",
+    "PAIR_ENGINE_SMOKE": "1",
+    "PAIR_PLAN": "stale.yaml"
+   },
+   "experiment": [
+    "file",
+    "configs/tasks/sandwich/solo.yaml"
+   ],
+   "kwargs": {
+    "seed": 1
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/two_human/pair_run.py"
+    ],
+    "benchmark_setting": null,
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "state_engine",
+    "condition": "solo",
+    "configuration": {
+     "human_policy": "state_engine_only",
+     "layout": "short",
+     "people": 1,
+     "robot": null
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<ROOT>/configs/tasks/sandwich/solo.yaml",
+    "experiment_settings": {
+     "human_schedule_order": [
+      "PressToasterLever",
+      "ToastBread",
+      "TakeOff",
+      "TakeToastOut"
+     ],
+     "preview_hz": 0.5,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 150,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "wall_cap_min": 60
+    },
+    "human_obstruction_response": "yield",
+    "layout": "short",
+    "seed": 1,
+    "seed_scope": "Python and NumPy RNG; fixed scene and deterministic scheduler",
+    "table": {
+     "depth_m": 0.82,
+     "source": "scripts/run/two_human/pair_scene.py existing crop",
+     "table_edge_x": 1.02,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "solo-stale-env"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/two_human/pair_run.py"
+   ],
+   "condition": "pair",
+   "env": {
+    "BENCHMARK_SEED": "1",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "150",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_PLAN": "<ROOT>/configs/tasks/sandwich/pair_plan.yaml",
+    "PAIR_PREVIEW_HZ": "0.5",
+    "PAIR_STATE_HZ": "10",
+    "PAIR_SUCCESS_HOLD_S": "2",
+    "PAIR_TABLE_EDGE": "1.02",
+    "PAIR_WALL_CAP": "3600",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "2"
+   },
+   "env_extra": {
+    "COOKE_ORIGINAL_PNP_OUTPUT": "/stale",
+    "COOKE_PNP_ROUTE": "stale",
+    "COOKE_TASK": "other",
+    "COOKE_TASK_DIR": "/elsewhere",
+    "GR1_STALE": "1",
+    "PAIR_ENGINE_SMOKE": "1",
+    "PAIR_PLAN": "stale.yaml"
+   },
+   "experiment": [
+    "file",
+    "configs/tasks/sandwich/pair.yaml"
+   ],
+   "kwargs": {
+    "seed": 1
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/two_human/pair_run.py"
+    ],
+    "benchmark_setting": null,
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "state_engine",
+    "condition": "pair",
+    "configuration": {
+     "human_policy": "state_engine_only",
+     "layout": "short",
+     "people": 2,
+     "robot": null
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<ROOT>/configs/tasks/sandwich/pair.yaml",
+    "experiment_settings": {
+     "human_plan": "<ROOT>/configs/tasks/sandwich/pair_plan.yaml",
+     "preview_hz": 0.5,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 150,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "wall_cap_min": 60
+    },
+    "human_obstruction_response": "yield",
+    "layout": "short",
+    "seed": 1,
+    "seed_scope": "Python and NumPy RNG; fixed scene and deterministic scheduler",
+    "table": {
+     "depth_m": 0.82,
+     "source": "scripts/run/two_human/pair_scene.py existing crop",
+     "table_edge_x": 1.02,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "pair-stale-env"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/hybrid_run.py",
+    "--seed",
+    "204",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--experiment",
+    "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "collab",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.3",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {},
+   "experiment": [
+    "evaluation",
+    "latency-free-comm-on",
+    "argon"
+   ],
+   "kwargs": {
+    "seed": 204
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/hybrid_run.py",
+     "--seed",
+     "204",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--experiment",
+     "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "on",
+    "condition": "collab",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "long",
+     "people": 1,
+     "robot": "gemini-openrouter"
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+    "experiment_settings": {
+     "at_robot_call_cap": "freeze",
+     "dialogue_enabled": true,
+     "evaluation_agent": "argon",
+     "evaluation_mode": "latency-free-comm-on",
+     "human_decisions": 400,
+     "human_max_tokens": 32768,
+     "human_task_times": "<ROOT>/configs/tasks/sandwich/task_times.json",
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_max_cost_usd": 5,
+     "qwen_model": "qwen/qwen3.5-27b",
+     "qwen_provider": {
+      "allow_fallbacks": true,
+      "only": [
+       "alibaba",
+       "deepinfra"
+      ],
+      "order": [
+       "alibaba",
+       "deepinfra"
+      ]
+     },
+     "qwen_reasoning": "off",
+     "qwen_sampling": {
+      "presence_penalty": 1.5,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+     },
+     "qwen_send_seed": false,
+     "robot_api_model": "google/gemini-4-argon",
+     "robot_calls": 400,
+     "robot_image_max_bytes": 24576,
+     "robot_infra_retries": 3,
+     "robot_max_cost_usd": 60,
+     "robot_model": "gemini-openrouter",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_on.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "score_calibration": "<ROOT>/configs/tasks/sandwich/score.json",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 142.32,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "task_information": "public-recipe",
+     "timing": "free",
+     "wake_skill_end": true,
+     "wall_cap_min": 470
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "long",
+    "seed": 204,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 1.1,
+     "source": "configs/kitchens/table.yaml original table",
+     "table_edge_x": 1.3,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "collab-latency-free-comm-on-argon"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/hybrid_run.py",
+    "--seed",
+    "204",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--experiment",
+    "<EXP>/evaluation-sandwich-latency-free-comm-off-argon.yaml",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "collab",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.3",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {},
+   "experiment": [
+    "evaluation",
+    "latency-free-comm-off",
+    "argon"
+   ],
+   "kwargs": {
+    "seed": 204
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/hybrid_run.py",
+     "--seed",
+     "204",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--experiment",
+     "<EXP>/evaluation-sandwich-latency-free-comm-off-argon.yaml",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "off",
+    "condition": "collab",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "long",
+     "people": 1,
+     "robot": "gemini-openrouter"
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<EXP>/evaluation-sandwich-latency-free-comm-off-argon.yaml",
+    "experiment_settings": {
+     "at_robot_call_cap": "freeze",
+     "dialogue_enabled": false,
+     "evaluation_agent": "argon",
+     "evaluation_mode": "latency-free-comm-off",
+     "human_decisions": 400,
+     "human_max_tokens": 32768,
+     "human_task_times": "<ROOT>/configs/tasks/sandwich/task_times.json",
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_max_cost_usd": 5,
+     "qwen_model": "qwen/qwen3.5-27b",
+     "qwen_provider": {
+      "allow_fallbacks": true,
+      "only": [
+       "alibaba",
+       "deepinfra"
+      ],
+      "order": [
+       "alibaba",
+       "deepinfra"
+      ]
+     },
+     "qwen_reasoning": "off",
+     "qwen_sampling": {
+      "presence_penalty": 1.5,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+     },
+     "qwen_send_seed": false,
+     "robot_api_model": "google/gemini-4-argon",
+     "robot_calls": 400,
+     "robot_image_max_bytes": 24576,
+     "robot_infra_retries": 3,
+     "robot_max_cost_usd": 60,
+     "robot_model": "gemini-openrouter",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_off.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "score_calibration": "<ROOT>/configs/tasks/sandwich/score.json",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 142.32,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "task_information": "public-recipe",
+     "timing": "free",
+     "wake_skill_end": true,
+     "wall_cap_min": 470
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "long",
+    "seed": 204,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 1.1,
+     "source": "configs/kitchens/table.yaml original table",
+     "table_edge_x": 1.3,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "collab-latency-free-comm-off-argon"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/hybrid_run.py",
+    "--seed",
+    "204",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--experiment",
+    "<EXP>/evaluation-sandwich-latency-aware-comm-on-argon.yaml",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "collab",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.3",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {},
+   "experiment": [
+    "evaluation",
+    "latency-aware-comm-on",
+    "argon"
+   ],
+   "kwargs": {
+    "seed": 204
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/hybrid_run.py",
+     "--seed",
+     "204",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--experiment",
+     "<EXP>/evaluation-sandwich-latency-aware-comm-on-argon.yaml",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "on",
+    "condition": "collab",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "long",
+     "people": 1,
+     "robot": "gemini-openrouter"
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<EXP>/evaluation-sandwich-latency-aware-comm-on-argon.yaml",
+    "experiment_settings": {
+     "at_robot_call_cap": "freeze",
+     "dialogue_enabled": true,
+     "evaluation_agent": "argon",
+     "evaluation_mode": "latency-aware-comm-on",
+     "human_decisions": 400,
+     "human_max_tokens": 32768,
+     "human_task_times": "<ROOT>/configs/tasks/sandwich/task_times.json",
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_max_cost_usd": 5,
+     "qwen_model": "qwen/qwen3.5-27b",
+     "qwen_provider": {
+      "allow_fallbacks": true,
+      "only": [
+       "alibaba",
+       "deepinfra"
+      ],
+      "order": [
+       "alibaba",
+       "deepinfra"
+      ]
+     },
+     "qwen_reasoning": "off",
+     "qwen_sampling": {
+      "presence_penalty": 1.5,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+     },
+     "qwen_send_seed": false,
+     "robot_api_model": "google/gemini-4-argon",
+     "robot_calls": 400,
+     "robot_image_max_bytes": 24576,
+     "robot_infra_retries": 3,
+     "robot_max_cost_usd": 60,
+     "robot_model": "gemini-openrouter",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_on.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "score_calibration": "<ROOT>/configs/tasks/sandwich/score.json",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 142.32,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "task_information": "public-recipe",
+     "timing": "charged",
+     "wake_skill_end": true,
+     "wall_cap_min": 470
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "long",
+    "seed": 204,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 1.1,
+     "source": "configs/kitchens/table.yaml original table",
+     "table_edge_x": 1.3,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "collab-latency-aware-comm-on-argon"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/hybrid_run.py",
+    "--seed",
+    "204",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--experiment",
+    "<EXP>/evaluation-sandwich-latency-aware-comm-off-argon.yaml",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "collab",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.3",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {},
+   "experiment": [
+    "evaluation",
+    "latency-aware-comm-off",
+    "argon"
+   ],
+   "kwargs": {
+    "seed": 204
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/hybrid_run.py",
+     "--seed",
+     "204",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--experiment",
+     "<EXP>/evaluation-sandwich-latency-aware-comm-off-argon.yaml",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "off",
+    "condition": "collab",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "long",
+     "people": 1,
+     "robot": "gemini-openrouter"
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<EXP>/evaluation-sandwich-latency-aware-comm-off-argon.yaml",
+    "experiment_settings": {
+     "at_robot_call_cap": "freeze",
+     "dialogue_enabled": false,
+     "evaluation_agent": "argon",
+     "evaluation_mode": "latency-aware-comm-off",
+     "human_decisions": 400,
+     "human_max_tokens": 32768,
+     "human_task_times": "<ROOT>/configs/tasks/sandwich/task_times.json",
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_max_cost_usd": 5,
+     "qwen_model": "qwen/qwen3.5-27b",
+     "qwen_provider": {
+      "allow_fallbacks": true,
+      "only": [
+       "alibaba",
+       "deepinfra"
+      ],
+      "order": [
+       "alibaba",
+       "deepinfra"
+      ]
+     },
+     "qwen_reasoning": "off",
+     "qwen_sampling": {
+      "presence_penalty": 1.5,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+     },
+     "qwen_send_seed": false,
+     "robot_api_model": "google/gemini-4-argon",
+     "robot_calls": 400,
+     "robot_image_max_bytes": 24576,
+     "robot_infra_retries": 3,
+     "robot_max_cost_usd": 60,
+     "robot_model": "gemini-openrouter",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_off.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "score_calibration": "<ROOT>/configs/tasks/sandwich/score.json",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 142.32,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "task_information": "public-recipe",
+     "timing": "charged",
+     "wake_skill_end": true,
+     "wall_cap_min": 470
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "long",
+    "seed": 204,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 1.1,
+     "source": "configs/kitchens/table.yaml original table",
+     "table_edge_x": 1.3,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "collab-latency-aware-comm-off-argon"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/hybrid_run.py",
+    "--seed",
+    "204",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--experiment",
+    "<EXP>/evaluation-sandwich-latency-aware-comm-off-astra.yaml",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "collab",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.3",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {},
+   "experiment": [
+    "evaluation",
+    "latency-aware-comm-off",
+    "astra"
+   ],
+   "kwargs": {
+    "seed": 204
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/hybrid_run.py",
+     "--seed",
+     "204",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--experiment",
+     "<EXP>/evaluation-sandwich-latency-aware-comm-off-astra.yaml",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "off",
+    "condition": "collab",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "long",
+     "people": 1,
+     "robot": "astra"
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<EXP>/evaluation-sandwich-latency-aware-comm-off-astra.yaml",
+    "experiment_settings": {
+     "at_robot_call_cap": "freeze",
+     "dialogue_enabled": false,
+     "evaluation_agent": "astra",
+     "evaluation_mode": "latency-aware-comm-off",
+     "human_decisions": 400,
+     "human_max_tokens": 32768,
+     "human_task_times": "<ROOT>/configs/tasks/sandwich/task_times.json",
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_max_cost_usd": 5,
+     "qwen_model": "qwen/qwen3.5-27b",
+     "qwen_provider": {
+      "allow_fallbacks": true,
+      "only": [
+       "alibaba",
+       "deepinfra"
+      ],
+      "order": [
+       "alibaba",
+       "deepinfra"
+      ]
+     },
+     "qwen_reasoning": "off",
+     "qwen_sampling": {
+      "presence_penalty": 1.5,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+     },
+     "qwen_send_seed": false,
+     "robot_api_model": "openai/gpt-6-astra",
+     "robot_calls": 400,
+     "robot_image_max_bytes": 24576,
+     "robot_infra_retries": 3,
+     "robot_max_cost_usd": 151,
+     "robot_model": "astra",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_off.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "score_calibration": "<ROOT>/configs/tasks/sandwich/score.json",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 142.32,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "task_information": "public-recipe",
+     "timing": "charged",
+     "wake_skill_end": true,
+     "wall_cap_min": 470
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "long",
+    "seed": 204,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 1.1,
+     "source": "configs/kitchens/table.yaml original table",
+     "table_edge_x": 1.3,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "collab-astra"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/hybrid_run.py",
+    "--seed",
+    "204",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--experiment",
+    "<EXP>/evaluation-sandwich-latency-aware-comm-off-opus-5.5.yaml",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "collab",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.3",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {},
+   "experiment": [
+    "evaluation",
+    "latency-aware-comm-off",
+    "opus-5.5"
+   ],
+   "kwargs": {
+    "seed": 204
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/hybrid_run.py",
+     "--seed",
+     "204",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--experiment",
+     "<EXP>/evaluation-sandwich-latency-aware-comm-off-opus-5.5.yaml",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "off",
+    "condition": "collab",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "long",
+     "people": 1,
+     "robot": "opus-openrouter"
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<EXP>/evaluation-sandwich-latency-aware-comm-off-opus-5.5.yaml",
+    "experiment_settings": {
+     "at_robot_call_cap": "freeze",
+     "dialogue_enabled": false,
+     "evaluation_agent": "opus-5.5",
+     "evaluation_mode": "latency-aware-comm-off",
+     "human_decisions": 400,
+     "human_max_tokens": 32768,
+     "human_task_times": "<ROOT>/configs/tasks/sandwich/task_times.json",
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_max_cost_usd": 5,
+     "qwen_model": "qwen/qwen3.5-27b",
+     "qwen_provider": {
+      "allow_fallbacks": true,
+      "only": [
+       "alibaba",
+       "deepinfra"
+      ],
+      "order": [
+       "alibaba",
+       "deepinfra"
+      ]
+     },
+     "qwen_reasoning": "off",
+     "qwen_sampling": {
+      "presence_penalty": 1.5,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+     },
+     "qwen_send_seed": false,
+     "robot_api_model": "anthropic/claude-opus-5.5",
+     "robot_calls": 400,
+     "robot_image_max_bytes": 24576,
+     "robot_infra_retries": 3,
+     "robot_max_cost_usd": 36,
+     "robot_model": "opus-openrouter",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_off.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "score_calibration": "<ROOT>/configs/tasks/sandwich/score.json",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 142.32,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "task_information": "public-recipe",
+     "timing": "charged",
+     "wake_skill_end": true,
+     "wall_cap_min": 470
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "long",
+    "seed": 204,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 1.1,
+     "source": "configs/kitchens/table.yaml original table",
+     "table_edge_x": 1.3,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "collab-opus-5.5"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/hybrid_run.py",
+    "--seed",
+    "204",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--experiment",
+    "<EXP>/evaluation-sandwich-latency-aware-comm-off-fable-5.2.yaml",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "collab",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.3",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {},
+   "experiment": [
+    "evaluation",
+    "latency-aware-comm-off",
+    "fable-5.2"
+   ],
+   "kwargs": {
+    "seed": 204
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/hybrid_run.py",
+     "--seed",
+     "204",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--experiment",
+     "<EXP>/evaluation-sandwich-latency-aware-comm-off-fable-5.2.yaml",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "off",
+    "condition": "collab",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "long",
+     "people": 1,
+     "robot": "fable-openrouter"
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<EXP>/evaluation-sandwich-latency-aware-comm-off-fable-5.2.yaml",
+    "experiment_settings": {
+     "at_robot_call_cap": "freeze",
+     "dialogue_enabled": false,
+     "evaluation_agent": "fable-5.2",
+     "evaluation_mode": "latency-aware-comm-off",
+     "human_decisions": 400,
+     "human_max_tokens": 32768,
+     "human_task_times": "<ROOT>/configs/tasks/sandwich/task_times.json",
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_max_cost_usd": 5,
+     "qwen_model": "qwen/qwen3.5-27b",
+     "qwen_provider": {
+      "allow_fallbacks": true,
+      "only": [
+       "alibaba",
+       "deepinfra"
+      ],
+      "order": [
+       "alibaba",
+       "deepinfra"
+      ]
+     },
+     "qwen_reasoning": "off",
+     "qwen_sampling": {
+      "presence_penalty": 1.5,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+     },
+     "qwen_send_seed": false,
+     "robot_api_model": "anthropic/claude-fable-5.2",
+     "robot_calls": 400,
+     "robot_image_max_bytes": 24576,
+     "robot_infra_retries": 3,
+     "robot_max_cost_usd": 74,
+     "robot_model": "fable-openrouter",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_off.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "score_calibration": "<ROOT>/configs/tasks/sandwich/score.json",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 142.32,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "task_information": "public-recipe",
+     "timing": "charged",
+     "wake_skill_end": true,
+     "wall_cap_min": 470
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "long",
+    "seed": 204,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 1.1,
+     "source": "configs/kitchens/table.yaml original table",
+     "table_edge_x": 1.3,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "collab-fable-5.2"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/hybrid_run.py",
+    "--seed",
+    "204",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--experiment",
+    "<EXP>/evaluation-sandwich-latency-aware-comm-off-molmoact2.yaml",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "collab",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.3",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {},
+   "experiment": [
+    "evaluation",
+    "latency-aware-comm-off",
+    "molmoact2"
+   ],
+   "kwargs": {
+    "seed": 204
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/hybrid_run.py",
+     "--seed",
+     "204",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--experiment",
+     "<EXP>/evaluation-sandwich-latency-aware-comm-off-molmoact2.yaml",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "off",
+    "condition": "collab",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "long",
+     "people": 1,
+     "robot": "molmoact2"
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<EXP>/evaluation-sandwich-latency-aware-comm-off-molmoact2.yaml",
+    "experiment_settings": {
+     "at_robot_call_cap": "freeze",
+     "dialogue_enabled": false,
+     "evaluation_agent": "molmoact2",
+     "evaluation_mode": "latency-aware-comm-off",
+     "human_decisions": 400,
+     "human_max_tokens": 32768,
+     "human_task_times": "<ROOT>/configs/tasks/sandwich/task_times.json",
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_max_cost_usd": 5,
+     "qwen_model": "qwen/qwen3.5-27b",
+     "qwen_provider": {
+      "allow_fallbacks": true,
+      "only": [
+       "alibaba",
+       "deepinfra"
+      ],
+      "order": [
+       "alibaba",
+       "deepinfra"
+      ]
+     },
+     "qwen_reasoning": "off",
+     "qwen_sampling": {
+      "presence_penalty": 1.5,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+     },
+     "qwen_send_seed": false,
+     "robot_api_model": "allenai/MolmoAct2-BimanualYAM",
+     "robot_calls": 400,
+     "robot_image_max_bytes": 24576,
+     "robot_infra_retries": 3,
+     "robot_max_cost_usd": 0,
+     "robot_model": "molmoact2",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_off.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "score_calibration": "<ROOT>/configs/tasks/sandwich/score.json",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 142.32,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "task_information": "public-recipe",
+     "timing": "charged",
+     "wake_skill_end": true,
+     "wall_cap_min": 470
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "long",
+    "seed": 204,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 1.1,
+     "source": "configs/kitchens/table.yaml original table",
+     "table_edge_x": 1.3,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "collab-molmoact2"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/hybrid_run.py",
+    "--seed",
+    "204",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--experiment",
+    "<EXP>/evaluation-sandwich-latency-aware-comm-off-molmoact2+planner.yaml",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "collab",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.3",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {},
+   "experiment": [
+    "evaluation",
+    "latency-aware-comm-off",
+    "molmoact2+planner"
+   ],
+   "kwargs": {
+    "seed": 204
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/hybrid_run.py",
+     "--seed",
+     "204",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--experiment",
+     "<EXP>/evaluation-sandwich-latency-aware-comm-off-molmoact2+planner.yaml",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "off",
+    "condition": "collab",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "long",
+     "people": 1,
+     "robot": "molmoact2+planner"
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<EXP>/evaluation-sandwich-latency-aware-comm-off-molmoact2+planner.yaml",
+    "experiment_settings": {
+     "at_robot_call_cap": "freeze",
+     "dialogue_enabled": false,
+     "evaluation_agent": "molmoact2+planner",
+     "evaluation_mode": "latency-aware-comm-off",
+     "human_decisions": 400,
+     "human_max_tokens": 32768,
+     "human_task_times": "<ROOT>/configs/tasks/sandwich/task_times.json",
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_max_cost_usd": 5,
+     "qwen_model": "qwen/qwen3.5-27b",
+     "qwen_provider": {
+      "allow_fallbacks": true,
+      "only": [
+       "alibaba",
+       "deepinfra"
+      ],
+      "order": [
+       "alibaba",
+       "deepinfra"
+      ]
+     },
+     "qwen_reasoning": "off",
+     "qwen_sampling": {
+      "presence_penalty": 1.5,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+     },
+     "qwen_send_seed": false,
+     "robot_api_model": "qwen/qwen3.5-27b",
+     "robot_calls": 400,
+     "robot_image_max_bytes": 24576,
+     "robot_infra_retries": 3,
+     "robot_max_cost_usd": 5,
+     "robot_model": "molmoact2+planner",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_off.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "score_calibration": "<ROOT>/configs/tasks/sandwich/score.json",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 142.32,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "task_information": "public-recipe",
+     "timing": "charged",
+     "wake_skill_end": true,
+     "wall_cap_min": 470
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "long",
+    "seed": 204,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 1.1,
+     "source": "configs/kitchens/table.yaml original table",
+     "table_edge_x": 1.3,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "collab-molmoact2+planner"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/hybrid_run.py",
+    "--seed",
+    "204",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--experiment",
+    "<EXP>/evaluation-sandwich-latency-aware-comm-off-molmoact2+astra.yaml",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "collab",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.3",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {},
+   "experiment": [
+    "evaluation",
+    "latency-aware-comm-off",
+    "molmoact2+astra"
+   ],
+   "kwargs": {
+    "seed": 204
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/hybrid_run.py",
+     "--seed",
+     "204",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--experiment",
+     "<EXP>/evaluation-sandwich-latency-aware-comm-off-molmoact2+astra.yaml",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "off",
+    "condition": "collab",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "long",
+     "people": 1,
+     "robot": "molmoact2+astra"
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<EXP>/evaluation-sandwich-latency-aware-comm-off-molmoact2+astra.yaml",
+    "experiment_settings": {
+     "at_robot_call_cap": "freeze",
+     "dialogue_enabled": false,
+     "evaluation_agent": "molmoact2+astra",
+     "evaluation_mode": "latency-aware-comm-off",
+     "human_decisions": 400,
+     "human_max_tokens": 32768,
+     "human_task_times": "<ROOT>/configs/tasks/sandwich/task_times.json",
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_max_cost_usd": 5,
+     "qwen_model": "qwen/qwen3.5-27b",
+     "qwen_provider": {
+      "allow_fallbacks": true,
+      "only": [
+       "alibaba",
+       "deepinfra"
+      ],
+      "order": [
+       "alibaba",
+       "deepinfra"
+      ]
+     },
+     "qwen_reasoning": "off",
+     "qwen_sampling": {
+      "presence_penalty": 1.5,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+     },
+     "qwen_send_seed": false,
+     "robot_api_model": "openai/gpt-6-astra",
+     "robot_calls": 400,
+     "robot_image_max_bytes": 24576,
+     "robot_infra_retries": 3,
+     "robot_max_cost_usd": 35,
+     "robot_model": "molmoact2+astra",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_off.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "score_calibration": "<ROOT>/configs/tasks/sandwich/score.json",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 142.32,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "task_information": "public-recipe",
+     "timing": "charged",
+     "wake_skill_end": true,
+     "wall_cap_min": 470
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "long",
+    "seed": 204,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 1.1,
+     "source": "configs/kitchens/table.yaml original table",
+     "table_edge_x": 1.3,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "collab-molmoact2+astra"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/hybrid_run.py",
+    "--seed",
+    "204",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--experiment",
+    "<EXP>/evaluation-sandwich-latency-aware-comm-off-pi05.yaml",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "collab",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.3",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {},
+   "experiment": [
+    "evaluation",
+    "latency-aware-comm-off",
+    "pi05"
+   ],
+   "kwargs": {
+    "seed": 204
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/hybrid_run.py",
+     "--seed",
+     "204",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--experiment",
+     "<EXP>/evaluation-sandwich-latency-aware-comm-off-pi05.yaml",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "off",
+    "condition": "collab",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "long",
+     "people": 1,
+     "robot": "pi05"
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<EXP>/evaluation-sandwich-latency-aware-comm-off-pi05.yaml",
+    "experiment_settings": {
+     "at_robot_call_cap": "freeze",
+     "dialogue_enabled": false,
+     "evaluation_agent": "pi05",
+     "evaluation_mode": "latency-aware-comm-off",
+     "human_decisions": 400,
+     "human_max_tokens": 32768,
+     "human_task_times": "<ROOT>/configs/tasks/sandwich/task_times.json",
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_max_cost_usd": 5,
+     "qwen_model": "qwen/qwen3.5-27b",
+     "qwen_provider": {
+      "allow_fallbacks": true,
+      "only": [
+       "alibaba",
+       "deepinfra"
+      ],
+      "order": [
+       "alibaba",
+       "deepinfra"
+      ]
+     },
+     "qwen_reasoning": "off",
+     "qwen_sampling": {
+      "presence_penalty": 1.5,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+     },
+     "qwen_send_seed": false,
+     "robot_api_model": "helen9975/pi05-molmoact-yam",
+     "robot_calls": 400,
+     "robot_image_max_bytes": 24576,
+     "robot_infra_retries": 3,
+     "robot_max_cost_usd": 0,
+     "robot_model": "pi05",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_off.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "score_calibration": "<ROOT>/configs/tasks/sandwich/score.json",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 142.32,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "task_information": "public-recipe",
+     "timing": "charged",
+     "wake_skill_end": true,
+     "wall_cap_min": 470
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "long",
+    "seed": 204,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 1.1,
+     "source": "configs/kitchens/table.yaml original table",
+     "table_edge_x": 1.3,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "collab-pi05"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/hybrid_run.py",
+    "--seed",
+    "204",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--experiment",
+    "<EXP>/evaluation-sandwich-latency-aware-comm-off-pi05+planner.yaml",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "collab",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.3",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {},
+   "experiment": [
+    "evaluation",
+    "latency-aware-comm-off",
+    "pi05+planner"
+   ],
+   "kwargs": {
+    "seed": 204
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/hybrid_run.py",
+     "--seed",
+     "204",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--experiment",
+     "<EXP>/evaluation-sandwich-latency-aware-comm-off-pi05+planner.yaml",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "off",
+    "condition": "collab",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "long",
+     "people": 1,
+     "robot": "pi05+planner"
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<EXP>/evaluation-sandwich-latency-aware-comm-off-pi05+planner.yaml",
+    "experiment_settings": {
+     "at_robot_call_cap": "freeze",
+     "dialogue_enabled": false,
+     "evaluation_agent": "pi05+planner",
+     "evaluation_mode": "latency-aware-comm-off",
+     "human_decisions": 400,
+     "human_max_tokens": 32768,
+     "human_task_times": "<ROOT>/configs/tasks/sandwich/task_times.json",
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_max_cost_usd": 5,
+     "qwen_model": "qwen/qwen3.5-27b",
+     "qwen_provider": {
+      "allow_fallbacks": true,
+      "only": [
+       "alibaba",
+       "deepinfra"
+      ],
+      "order": [
+       "alibaba",
+       "deepinfra"
+      ]
+     },
+     "qwen_reasoning": "off",
+     "qwen_sampling": {
+      "presence_penalty": 1.5,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+     },
+     "qwen_send_seed": false,
+     "robot_api_model": "qwen/qwen3.5-27b",
+     "robot_calls": 400,
+     "robot_image_max_bytes": 24576,
+     "robot_infra_retries": 3,
+     "robot_max_cost_usd": 5,
+     "robot_model": "pi05+planner",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_off.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "score_calibration": "<ROOT>/configs/tasks/sandwich/score.json",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 142.32,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "task_information": "public-recipe",
+     "timing": "charged",
+     "wake_skill_end": true,
+     "wall_cap_min": 470
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "long",
+    "seed": 204,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 1.1,
+     "source": "configs/kitchens/table.yaml original table",
+     "table_edge_x": 1.3,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "collab-pi05+planner"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/hybrid_run.py",
+    "--seed",
+    "204",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--experiment",
+    "<EXP>/evaluation-sandwich-latency-aware-comm-off-pi05+astra.yaml",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "collab",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.3",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {},
+   "experiment": [
+    "evaluation",
+    "latency-aware-comm-off",
+    "pi05+astra"
+   ],
+   "kwargs": {
+    "seed": 204
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/hybrid_run.py",
+     "--seed",
+     "204",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--experiment",
+     "<EXP>/evaluation-sandwich-latency-aware-comm-off-pi05+astra.yaml",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "off",
+    "condition": "collab",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "long",
+     "people": 1,
+     "robot": "pi05+astra"
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<EXP>/evaluation-sandwich-latency-aware-comm-off-pi05+astra.yaml",
+    "experiment_settings": {
+     "at_robot_call_cap": "freeze",
+     "dialogue_enabled": false,
+     "evaluation_agent": "pi05+astra",
+     "evaluation_mode": "latency-aware-comm-off",
+     "human_decisions": 400,
+     "human_max_tokens": 32768,
+     "human_task_times": "<ROOT>/configs/tasks/sandwich/task_times.json",
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_max_cost_usd": 5,
+     "qwen_model": "qwen/qwen3.5-27b",
+     "qwen_provider": {
+      "allow_fallbacks": true,
+      "only": [
+       "alibaba",
+       "deepinfra"
+      ],
+      "order": [
+       "alibaba",
+       "deepinfra"
+      ]
+     },
+     "qwen_reasoning": "off",
+     "qwen_sampling": {
+      "presence_penalty": 1.5,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+     },
+     "qwen_send_seed": false,
+     "robot_api_model": "openai/gpt-6-astra",
+     "robot_calls": 400,
+     "robot_image_max_bytes": 24576,
+     "robot_infra_retries": 3,
+     "robot_max_cost_usd": 35,
+     "robot_model": "pi05+astra",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_off.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "score_calibration": "<ROOT>/configs/tasks/sandwich/score.json",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 142.32,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "task_information": "public-recipe",
+     "timing": "charged",
+     "wake_skill_end": true,
+     "wall_cap_min": 470
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "long",
+    "seed": 204,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 1.1,
+     "source": "configs/kitchens/table.yaml original table",
+     "table_edge_x": 1.3,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "collab-pi05+astra"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/hybrid_run.py",
+    "--seed",
+    "204",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--experiment",
+    "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+    "--robot-model",
+    "scripted",
+    "--human-rehearsal",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "collab",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HRC_REHEARSAL": "1",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.3",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {
+    "HRC_REHEARSAL": "1"
+   },
+   "experiment": [
+    "evaluation",
+    "latency-free-comm-on",
+    "argon"
+   ],
+   "kwargs": {
+    "seed": 204
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/hybrid_run.py",
+     "--seed",
+     "204",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--experiment",
+     "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+     "--robot-model",
+     "scripted",
+     "--human-rehearsal",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "on",
+    "condition": "collab",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "long",
+     "people": 1,
+     "robot": "gemini-openrouter"
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+    "experiment_settings": {
+     "at_robot_call_cap": "freeze",
+     "dialogue_enabled": true,
+     "evaluation_agent": "argon",
+     "evaluation_mode": "latency-free-comm-on",
+     "human_decisions": 400,
+     "human_max_tokens": 32768,
+     "human_task_times": "<ROOT>/configs/tasks/sandwich/task_times.json",
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_max_cost_usd": 5,
+     "qwen_model": "qwen/qwen3.5-27b",
+     "qwen_provider": {
+      "allow_fallbacks": true,
+      "only": [
+       "alibaba",
+       "deepinfra"
+      ],
+      "order": [
+       "alibaba",
+       "deepinfra"
+      ]
+     },
+     "qwen_reasoning": "off",
+     "qwen_sampling": {
+      "presence_penalty": 1.5,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+     },
+     "qwen_send_seed": false,
+     "robot_api_model": "google/gemini-4-argon",
+     "robot_calls": 400,
+     "robot_image_max_bytes": 24576,
+     "robot_infra_retries": 3,
+     "robot_max_cost_usd": 60,
+     "robot_model": "gemini-openrouter",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_on.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "score_calibration": "<ROOT>/configs/tasks/sandwich/score.json",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 142.32,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "task_information": "public-recipe",
+     "timing": "free",
+     "wake_skill_end": true,
+     "wall_cap_min": 470
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "long",
+    "seed": 204,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 1.1,
+     "source": "configs/kitchens/table.yaml original table",
+     "table_edge_x": 1.3,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "collab-rehearsal"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/hybrid_run.py",
+    "--seed",
+    "204",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--experiment",
+    "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+    "--robot-model",
+    "scripted",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "collab",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HRC_IDLE_ROBOT": "1",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.3",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {
+    "HRC_IDLE_ROBOT": "1"
+   },
+   "experiment": [
+    "evaluation",
+    "latency-free-comm-on",
+    "argon"
+   ],
+   "kwargs": {
+    "seed": 204
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/hybrid_run.py",
+     "--seed",
+     "204",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--experiment",
+     "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+     "--robot-model",
+     "scripted",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "on",
+    "condition": "collab",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "long",
+     "people": 1,
+     "robot": "gemini-openrouter"
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+    "experiment_settings": {
+     "at_robot_call_cap": "freeze",
+     "dialogue_enabled": true,
+     "evaluation_agent": "argon",
+     "evaluation_mode": "latency-free-comm-on",
+     "human_decisions": 400,
+     "human_max_tokens": 32768,
+     "human_task_times": "<ROOT>/configs/tasks/sandwich/task_times.json",
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_max_cost_usd": 5,
+     "qwen_model": "qwen/qwen3.5-27b",
+     "qwen_provider": {
+      "allow_fallbacks": true,
+      "only": [
+       "alibaba",
+       "deepinfra"
+      ],
+      "order": [
+       "alibaba",
+       "deepinfra"
+      ]
+     },
+     "qwen_reasoning": "off",
+     "qwen_sampling": {
+      "presence_penalty": 1.5,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+     },
+     "qwen_send_seed": false,
+     "robot_api_model": "google/gemini-4-argon",
+     "robot_calls": 400,
+     "robot_image_max_bytes": 24576,
+     "robot_infra_retries": 3,
+     "robot_max_cost_usd": 60,
+     "robot_model": "gemini-openrouter",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_on.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "score_calibration": "<ROOT>/configs/tasks/sandwich/score.json",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 142.32,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "task_information": "public-recipe",
+     "timing": "free",
+     "wake_skill_end": true,
+     "wall_cap_min": 470
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "long",
+    "seed": 204,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 1.1,
+     "source": "configs/kitchens/table.yaml original table",
+     "table_edge_x": 1.3,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "collab-idle"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/hybrid_run.py",
+    "--seed",
+    "204",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--experiment",
+    "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+    "--benchmark-setting",
+    "private"
+   ],
+   "condition": "collab",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.3",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {},
+   "experiment": [
+    "evaluation",
+    "latency-free-comm-on",
+    "argon"
+   ],
+   "kwargs": {
+    "seed": 204,
+    "setting": "private"
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/hybrid_run.py",
+     "--seed",
+     "204",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--experiment",
+     "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+     "--benchmark-setting",
+     "private"
+    ],
+    "benchmark_setting": "private",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "on",
+    "condition": "collab",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "long",
+     "people": 1,
+     "robot": "gemini-openrouter"
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+    "experiment_settings": {
+     "at_robot_call_cap": "freeze",
+     "dialogue_enabled": true,
+     "evaluation_agent": "argon",
+     "evaluation_mode": "latency-free-comm-on",
+     "human_decisions": 400,
+     "human_max_tokens": 32768,
+     "human_task_times": "<ROOT>/configs/tasks/sandwich/task_times.json",
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_max_cost_usd": 5,
+     "qwen_model": "qwen/qwen3.5-27b",
+     "qwen_provider": {
+      "allow_fallbacks": true,
+      "only": [
+       "alibaba",
+       "deepinfra"
+      ],
+      "order": [
+       "alibaba",
+       "deepinfra"
+      ]
+     },
+     "qwen_reasoning": "off",
+     "qwen_sampling": {
+      "presence_penalty": 1.5,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+     },
+     "qwen_send_seed": false,
+     "robot_api_model": "google/gemini-4-argon",
+     "robot_calls": 400,
+     "robot_image_max_bytes": 24576,
+     "robot_infra_retries": 3,
+     "robot_max_cost_usd": 60,
+     "robot_model": "gemini-openrouter",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_on.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "score_calibration": "<ROOT>/configs/tasks/sandwich/score.json",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 142.32,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "task_information": "public-recipe",
+     "timing": "free",
+     "wake_skill_end": true,
+     "wall_cap_min": 470
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "long",
+    "seed": 204,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 1.1,
+     "source": "configs/kitchens/table.yaml original table",
+     "table_edge_x": 1.3,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "collab-setting-private"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/hybrid_run.py",
+    "--seed",
+    "204",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--validate-only",
+    "--experiment",
+    "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "collab",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.3",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {},
+   "experiment": [
+    "evaluation",
+    "latency-free-comm-on",
+    "argon"
+   ],
+   "kwargs": {
+    "seed": 204,
+    "validate": true
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/hybrid_run.py",
+     "--seed",
+     "204",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--validate-only",
+     "--experiment",
+     "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "on",
+    "condition": "collab",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "long",
+     "people": 1,
+     "robot": "gemini-openrouter"
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+    "experiment_settings": {
+     "at_robot_call_cap": "freeze",
+     "dialogue_enabled": true,
+     "evaluation_agent": "argon",
+     "evaluation_mode": "latency-free-comm-on",
+     "human_decisions": 400,
+     "human_max_tokens": 32768,
+     "human_task_times": "<ROOT>/configs/tasks/sandwich/task_times.json",
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_max_cost_usd": 5,
+     "qwen_model": "qwen/qwen3.5-27b",
+     "qwen_provider": {
+      "allow_fallbacks": true,
+      "only": [
+       "alibaba",
+       "deepinfra"
+      ],
+      "order": [
+       "alibaba",
+       "deepinfra"
+      ]
+     },
+     "qwen_reasoning": "off",
+     "qwen_sampling": {
+      "presence_penalty": 1.5,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+     },
+     "qwen_send_seed": false,
+     "robot_api_model": "google/gemini-4-argon",
+     "robot_calls": 400,
+     "robot_image_max_bytes": 24576,
+     "robot_infra_retries": 3,
+     "robot_max_cost_usd": 60,
+     "robot_model": "gemini-openrouter",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_on.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "score_calibration": "<ROOT>/configs/tasks/sandwich/score.json",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 142.32,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "task_information": "public-recipe",
+     "timing": "free",
+     "wake_skill_end": true,
+     "wall_cap_min": 470
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "long",
+    "seed": 204,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 1.1,
+     "source": "configs/kitchens/table.yaml original table",
+     "table_edge_x": 1.3,
+     "width_m": 1.4
+    },
+    "validation_only": true
+   },
+   "name": "collab-validate"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/hybrid_run.py",
+    "--seed",
+    "204",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--pnp-fallback",
+    "--experiment",
+    "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "collab",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "COOKE_ORIGINAL_PNP_DIRECT": "0",
+    "COOKE_ORIGINAL_PNP_OUTPUT": "/runs/sandwich/seed-204/pnp",
+    "COOKE_PNP_ROUTE": "fallback",
+    "COOKE_PNP_SHARED": "1",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.3",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {},
+   "experiment": [
+    "evaluation",
+    "latency-free-comm-on",
+    "argon"
+   ],
+   "kwargs": {
+    "pnp_fallback": true,
+    "seed": 204
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/hybrid_run.py",
+     "--seed",
+     "204",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--pnp-fallback",
+     "--experiment",
+     "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "on",
+    "condition": "collab",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "long",
+     "people": 1,
+     "robot": "gemini-openrouter"
+    },
+    "executor": "human skills with shared-world PnP fallback",
+    "experiment": "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+    "experiment_settings": {
+     "at_robot_call_cap": "freeze",
+     "dialogue_enabled": true,
+     "evaluation_agent": "argon",
+     "evaluation_mode": "latency-free-comm-on",
+     "human_decisions": 400,
+     "human_max_tokens": 32768,
+     "human_task_times": "<ROOT>/configs/tasks/sandwich/task_times.json",
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_max_cost_usd": 5,
+     "qwen_model": "qwen/qwen3.5-27b",
+     "qwen_provider": {
+      "allow_fallbacks": true,
+      "only": [
+       "alibaba",
+       "deepinfra"
+      ],
+      "order": [
+       "alibaba",
+       "deepinfra"
+      ]
+     },
+     "qwen_reasoning": "off",
+     "qwen_sampling": {
+      "presence_penalty": 1.5,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+     },
+     "qwen_send_seed": false,
+     "robot_api_model": "google/gemini-4-argon",
+     "robot_calls": 400,
+     "robot_image_max_bytes": 24576,
+     "robot_infra_retries": 3,
+     "robot_max_cost_usd": 60,
+     "robot_model": "gemini-openrouter",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_on.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "score_calibration": "<ROOT>/configs/tasks/sandwich/score.json",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 142.32,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "task_information": "public-recipe",
+     "timing": "free",
+     "wake_skill_end": true,
+     "wall_cap_min": 470
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "long",
+    "seed": 204,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 1.1,
+     "source": "configs/kitchens/table.yaml original table",
+     "table_edge_x": 1.3,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "collab-pnp"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/hybrid_run.py",
+    "--seed",
+    "204",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--experiment",
+    "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "collab",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.3",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1"
+   },
+   "env_extra": {
+    "COOKE_ORIGINAL_PNP_OUTPUT": "/stale",
+    "COOKE_PNP_ROUTE": "stale",
+    "COOKE_TASK": "other",
+    "COOKE_TASK_DIR": "/elsewhere",
+    "GR1_STALE": "1",
+    "PAIR_ENGINE_SMOKE": "1",
+    "PAIR_PLAN": "stale.yaml"
+   },
+   "experiment": [
+    "evaluation",
+    "latency-free-comm-on",
+    "argon"
+   ],
+   "kwargs": {
+    "seed": 204
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/hybrid_run.py",
+     "--seed",
+     "204",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--experiment",
+     "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "on",
+    "condition": "collab",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "long",
+     "people": 1,
+     "robot": "gemini-openrouter"
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+    "experiment_settings": {
+     "at_robot_call_cap": "freeze",
+     "dialogue_enabled": true,
+     "evaluation_agent": "argon",
+     "evaluation_mode": "latency-free-comm-on",
+     "human_decisions": 400,
+     "human_max_tokens": 32768,
+     "human_task_times": "<ROOT>/configs/tasks/sandwich/task_times.json",
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_max_cost_usd": 5,
+     "qwen_model": "qwen/qwen3.5-27b",
+     "qwen_provider": {
+      "allow_fallbacks": true,
+      "only": [
+       "alibaba",
+       "deepinfra"
+      ],
+      "order": [
+       "alibaba",
+       "deepinfra"
+      ]
+     },
+     "qwen_reasoning": "off",
+     "qwen_sampling": {
+      "presence_penalty": 1.5,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+     },
+     "qwen_send_seed": false,
+     "robot_api_model": "google/gemini-4-argon",
+     "robot_calls": 400,
+     "robot_image_max_bytes": 24576,
+     "robot_infra_retries": 3,
+     "robot_max_cost_usd": 60,
+     "robot_model": "gemini-openrouter",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_on.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "score_calibration": "<ROOT>/configs/tasks/sandwich/score.json",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 142.32,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "task_information": "public-recipe",
+     "timing": "free",
+     "wake_skill_end": true,
+     "wall_cap_min": 470
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "long",
+    "seed": 204,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 1.1,
+     "source": "configs/kitchens/table.yaml original table",
+     "table_edge_x": 1.3,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "collab-stale-env"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/hybrid_run.py",
+    "--robot-max-cost-usd",
+    "0",
+    "--qwen-max-cost-usd",
+    "0",
+    "--seed",
+    "3",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--experiment",
+    "<ROOT>/tests/fixtures/experiments/sandwich_collab.yaml",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "collab",
+   "env": {
+    "BENCHMARK_SEED": "3",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.3",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1",
+    "QWEN_URL": "http://127.0.0.1:8000/v1"
+   },
+   "env_extra": {
+    "QWEN_URL": "http://127.0.0.1:8000/v1"
+   },
+   "experiment": [
+    "file",
+    "tests/fixtures/experiments/sandwich_collab.yaml"
+   ],
+   "kwargs": {
+    "seed": 3
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/hybrid_run.py",
+     "--robot-max-cost-usd",
+     "0",
+     "--qwen-max-cost-usd",
+     "0",
+     "--seed",
+     "3",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--experiment",
+     "<ROOT>/tests/fixtures/experiments/sandwich_collab.yaml",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "on",
+    "condition": "collab",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "long",
+     "people": 1,
+     "robot": "gemini-openrouter"
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<ROOT>/tests/fixtures/experiments/sandwich_collab.yaml",
+    "experiment_settings": {
+     "human_decisions": 150,
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_model": "qwen/qwen3.5-9b",
+     "robot_api_model": "google/gemini-4-argon",
+     "robot_calls": 150,
+     "robot_model": "gemini-openrouter",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_on.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 300,
+     "state_hz": 10,
+     "task_information": "public-recipe",
+     "timing": "free",
+     "wake_skill_end": true,
+     "wall_cap_min": 350
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "long",
+    "seed": 3,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 1.1,
+     "source": "configs/kitchens/table.yaml original table",
+     "table_edge_x": 1.3,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "collab-fixture-experiment"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/hybrid_run.py",
+    "--scenario",
+    "<ROOT>/configs/tasks/sandwich/scene.yaml",
+    "--script",
+    "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+    "--robot-model",
+    "scripted",
+    "--robot-calls",
+    "150",
+    "--robot-max-cost-usd",
+    "0",
+    "--qwen-model",
+    "qwen3.5-9b-local",
+    "--qwen-max-cost-usd",
+    "0",
+    "--seed",
+    "3",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--task-information",
+    "public-recipe",
+    "--timing",
+    "free",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--sim-cap-s",
+    "300",
+    "--wall-cap-min",
+    "350.0",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--robot-replan-s",
+    "0",
+    "--obstruction-mode",
+    "policy",
+    "--qwen-url",
+    "http://127.0.0.1:8000/v1",
+    "--experiment",
+    "<EXP>/collab-local-person.yaml",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "collab",
+   "env": {
+    "BENCHMARK_SEED": "3",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.3",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "1",
+    "QWEN_URL": "http://127.0.0.1:8000/v1"
+   },
+   "env_extra": {
+    "QWEN_URL": "http://127.0.0.1:8000/v1"
+   },
+   "experiment": [
+    "text",
+    "version: 1\nagents:\n  human:\n    endpoint: local\n"
+   ],
+   "kwargs": {
+    "seed": 3
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/hybrid_run.py",
+     "--scenario",
+     "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "--script",
+     "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "--robot-model",
+     "scripted",
+     "--robot-calls",
+     "150",
+     "--robot-max-cost-usd",
+     "0",
+     "--qwen-model",
+     "qwen3.5-9b-local",
+     "--qwen-max-cost-usd",
+     "0",
+     "--seed",
+     "3",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--task-information",
+     "public-recipe",
+     "--timing",
+     "free",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--sim-cap-s",
+     "300",
+     "--wall-cap-min",
+     "350.0",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--robot-replan-s",
+     "0",
+     "--obstruction-mode",
+     "policy",
+     "--qwen-url",
+     "http://127.0.0.1:8000/v1",
+     "--experiment",
+     "<EXP>/collab-local-person.yaml",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "on",
+    "condition": "collab",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "long",
+     "people": 1,
+     "robot": "scripted"
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<EXP>/collab-local-person.yaml",
+    "experiment_settings": {
+     "qwen_endpoint": "local"
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "long",
+    "seed": 3,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 1.1,
+     "source": "configs/kitchens/table.yaml original table",
+     "table_edge_x": 1.3,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "collab-local-person"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/pair_qwen_run.py",
+    "--seed",
+    "204",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--experiment",
+    "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "pair-qwen",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.02",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "2"
+   },
+   "env_extra": {},
+   "experiment": [
+    "evaluation",
+    "latency-free-comm-on",
+    "argon"
+   ],
+   "kwargs": {
+    "seed": 204
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/pair_qwen_run.py",
+     "--seed",
+     "204",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--experiment",
+     "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "on",
+    "condition": "pair-qwen",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "short",
+     "people": 2,
+     "robot": null
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+    "experiment_settings": {
+     "at_robot_call_cap": "freeze",
+     "dialogue_enabled": true,
+     "evaluation_agent": "argon",
+     "evaluation_mode": "latency-free-comm-on",
+     "human_decisions": 400,
+     "human_max_tokens": 32768,
+     "human_task_times": "<ROOT>/configs/tasks/sandwich/task_times.json",
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_max_cost_usd": 5,
+     "qwen_model": "qwen/qwen3.5-27b",
+     "qwen_provider": {
+      "allow_fallbacks": true,
+      "only": [
+       "alibaba",
+       "deepinfra"
+      ],
+      "order": [
+       "alibaba",
+       "deepinfra"
+      ]
+     },
+     "qwen_reasoning": "off",
+     "qwen_sampling": {
+      "presence_penalty": 1.5,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+     },
+     "qwen_send_seed": false,
+     "robot_api_model": "google/gemini-4-argon",
+     "robot_calls": 400,
+     "robot_image_max_bytes": 24576,
+     "robot_infra_retries": 3,
+     "robot_max_cost_usd": 60,
+     "robot_model": "gemini-openrouter",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_on.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "score_calibration": "<ROOT>/configs/tasks/sandwich/score.json",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 142.32,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "task_information": "public-recipe",
+     "timing": "free",
+     "wake_skill_end": true,
+     "wall_cap_min": 470
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "short",
+    "seed": 204,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 0.82,
+     "source": "scripts/run/two_human/pair_scene.py existing crop",
+     "table_edge_x": 1.02,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "pair-qwen-comm-on"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/pair_qwen_run.py",
+    "--seed",
+    "204",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--experiment",
+    "<EXP>/evaluation-sandwich-latency-free-comm-off-argon.yaml",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "pair-qwen",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.02",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "2"
+   },
+   "env_extra": {},
+   "experiment": [
+    "evaluation",
+    "latency-free-comm-off",
+    "argon"
+   ],
+   "kwargs": {
+    "seed": 204
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/pair_qwen_run.py",
+     "--seed",
+     "204",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--experiment",
+     "<EXP>/evaluation-sandwich-latency-free-comm-off-argon.yaml",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "off",
+    "condition": "pair-qwen",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "short",
+     "people": 2,
+     "robot": null
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<EXP>/evaluation-sandwich-latency-free-comm-off-argon.yaml",
+    "experiment_settings": {
+     "at_robot_call_cap": "freeze",
+     "dialogue_enabled": false,
+     "evaluation_agent": "argon",
+     "evaluation_mode": "latency-free-comm-off",
+     "human_decisions": 400,
+     "human_max_tokens": 32768,
+     "human_task_times": "<ROOT>/configs/tasks/sandwich/task_times.json",
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_max_cost_usd": 5,
+     "qwen_model": "qwen/qwen3.5-27b",
+     "qwen_provider": {
+      "allow_fallbacks": true,
+      "only": [
+       "alibaba",
+       "deepinfra"
+      ],
+      "order": [
+       "alibaba",
+       "deepinfra"
+      ]
+     },
+     "qwen_reasoning": "off",
+     "qwen_sampling": {
+      "presence_penalty": 1.5,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+     },
+     "qwen_send_seed": false,
+     "robot_api_model": "google/gemini-4-argon",
+     "robot_calls": 400,
+     "robot_image_max_bytes": 24576,
+     "robot_infra_retries": 3,
+     "robot_max_cost_usd": 60,
+     "robot_model": "gemini-openrouter",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_off.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "score_calibration": "<ROOT>/configs/tasks/sandwich/score.json",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 142.32,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "task_information": "public-recipe",
+     "timing": "free",
+     "wake_skill_end": true,
+     "wall_cap_min": 470
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "short",
+    "seed": 204,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 0.82,
+     "source": "scripts/run/two_human/pair_scene.py existing crop",
+     "table_edge_x": 1.02,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "pair-qwen-comm-off"
+  },
+  {
+   "argv": [
+    "<PY>",
+    "<ROOT>/scripts/run/pair_qwen_run.py",
+    "--seed",
+    "204",
+    "--mode",
+    "candidates",
+    "--human-scheduler",
+    "greedy",
+    "--sauce-clearance",
+    "--decision-images-only",
+    "--out",
+    "/runs/sandwich/seed-204",
+    "--obstruction-mode",
+    "policy",
+    "--experiment",
+    "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+    "--human-rehearsal",
+    "--benchmark-setting",
+    "shared"
+   ],
+   "condition": "pair-qwen",
+   "env": {
+    "BENCHMARK_SEED": "204",
+    "HOME": "/home/user",
+    "HRC_REHEARSAL": "1",
+    "HUMAN_CHOICE_MODE": "engine",
+    "LANG": "C.UTF-8",
+    "PAIR_CAP": "300",
+    "PAIR_OUTPUT_ROOT": "/runs/sandwich/seed-204",
+    "PAIR_SUCCESS_HOLD_S": "0",
+    "PAIR_TABLE_EDGE": "1.02",
+    "PAIR_WALL_CAP": "21000",
+    "PATH": "/usr/bin:/bin",
+    "PEOPLE": "2"
+   },
+   "env_extra": {
+    "HRC_REHEARSAL": "1"
+   },
+   "experiment": [
+    "evaluation",
+    "latency-free-comm-on",
+    "argon"
+   ],
+   "kwargs": {
+    "seed": 204
+   },
+   "meta": {
+    "argv": [
+     "<PY>",
+     "<ROOT>/scripts/run/pair_qwen_run.py",
+     "--seed",
+     "204",
+     "--mode",
+     "candidates",
+     "--human-scheduler",
+     "greedy",
+     "--sauce-clearance",
+     "--decision-images-only",
+     "--out",
+     "/runs/sandwich/seed-204",
+     "--obstruction-mode",
+     "policy",
+     "--experiment",
+     "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+     "--human-rehearsal",
+     "--benchmark-setting",
+     "shared"
+    ],
+    "benchmark_setting": "shared",
+    "caveat": "Layouts differ: compare each against its matching solo baseline.",
+    "collision_policy": {
+     "carried_world_contacts": true,
+     "environment_rejection": false,
+     "grasp_and_recipe_checks": true,
+     "human_environment": "active_targets_only",
+     "object_support": true,
+     "partner_contacts": true,
+     "partner_space_checks": true,
+     "version": 2
+    },
+    "communication": "on",
+    "condition": "pair-qwen",
+    "configuration": {
+     "human_policy": "qwen_greedy_candidates",
+     "layout": "short",
+     "people": 2,
+     "robot": null
+    },
+    "executor": "dedicated human recipe skills",
+    "experiment": "<EXP>/evaluation-sandwich-latency-free-comm-on-argon.yaml",
+    "experiment_settings": {
+     "at_robot_call_cap": "freeze",
+     "dialogue_enabled": true,
+     "evaluation_agent": "argon",
+     "evaluation_mode": "latency-free-comm-on",
+     "human_decisions": 400,
+     "human_max_tokens": 32768,
+     "human_task_times": "<ROOT>/configs/tasks/sandwich/task_times.json",
+     "human_timing": "freeze",
+     "human_wake_message": true,
+     "idle_ask_s": 5,
+     "initial_gap_s": 0,
+     "initial_order": "human_first",
+     "person_views": "grid",
+     "qwen_endpoint": "openrouter",
+     "qwen_max_cost_usd": 5,
+     "qwen_model": "qwen/qwen3.5-27b",
+     "qwen_provider": {
+      "allow_fallbacks": true,
+      "only": [
+       "alibaba",
+       "deepinfra"
+      ],
+      "order": [
+       "alibaba",
+       "deepinfra"
+      ]
+     },
+     "qwen_reasoning": "off",
+     "qwen_sampling": {
+      "presence_penalty": 1.5,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+     },
+     "qwen_send_seed": false,
+     "robot_api_model": "google/gemini-4-argon",
+     "robot_calls": 400,
+     "robot_image_max_bytes": 24576,
+     "robot_infra_retries": 3,
+     "robot_max_cost_usd": 60,
+     "robot_model": "gemini-openrouter",
+     "robot_prompt": "<ROOT>/configs/prompts/robot/comm_on.yaml",
+     "robot_replan_s": 2,
+     "robot_wake_message": false,
+     "scenario": "<ROOT>/configs/tasks/sandwich/scene.yaml",
+     "score_calibration": "<ROOT>/configs/tasks/sandwich/score.json",
+     "script": "<ROOT>/configs/tasks/sandwich/recipe.yaml",
+     "sim_cap_s": 142.32,
+     "state_hz": 10,
+     "success_hold_s": 2,
+     "task_information": "public-recipe",
+     "timing": "free",
+     "wake_skill_end": true,
+     "wall_cap_min": 470
+    },
+    "human_obstruction_response": "wait_and_request",
+    "layout": "short",
+    "seed": 204,
+    "seed_scope": "human model sampling",
+    "table": {
+     "depth_m": 0.82,
+     "source": "scripts/run/two_human/pair_scene.py existing crop",
+     "table_edge_x": 1.02,
+     "width_m": 1.4
+    },
+    "validation_only": false
+   },
+   "name": "pair-qwen-rehearsal"
+  },
+  {
+   "condition": "collab",
+   "env_extra": {},
+   "error": "collab needs an experiment (campaign_run --eval-mode builds it)",
+   "experiment": null,
+   "kwargs": {
+    "seed": 204
+   },
+   "name": "error-collab-no-experiment"
+  },
+  {
+   "condition": "pair",
+   "env_extra": {},
+   "error": "pair is fixed to short",
+   "experiment": [
+    "file",
+    "configs/tasks/sandwich/pair.yaml"
+   ],
+   "kwargs": {
+    "layout": "long",
+    "seed": 204
+   },
+   "name": "error-pair-long"
+  },
+  {
+   "condition": "pair-qwen",
+   "env_extra": {},
+   "error": "pair-qwen runs latency-free only (comm-on or comm-off): a person's thinking is free",
+   "experiment": [
+    "evaluation",
+    "latency-aware-comm-on",
+    "argon"
+   ],
+   "kwargs": {
+    "seed": 204
+   },
+   "name": "error-pair-qwen-latency-aware"
+  },
+  {
+   "condition": "solo",
+   "env_extra": {},
+   "error": "seed must be in [0, 2**32)",
+   "experiment": [
+    "file",
+    "configs/tasks/sandwich/solo.yaml"
+   ],
+   "kwargs": {
+    "seed": 4294967296
+   },
+   "name": "error-seed-range"
+  },
+  {
+   "condition": "solo",
+   "env_extra": {},
+   "error": "benchmark setting applies to collab and pair-qwen only",
+   "experiment": [
+    "file",
+    "configs/tasks/sandwich/solo.yaml"
+   ],
+   "kwargs": {
+    "seed": 1,
+    "setting": "shared"
+   },
+   "name": "error-setting-solo"
+  }
+ ],
+ "out": "/runs/sandwich/seed-204"
+}

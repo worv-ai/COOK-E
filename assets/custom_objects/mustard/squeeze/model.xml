@@ -1,0 +1,35 @@
+<mujoco model="mustard_squeeze">
+  <asset>
+    <texture type="2d" name="body_tex" file="visual/body.png" />
+    <material name="body" rgba="1 1 1 1" specular="0.5" shininess="0.6" reflectance="0.02" texture="body_tex" />
+    <mesh name="visual_0" file="visual/visual_0.obj" />
+    <material name="cap" rgba="0.62 0.22 0.10 1" specular="0.5" shininess="0.6" reflectance="0.02" />
+    <mesh name="visual_1" file="visual/visual_1.obj" />
+    <material name="lid" rgba="0.508 0.180 0.082 1" specular="0.5" shininess="0.6" reflectance="0.02" />
+    <mesh name="visual_2" file="visual/visual_2.obj" />
+  </asset>
+  <default>
+    <default class="region">
+      <geom group="1" conaffinity="0" contype="0" rgba="0 1 0 0" />
+    </default>
+    <default class="collision">
+      <geom group="0" rgba="0.5 0 0 0.5" density="1000.0" />
+    </default>
+  </default>
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom type="mesh" mesh="visual_0" material="body" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_1" material="cap" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_2" material="lid" contype="0" conaffinity="0" group="1" density="0" />
+        <geom class="region" name="reg_bbox" type="box" pos="0 0 0" size="0.021390 0.034500 0.081000" />
+        <geom class="collision" type="box" size="0.021390 0.013110 0.051250" pos="0.000000 0.000000 -0.029750" />
+        <geom class="collision" type="cylinder" size="0.021390 0.051250" pos="0.000000 -0.013110 -0.029750" />
+        <geom class="collision" type="cylinder" size="0.021390 0.051250" pos="0.000000 0.013110 -0.029750" />
+        <geom class="collision" type="box" size="0.014880 0.024000 0.007500" pos="0.000000 0.000000 0.029000" />
+        <geom class="collision" type="cylinder" size="0.018500 0.018000" pos="0.000000 0.000000 0.054500" />
+        <geom class="collision" type="cylinder" size="0.007500 0.004500" pos="0.000000 0.000000 0.076500" />
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

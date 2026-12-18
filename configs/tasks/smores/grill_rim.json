@@ -1,0 +1,68 @@
+{
+  "schema": "grill-rim-measured-relative/3",
+  "units": "m, kg, degrees",
+  "status": "proposal_only_not_approved_for_rollout",
+  "user_supplied_not_personally_measured": {
+    "overall_long_depth_height": [0.357, 0.163, 0.250],
+    "pan_long_depth_height": [0.275, 0.160, 0.021],
+    "mass_kg": 3.0
+  },
+  "measured_relative": {
+    "source": "Approximate gaps and memory-based reference correction; pan 90/100mm provisionally use raised rim top; NOT confirmed remeasurement",
+    "units": "m",
+    "pan_reference": "Raised pan rim top for BOTH 90mm and 100mm gaps; provisional recollection, not confirmed remeasurement",
+    "pan_reference_plane": "pan_rim_top",
+    "rack_reference": "Uppermost structural rack surface (apex skin), not skewer/food axis",
+    "pan_to_guard_lowest_m": 0.090,
+    "pan_to_black_shell_lowest_m": 0.100,
+    "rack_top_to_guard_lowest_m": 0.060,
+    "rack_top_to_black_shell_lowest_m": 0.070,
+    "approximate_not_tolerance_specification": true,
+    "physical_measurement_uncertainty_m": null
+  },
+  "absolute_height_policy": "Model inference: preserve nominal overall 250mm and estimated hood 45mm, hence shell205/guard195/rack135/rim105mm above model base; nominal pan height21mm and estimated floor thickness3mm imply seat84/floor87mm; none are absolute personal measurements",
+  "estimated_replace_after_cold_measurement": {
+    "pan_centre_local_xy": [-0.030, 0.0],
+    "pan_seat_z": 0.084,
+    "pan_floor_thickness": 0.003,
+    "pan_rim_width": 0.006,
+    "foot_height": 0.008,
+    "foot_size_xy": [0.028, 0.025],
+    "foot_inset_xy": [0.025, 0.023],
+    "red_band_height": 0.012,
+    "post_centre_x": 0.150,
+    "post_size_xy": [0.040, 0.060],
+    "housing_long_depth_height": [0.305, 0.066, 0.045],
+    "housing_centre_x": -0.005,
+    "actual_emitter_underside_z": null,
+    "heated_span_xy": null,
+    "switch_cord_overhang_xy": null,
+    "dial_overhang_beyond_nominal_base_m": 0.010,
+    "dial_overhang_status": "visual estimate; unknown whether product specification includes dial",
+    "slat_count_visual_only": 24,
+    "shape_v1_visual_only": {
+      "head_end_radius_m": 0.025,
+      "head_section_exponent": 2.8,
+      "post_end_radius_m": 0.004,
+      "post_section_exponent": 6.0,
+      "vent_width_m": 0.0022,
+      "vent_surface_offset_m": 0.00025,
+      "interpretation": "unmeasured photo-based curvature; ribbons are not holes or heat distribution"
+    }
+  },
+  "placement": {
+    "centre_from_existing_heater": true,
+    "yaw_deg": 90,
+    "offset_xy": [0.0, 0.0],
+    "comparison_yaws_deg": [0, 90, 180, 270],
+    "rack_policy": "copy_exact_existing_geoms; preserve_xy_and_dimensions; shift_z_until_structural_upper_surface_equals_pan_rim_top_plus_30mm; feet_contacts_unverified",
+    "rim_notch_support": false,
+    "required_lift_clearance_m": null,
+    "required_hand_envelope_m": null
+  },
+  "readonly_inputs": {
+    "scene_xml": "archive-id:67f30d6a685de4176fb3",
+    "resolved_yaml": "archive-id:4f0ad9761d6bceef2357",
+    "code_revision": "b777cea8ced2991a72e94bc032fe1dd4c008f43f"
+  }
+}

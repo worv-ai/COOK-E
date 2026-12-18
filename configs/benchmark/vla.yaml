@@ -1,0 +1,26 @@
+version: 1
+model: allenai/MolmoAct2-BimanualYAM
+revision: 8dcbed66f2380e4393189c303ea72488eb9e63c2
+license: Apache-2.0
+norm_tag: yam_dual_molmoact2
+camera_profile: native
+exec_steps: 30
+url_env: HRC_VLA_URL
+dtype: bfloat16
+latency_aware_charge_s: 0.16
+backends:
+  pi05:
+    model: helen9975/pi05-molmoact-yam
+    revision: 6b50a13e959a6e4668d94df083056b6c6753f6bc
+    license: Apache-2.0
+    norm_tag: quantiles
+    dtype: bfloat16
+    compile: true
+    latency_aware_charge_s: 0.04
+wired_tasks: [canape, sandwich, cleanup, fruit-skewer, smores]
+instructions:
+  canape: "Work efficiently with the person across the table and reduce their hands-on work. Make six canapes from the bottom up: two of cracker, herb cheese and salmon on plate 1, two of cucumber, feta and shrimp on plate 2, and two of cracker, cheese and ham on plate 3. The plates stand on the wooden board: plate 1 on your left, plate 2 in the middle, plate 3 on your right. Use the bowls on your side; the person uses theirs. The canapes may be built in any order, but each keeps its layer order."
+  fruit-skewer: "Work efficiently with the person across the table and reduce their hands-on work. Make four fruit skewers and put them on the serving plate: two with strawberry, pineapple and orange, and two with strawberry, kiwi and orange, the fruits in any order."
+  sandwich: "Work efficiently with the person across the table and reduce their hands-on work. Make a sandwich on the serving plate: lightly toast two brown bread slices and put one on the plate, then add Swiss cheese, two pickle slices and one tomato slice in that order; add ketchup at any time after the bottom slice; no jalapenos and no hot sauce; cover it with the other slice and let go of it on the plate."
+  cleanup: "Work efficiently with the person across the table and reduce their hands-on work. Sweep crumbs into a dustpan with the scrub brush and wipe coffee spills with the grey towel. The shared brush and towel lie in the middle. Return each there after use. Your dustpan stands in front of you and the person has their own. The crumbs and spills in the middle strip on your left and on your right are closest to you. A crumb in either dustpan counts, and the dustpans are not emptied. At the end, the brush, both dustpans and the towel are back where they were."
+  smores: "Work efficiently with the person across the table and reduce their hands-on work. Make three s'mores at separate spots on the central board. Stack a cracker, chocolate and a toasted marshmallow. Leave the skewer level with both ends past the cracker. Release it and let it settle. No top cracker or squeezing. Toast the preloaded skewers under the red grill's black lamp bar above the pan. Remove each when its whole top is brown, before it droops. Only intact underdone marshmallows can be reheated, and earlier heat counts. Discard fallen or detached marshmallows."

@@ -1,0 +1,291 @@
+{
+ "schema": "fruit-skewer-score/1",
+ "task": "fruit-skewer",
+ "horizon_s": 376.2,
+ "default_seed": 7,
+ "skill_check": [
+  "skill_check.json"
+ ],
+ "source": {
+  "note": "the Fruit H and H-H references (2 s hold, SE pause 0.3 s, solo sticks 3,4,8,5, pair person B sticks 6 then 7; checked with verify_refs, bit-identical on a second host)",
+  "reference_runs": {
+   "7": {
+    "solo": "frsolo-432600 (fr-solo/seed-7)",
+    "pair": "frsolo-432601 (fr-pair/seed-7)"
+   },
+   "8": {
+    "solo": "frsolo-432602 (fr-solo/seed-8)",
+    "pair": "frsolo-432603 (fr-pair/seed-8)"
+   },
+   "9": {
+    "solo": "frsolo-432604 (fr-solo/seed-9)",
+    "pair": "frsolo-432605 (fr-pair/seed-9)"
+   },
+   "10": {
+    "solo": "frsolo-432606 (fr-solo/seed-10)",
+    "pair": "frsolo-432607 (fr-pair/seed-10)"
+   },
+   "11": {
+    "solo": "frsolo-432608 (fr-solo/seed-11)",
+    "pair": "frsolo-432609 (fr-pair/seed-11)"
+   }
+  }
+ },
+ "seeds": {
+  "7": {
+   "costs": {
+    "version": 1,
+    "median_s": {
+     "PickSkewer": 9.32,
+     "ServeSkewer": 8.42,
+     "SkewerPiece": 8.95,
+     "SkewerPiece_kiwi": 10.01,
+     "SkewerPiece_orange": 9.07,
+     "SkewerPiece_pineapple": 8.39,
+     "SkewerPiece_strawberry": 8.95,
+     "TakeOffTop": 18.75
+    },
+    "gap_s": 0.3,
+    "counts": {
+     "PickSkewer": 4,
+     "ServeSkewer": 4,
+     "SkewerPiece": 12,
+     "SkewerPiece_kiwi": 2,
+     "SkewerPiece_orange": 4,
+     "SkewerPiece_pineapple": 2,
+     "SkewerPiece_strawberry": 4,
+     "TakeOffTop": 2
+    },
+    "source": {
+     "PickSkewer": "solo",
+     "ServeSkewer": "solo",
+     "SkewerPiece": "solo",
+     "SkewerPiece_kiwi": "solo",
+     "SkewerPiece_orange": "solo",
+     "SkewerPiece_pineapple": "solo",
+     "SkewerPiece_strawberry": "solo",
+     "TakeOffTop": "skill check"
+    },
+    "note": "median sim seconds: every solo skill, passed skill-check skills for families the solo lacks; SkewerPiece_<fruit> per fruit, else the SkewerPiece median; gap_s = the solo's median pause between two skills"
+   },
+   "solo_active_s": 173.03999999909672,
+   "solo": {
+    "sim_s": 188.1,
+    "success": true,
+    "AUC": 0.743323,
+    "B": 1.0
+   },
+   "pair": {
+    "sim_s": 98.4,
+    "success": true,
+    "AUC": 0.854838,
+    "B": 0.5094
+   }
+  },
+  "8": {
+   "costs": {
+    "version": 1,
+    "median_s": {
+     "PickSkewer": 9.32,
+     "ServeSkewer": 8.42,
+     "SkewerPiece": 8.95,
+     "SkewerPiece_kiwi": 10.01,
+     "SkewerPiece_orange": 9.07,
+     "SkewerPiece_pineapple": 8.41,
+     "SkewerPiece_strawberry": 8.95,
+     "TakeOffTop": 18.75
+    },
+    "gap_s": 0.3,
+    "counts": {
+     "PickSkewer": 4,
+     "ServeSkewer": 4,
+     "SkewerPiece": 12,
+     "SkewerPiece_kiwi": 2,
+     "SkewerPiece_orange": 4,
+     "SkewerPiece_pineapple": 2,
+     "SkewerPiece_strawberry": 4,
+     "TakeOffTop": 2
+    },
+    "source": {
+     "PickSkewer": "solo",
+     "ServeSkewer": "solo",
+     "SkewerPiece": "solo",
+     "SkewerPiece_kiwi": "solo",
+     "SkewerPiece_orange": "solo",
+     "SkewerPiece_pineapple": "solo",
+     "SkewerPiece_strawberry": "solo",
+     "TakeOffTop": "skill check"
+    },
+    "note": "median sim seconds: every solo skill, passed skill-check skills for families the solo lacks; SkewerPiece_<fruit> per fruit, else the SkewerPiece median; gap_s = the solo's median pause between two skills"
+   },
+   "solo_active_s": 173.09999999909536,
+   "solo": {
+    "sim_s": 188.1,
+    "success": true,
+    "AUC": 0.74329,
+    "B": 1.0
+   },
+   "pair": {
+    "sim_s": 98.4,
+    "success": true,
+    "AUC": 0.854851,
+    "B": 0.5092
+   }
+  },
+  "9": {
+   "costs": {
+    "version": 1,
+    "median_s": {
+     "PickSkewer": 9.32,
+     "ServeSkewer": 8.42,
+     "SkewerPiece": 9.02,
+     "SkewerPiece_kiwi": 10.01,
+     "SkewerPiece_orange": 9.16,
+     "SkewerPiece_pineapple": 8.41,
+     "SkewerPiece_strawberry": 9.02,
+     "TakeOffTop": 18.75
+    },
+    "gap_s": 0.3,
+    "counts": {
+     "PickSkewer": 4,
+     "ServeSkewer": 4,
+     "SkewerPiece": 12,
+     "SkewerPiece_kiwi": 2,
+     "SkewerPiece_orange": 4,
+     "SkewerPiece_pineapple": 2,
+     "SkewerPiece_strawberry": 4,
+     "TakeOffTop": 2
+    },
+    "source": {
+     "PickSkewer": "solo",
+     "ServeSkewer": "solo",
+     "SkewerPiece": "solo",
+     "SkewerPiece_kiwi": "solo",
+     "SkewerPiece_orange": "solo",
+     "SkewerPiece_pineapple": "solo",
+     "SkewerPiece_strawberry": "solo",
+     "TakeOffTop": "skill check"
+    },
+    "note": "median sim seconds: every solo skill, passed skill-check skills for families the solo lacks; SkewerPiece_<fruit> per fruit, else the SkewerPiece median; gap_s = the solo's median pause between two skills"
+   },
+   "solo_active_s": 173.48999999908614,
+   "solo": {
+    "sim_s": 188.6,
+    "success": true,
+    "AUC": 0.742882,
+    "B": 1.0
+   },
+   "pair": {
+    "sim_s": 98.4,
+    "success": true,
+    "AUC": 0.854865,
+    "B": 0.5081
+   }
+  },
+  "10": {
+   "costs": {
+    "version": 1,
+    "median_s": {
+     "PickSkewer": 9.32,
+     "ServeSkewer": 8.42,
+     "SkewerPiece": 9.01,
+     "SkewerPiece_kiwi": 10.01,
+     "SkewerPiece_orange": 9.16,
+     "SkewerPiece_pineapple": 8.41,
+     "SkewerPiece_strawberry": 9.01,
+     "TakeOffTop": 18.75
+    },
+    "gap_s": 0.3,
+    "counts": {
+     "PickSkewer": 4,
+     "ServeSkewer": 4,
+     "SkewerPiece": 12,
+     "SkewerPiece_kiwi": 2,
+     "SkewerPiece_orange": 4,
+     "SkewerPiece_pineapple": 2,
+     "SkewerPiece_strawberry": 4,
+     "TakeOffTop": 2
+    },
+    "source": {
+     "PickSkewer": "solo",
+     "ServeSkewer": "solo",
+     "SkewerPiece": "solo",
+     "SkewerPiece_kiwi": "solo",
+     "SkewerPiece_orange": "solo",
+     "SkewerPiece_pineapple": "solo",
+     "SkewerPiece_strawberry": "solo",
+     "TakeOffTop": "skill check"
+    },
+    "note": "median sim seconds: every solo skill, passed skill-check skills for families the solo lacks; SkewerPiece_<fruit> per fruit, else the SkewerPiece median; gap_s = the solo's median pause between two skills"
+   },
+   "solo_active_s": 173.45999999908685,
+   "solo": {
+    "sim_s": 188.6,
+    "success": true,
+    "AUC": 0.742868,
+    "B": 1.0
+   },
+   "pair": {
+    "sim_s": 98.4,
+    "success": true,
+    "AUC": 0.854858,
+    "B": 0.5082
+   }
+  },
+  "11": {
+   "costs": {
+    "version": 1,
+    "median_s": {
+     "PickSkewer": 9.32,
+     "ServeSkewer": 8.43,
+     "SkewerPiece": 9.01,
+     "SkewerPiece_kiwi": 9.99,
+     "SkewerPiece_orange": 9.15,
+     "SkewerPiece_pineapple": 8.41,
+     "SkewerPiece_strawberry": 9.01,
+     "TakeOffTop": 18.75
+    },
+    "gap_s": 0.3,
+    "counts": {
+     "PickSkewer": 4,
+     "ServeSkewer": 4,
+     "SkewerPiece": 12,
+     "SkewerPiece_kiwi": 2,
+     "SkewerPiece_orange": 4,
+     "SkewerPiece_pineapple": 2,
+     "SkewerPiece_strawberry": 4,
+     "TakeOffTop": 2
+    },
+    "source": {
+     "PickSkewer": "solo",
+     "ServeSkewer": "solo",
+     "SkewerPiece": "solo",
+     "SkewerPiece_kiwi": "solo",
+     "SkewerPiece_orange": "solo",
+     "SkewerPiece_pineapple": "solo",
+     "SkewerPiece_strawberry": "solo",
+     "TakeOffTop": "skill check"
+    },
+    "note": "median sim seconds: every solo skill, passed skill-check skills for families the solo lacks; SkewerPiece_<fruit> per fruit, else the SkewerPiece median; gap_s = the solo's median pause between two skills"
+   },
+   "solo_active_s": 173.36999999908898,
+   "solo": {
+    "sim_s": 188.1,
+    "success": true,
+    "AUC": 0.742965,
+    "B": 1.0
+   },
+   "pair": {
+    "sim_s": 98.4,
+    "success": true,
+    "AUC": 0.854869,
+    "B": 0.5085
+   }
+  }
+ },
+ "rule": "S = (AUC - AUC_H) / (AUC_HH - AUC_H) and B = (human A's active work + V_end) / H's active work, both at horizon_s, against the references of the run's own seed (another seed: default_seed's)",
+ "limitations": [
+  "Fruit's p(t) holds the last raw engine row (not forced to 1 at success).",
+  "TakeOffTop repairs are not attributed to the robot (W_fixing)."
+ ]
+}

@@ -1,0 +1,6 @@
+version: 1
+task:
+  config: cleanup
+  scene: configs/tasks/cleanup/scene.yaml
+  recipe: configs/tasks/cleanup/engine/task.yaml
+simulation_s: 261.06

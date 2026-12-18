@@ -1,0 +1,220 @@
+<mujoco model="toaster_3_wide_30mm_easy">
+  <compiler angle="radian" />
+  <asset>
+    <mesh name="base_visual_0" file="visual/base_visual_0.obj" inertia="shell" />
+    <material name="base_mat_0" rgba="0.8824 0.8824 0.8824 1" specular="0.3" shininess="0.3" />
+    <mesh name="base_visual_1" file="visual/base_visual_1.obj" inertia="shell" />
+    <material name="base_mat_1" rgba="0.1059 0.1059 0.1059 1" specular="0.3" shininess="0.3" />
+    <mesh name="base_visual_2" file="visual/base_visual_2.obj" inertia="shell" />
+    <material name="base_mat_2" rgba="0.2275 0.2275 0.2275 1" specular="0.3" shininess="0.3" />
+    <mesh name="base_visual_3" file="visual/base_visual_3.obj" inertia="shell" />
+    <material name="base_mat_3" rgba="0.6392 0.6392 0.6392 1" specular="0.3" shininess="0.3" />
+    <mesh name="base_collision_2" file="collision/base_collision_2.obj" />
+    <mesh name="base_collision_13" file="collision/base_collision_13.obj" />
+    <mesh name="link_0_visual_0" file="visual/link_0_visual_0.obj" inertia="shell" />
+    <material name="link_0_mat_0" rgba="0.2275 0.2275 0.2275 1" specular="0.3" shininess="0.3" />
+    <mesh name="link_0_visual_1" file="visual/link_0_visual_1.obj" inertia="shell" />
+    <material name="link_0_mat_1" rgba="0.8824 0.8824 0.8824 1" specular="0.3" shininess="0.3" />
+    <mesh name="link_0_collision_0" file="collision/link_0_collision_0.obj" />
+    <mesh name="link_0_collision_1" file="collision/link_0_collision_1.obj" />
+    <mesh name="link_0_collision_2" file="collision/link_0_collision_2.obj" />
+    <mesh name="link_1_visual_0" file="visual/link_1_visual_0.obj" inertia="shell" />
+    <material name="link_1_mat_0" rgba="0.9451 0.9451 0.9451 1" specular="0.3" shininess="0.3" />
+    <mesh name="link_2_visual_0" file="visual/link_2_visual_0.obj" inertia="shell" />
+    <material name="link_2_mat_0" rgba="0.9451 0.9451 0.9451 1" specular="0.3" shininess="0.3" />
+  </asset>
+  <default>
+    <default class="region">
+      <geom group="1" conaffinity="0" contype="0" rgba="0 1 0 0" />
+    </default>
+    <default class="collision">
+      <geom group="0" rgba="0.5 0 0 0.5" density="1000.0" />
+    </default>
+  </default>
+  <worldbody>
+    <body name="base" pos="-0.002938 0.000025 0.003070" quat="1.000000 -0.000200 0.000300 -0.000100">
+      <geom type="mesh" mesh="base_visual_0" material="base_mat_0" contype="0" conaffinity="0" group="1" density="0" />
+      <geom type="mesh" mesh="base_visual_1" material="base_mat_1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom type="mesh" mesh="base_visual_2" material="base_mat_2" contype="0" conaffinity="0" group="1" density="0" />
+      <geom type="mesh" mesh="base_visual_3" material="base_mat_3" contype="0" conaffinity="0" group="1" density="0" />
+      <body name="link_0" pos="-0.000000 -0.000000 -0.002842" quat="-0.500000 -0.500000 0.500000 0.500000">
+        <geom type="mesh" mesh="link_0_visual_0" material="link_0_mat_0" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="link_0_visual_1" material="link_0_mat_1" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="link_0_collision_0" class="collision" />
+        <geom type="mesh" mesh="link_0_collision_1" class="collision" />
+        <geom type="mesh" mesh="link_0_collision_2" class="collision" />
+        <joint name="joint_0" type="slide" pos="0.000000 0.000000 0.000000" axis="0.000000 -1.000000 0.000000" limited="true" range="0.000000 0.043200" ref="0.00284178" stiffness="0.0191073" springref="0" damping="7.64291" />
+      </body>
+      <body name="link_1" pos="0.000000 0.000000 0.002395" quat="-0.500000 -0.500000 0.500000 0.500000">
+        <joint name="joint_1" type="slide" pos="0.000000 0.000000 0.000000" axis="0.000000 1.000000 -0.000000" limited="true" range="0.000000 0.108600" ref="0.00239477" stiffness="0.117974" springref="0" damping="0.471898" />
+        <geom class="collision" name="link_1_plate" type="box" pos="0.02232 -0.02894 0.00700" size="0.01302 0.00204 0.06501" />
+        <geom class="collision" name="link_1_guide_0" type="box" pos="0.03132 -0.01190 0.00700" size="0.06501 0.01500 0.00100" quat="0.707107 0.000000 0.707107 -0.000000" />
+        <geom class="collision" name="link_1_guide_1" type="box" pos="0.03333 0.01060 0.00700" size="0.06501 0.00776 0.00100" quat="0.701055 0.092313 0.701055 -0.092313" />
+        <geom class="collision" name="link_1_guide_2" type="box" pos="0.01332 -0.01190 0.00700" size="0.06501 0.01500 0.00100" quat="0.707107 0.000000 0.707107 -0.000000" />
+        <geom class="collision" name="link_1_guide_3" type="box" pos="0.01131 0.01060 0.00700" size="0.06501 0.00776 0.00100" quat="0.701055 -0.092313 0.701055 0.092313" />
+      </body>
+      <body name="link_2" pos="0.000000 0.000000 -0.000000" quat="-0.500000 -0.500000 0.500000 0.500000">
+        <joint name="joint_2" type="slide" pos="0.000000 0.000000 0.000000" axis="-0.000000 1.000000 -0.000000" limited="true" range="0.000000 0.108600" stiffness="0.117971" springref="0" damping="0.471886" />
+        <geom class="collision" name="link_2_plate" type="box" pos="-0.02230 -0.02894 0.00700" size="0.01302 0.00204 0.06501" />
+        <geom class="collision" name="link_2_guide_0" type="box" pos="-0.01330 -0.01190 0.00700" size="0.06501 0.01500 0.00100" quat="0.707107 0.000000 0.707107 -0.000000" />
+        <geom class="collision" name="link_2_guide_1" type="box" pos="-0.01129 0.01060 0.00700" size="0.06501 0.00776 0.00100" quat="0.701055 0.092313 0.701055 -0.092313" />
+        <geom class="collision" name="link_2_guide_2" type="box" pos="-0.03130 -0.01190 0.00700" size="0.06501 0.01500 0.00100" quat="0.707107 0.000000 0.707107 -0.000000" />
+        <geom class="collision" name="link_2_guide_3" type="box" pos="-0.03331 0.01060 0.00700" size="0.06501 0.00776 0.00100" quat="0.701055 -0.092313 0.701055 0.092313" />
+      </body>
+      <geom class="collision" name="slotbox_0" type="box" pos="-0.11575 -0.07309 -0.02182" size="0.00100 0.00100 0.06400" />
+      <geom class="collision" name="slotbox_1" type="box" pos="-0.11375 -0.07309 -0.01982" size="0.00100 0.00100 0.06600" />
+      <geom class="collision" name="slotbox_2" type="box" pos="-0.11175 -0.07309 -0.01782" size="0.00100 0.00100 0.06800" />
+      <geom class="collision" name="slotbox_3" type="box" pos="-0.10975 -0.07309 -0.01582" size="0.00100 0.00100 0.07000" />
+      <geom class="collision" name="slotbox_4" type="box" pos="-0.10675 -0.07309 -0.01382" size="0.00200 0.00100 0.07200" />
+      <geom class="collision" name="slotbox_5" type="box" pos="-0.10175 -0.07309 -0.01182" size="0.00300 0.00100 0.07400" />
+      <geom class="collision" name="slotbox_6" type="box" pos="-0.09475 -0.07309 -0.00982" size="0.00400 0.00100 0.07600" />
+      <geom class="collision" name="slotbox_7" type="box" pos="-0.00675 -0.07309 -0.00782" size="0.08400 0.00100 0.07800" />
+      <geom class="collision" name="slotbox_8" type="box" pos="0.08125 -0.07309 -0.00982" size="0.00400 0.00100 0.07600" />
+      <geom class="collision" name="slotbox_9" type="box" pos="0.08825 -0.07309 -0.01182" size="0.00300 0.00100 0.07400" />
+      <geom class="collision" name="slotbox_10" type="box" pos="0.09325 -0.07309 -0.01382" size="0.00200 0.00100 0.07200" />
+      <geom class="collision" name="slotbox_11" type="box" pos="0.09625 -0.07309 -0.01582" size="0.00100 0.00100 0.07000" />
+      <geom class="collision" name="slotbox_12" type="box" pos="0.09825 -0.07309 -0.01782" size="0.00100 0.00100 0.06800" />
+      <geom class="collision" name="slotbox_13" type="box" pos="0.10025 -0.07309 -0.01982" size="0.00100 0.00100 0.06600" />
+      <geom class="collision" name="slotbox_14" type="box" pos="0.10225 -0.07309 -0.02182" size="0.00100 0.00100 0.06400" />
+      <geom class="collision" name="slotbox_15" type="box" pos="-0.12175 -0.07109 -0.02382" size="0.00100 0.00100 0.06200" />
+      <geom class="collision" name="slotbox_16" type="box" pos="-0.11975 -0.07109 -0.01982" size="0.00100 0.00100 0.06600" />
+      <geom class="collision" name="slotbox_17" type="box" pos="-0.11775 -0.07109 -0.01782" size="0.00100 0.00100 0.06800" />
+      <geom class="collision" name="slotbox_18" type="box" pos="-0.11575 -0.07109 -0.01582" size="0.00100 0.00100 0.07000" />
+      <geom class="collision" name="slotbox_19" type="box" pos="-0.11375 -0.07109 -0.01382" size="0.00100 0.00100 0.07200" />
+      <geom class="collision" name="slotbox_20" type="box" pos="-0.11075 -0.07109 -0.01182" size="0.00200 0.00100 0.07400" />
+      <geom class="collision" name="slotbox_21" type="box" pos="-0.10575 -0.07109 -0.00982" size="0.00300 0.00100 0.07600" />
+      <geom class="collision" name="slotbox_22" type="box" pos="-0.09875 -0.07109 -0.00782" size="0.00400 0.00100 0.07800" />
+      <geom class="collision" name="slotbox_23" type="box" pos="-0.00675 -0.07109 -0.00582" size="0.08800 0.00100 0.08000" />
+      <geom class="collision" name="slotbox_24" type="box" pos="0.08525 -0.07109 -0.00782" size="0.00400 0.00100 0.07800" />
+      <geom class="collision" name="slotbox_25" type="box" pos="0.09125 -0.07109 -0.00982" size="0.00200 0.00100 0.07600" />
+      <geom class="collision" name="slotbox_26" type="box" pos="0.09525 -0.07109 -0.01182" size="0.00200 0.00100 0.07400" />
+      <geom class="collision" name="slotbox_27" type="box" pos="0.09925 -0.07109 -0.01382" size="0.00200 0.00100 0.07200" />
+      <geom class="collision" name="slotbox_28" type="box" pos="0.10225 -0.07109 -0.01582" size="0.00100 0.00100 0.07000" />
+      <geom class="collision" name="slotbox_29" type="box" pos="0.10425 -0.07109 -0.01782" size="0.00100 0.00100 0.06800" />
+      <geom class="collision" name="slotbox_30" type="box" pos="0.10625 -0.07109 -0.01982" size="0.00100 0.00100 0.06600" />
+      <geom class="collision" name="slotbox_31" type="box" pos="0.10825 -0.07109 -0.02582" size="0.00100 0.00100 0.06000" />
+      <geom class="collision" name="slotbox_32" type="box" pos="-0.12375 -0.06909 -0.02382" size="0.00100 0.00100 0.06200" />
+      <geom class="collision" name="slotbox_33" type="box" pos="-0.12175 -0.06909 -0.01982" size="0.00100 0.00100 0.06600" />
+      <geom class="collision" name="slotbox_34" type="box" pos="-0.11975 -0.06909 -0.01782" size="0.00100 0.00100 0.06800" />
+      <geom class="collision" name="slotbox_35" type="box" pos="-0.11775 -0.06909 -0.01582" size="0.00100 0.00100 0.07000" />
+      <geom class="collision" name="slotbox_36" type="box" pos="-0.11575 -0.06809 -0.01382" size="0.00100 0.00200 0.07200" />
+      <geom class="collision" name="slotbox_37" type="box" pos="-0.11275 -0.06909 -0.01182" size="0.00200 0.00100 0.07400" />
+      <geom class="collision" name="slotbox_38" type="box" pos="-0.10875 -0.06809 -0.00982" size="0.00200 0.00200 0.07600" />
+      <geom class="collision" name="slotbox_39" type="box" pos="-0.10275 -0.06909 -0.00782" size="0.00400 0.00100 0.07800" />
+      <geom class="collision" name="slotbox_40" type="box" pos="-0.09375 -0.06909 -0.00582" size="0.00500 0.00100 0.08000" />
+      <geom class="collision" name="slotbox_41" type="box" pos="-0.00675 -0.05409 -0.00382" size="0.08200 0.01600 0.08200" />
+      <geom class="collision" name="slotbox_42" type="box" pos="0.08025 -0.06909 -0.00582" size="0.00500 0.00100 0.08000" />
+      <geom class="collision" name="slotbox_43" type="box" pos="0.08825 -0.06909 -0.00782" size="0.00300 0.00100 0.07800" />
+      <geom class="collision" name="slotbox_44" type="box" pos="0.09425 -0.06909 -0.00982" size="0.00300 0.00100 0.07600" />
+      <geom class="collision" name="slotbox_45" type="box" pos="0.09925 -0.06909 -0.01182" size="0.00200 0.00100 0.07400" />
+      <geom class="collision" name="slotbox_46" type="box" pos="0.10225 -0.00009 -0.01382" size="0.00100 0.07000 0.07200" />
+      <geom class="collision" name="slotbox_47" type="box" pos="0.10425 -0.06909 -0.01582" size="0.00100 0.00100 0.07000" />
+      <geom class="collision" name="slotbox_48" type="box" pos="0.10625 -0.06909 -0.01782" size="0.00100 0.00100 0.06800" />
+      <geom class="collision" name="slotbox_49" type="box" pos="0.10825 -0.06909 -0.01982" size="0.00100 0.00100 0.06600" />
+      <geom class="collision" name="slotbox_50" type="box" pos="-0.12375 -0.06709 -0.02182" size="0.00100 0.00100 0.06400" />
+      <geom class="collision" name="slotbox_51" type="box" pos="-0.12175 -0.00009 -0.01782" size="0.00100 0.06800 0.06800" />
+      <geom class="collision" name="slotbox_52" type="box" pos="-0.11975 -0.00009 -0.01582" size="0.00100 0.06800 0.07000" />
+      <geom class="collision" name="slotbox_53" type="box" pos="-0.11775 -0.00009 -0.01382" size="0.00100 0.06800 0.07200" />
+      <geom class="collision" name="slotbox_54" type="box" pos="-0.11375 0.00091 -0.01182" size="0.00100 0.06900 0.07400" />
+      <geom class="collision" name="slotbox_55" type="box" pos="-0.11175 -0.00009 -0.00982" size="0.00100 0.06800 0.07600" />
+      <geom class="collision" name="slotbox_56" type="box" pos="-0.10375 -0.06709 -0.00782" size="0.00300 0.00100 0.07800" />
+      <geom class="collision" name="slotbox_57" type="box" pos="-0.09675 -0.00009 -0.00582" size="0.00400 0.06800 0.08000" />
+      <geom class="collision" name="slotbox_58" type="box" pos="-0.09075 -0.00009 -0.00382" size="0.00200 0.06800 0.08200" />
+      <geom class="collision" name="slotbox_59" type="box" pos="0.07625 -0.00009 -0.00382" size="0.00100 0.06800 0.08200" />
+      <geom class="collision" name="slotbox_60" type="box" pos="0.08225 -0.06709 -0.00582" size="0.00500 0.00100 0.08000" />
+      <geom class="collision" name="slotbox_61" type="box" pos="0.09025 -0.06709 -0.00782" size="0.00300 0.00100 0.07800" />
+      <geom class="collision" name="slotbox_62" type="box" pos="0.09625 -0.06609 -0.00982" size="0.00300 0.00200 0.07600" />
+      <geom class="collision" name="slotbox_63" type="box" pos="0.10025 0.00091 -0.01182" size="0.00100 0.06900 0.07400" />
+      <geom class="collision" name="slotbox_64" type="box" pos="0.10425 -0.00009 -0.01382" size="0.00100 0.06800 0.07200" />
+      <geom class="collision" name="slotbox_65" type="box" pos="0.10625 -0.00009 -0.01582" size="0.00100 0.06800 0.07000" />
+      <geom class="collision" name="slotbox_66" type="box" pos="0.10825 -0.00009 -0.01782" size="0.00100 0.06800 0.06800" />
+      <geom class="collision" name="slotbox_67" type="box" pos="0.11025 -0.00009 -0.02182" size="0.00100 0.06800 0.06400" />
+      <geom class="collision" name="slotbox_68" type="box" pos="-0.12375 -0.00009 -0.01982" size="0.00100 0.06600 0.06600" />
+      <geom class="collision" name="slotbox_69" type="box" pos="-0.11575 -0.00009 -0.01182" size="0.00100 0.06600 0.07400" />
+      <geom class="collision" name="slotbox_70" type="box" pos="-0.10975 0.00191 -0.00982" size="0.00100 0.06800 0.07600" />
+      <geom class="collision" name="slotbox_71" type="box" pos="-0.10575 0.00091 -0.00782" size="0.00300 0.06700 0.07800" />
+      <geom class="collision" name="slotbox_72" type="box" pos="-0.10175 0.00091 -0.00582" size="0.00100 0.06700 0.08000" />
+      <geom class="collision" name="slotbox_73" type="box" pos="0.07825 -0.00009 -0.00382" size="0.00100 0.06600 0.08200" />
+      <geom class="collision" name="slotbox_74" type="box" pos="0.08425 -0.00009 -0.00582" size="0.00500 0.06600 0.08000" />
+      <geom class="collision" name="slotbox_75" type="box" pos="0.09125 0.00091 -0.00782" size="0.00200 0.06700 0.07800" />
+      <geom class="collision" name="slotbox_76" type="box" pos="-0.12575 -0.00009 -0.02582" size="0.00100 0.06400 0.06000" />
+      <geom class="collision" name="slotbox_77" type="box" pos="0.09425 0.00091 -0.00782" size="0.00100 0.06500 0.07800" />
+      <geom class="collision" name="slotbox_78" type="box" pos="0.09725 0.00191 -0.00982" size="0.00200 0.06600 0.07600" />
+      <geom class="collision" name="slotbox_79" type="box" pos="-0.08175 0.01591 -0.00382" size="0.00700 0.05400 0.08200" />
+      <geom class="collision" name="slotbox_80" type="box" pos="0.06825 0.01591 -0.00382" size="0.00700 0.05400 0.08200" />
+      <geom class="collision" name="slotbox_81" type="box" pos="-0.00675 -0.00009 -0.00382" size="0.06800 0.00800 0.08200" />
+      <geom class="collision" name="slotbox_82" type="box" pos="-0.00675 0.05391 -0.00382" size="0.06800 0.01600 0.08200" />
+      <geom class="collision" name="slotbox_83" type="box" pos="-0.12375 0.06691 -0.02182" size="0.00100 0.00100 0.06400" />
+      <geom class="collision" name="slotbox_84" type="box" pos="-0.11575 0.06791 -0.01382" size="0.00100 0.00200 0.07200" />
+      <geom class="collision" name="slotbox_85" type="box" pos="0.08225 0.06691 -0.00582" size="0.00500 0.00100 0.08000" />
+      <geom class="collision" name="slotbox_86" type="box" pos="0.08825 0.06891 -0.00782" size="0.00100 0.00300 0.07800" />
+      <geom class="collision" name="slotbox_87" type="box" pos="0.09425 0.06891 -0.00982" size="0.00100 0.00300 0.07600" />
+      <geom class="collision" name="slotbox_88" type="box" pos="-0.12375 0.06891 -0.02382" size="0.00100 0.00100 0.06200" />
+      <geom class="collision" name="slotbox_89" type="box" pos="-0.12175 0.06891 -0.01982" size="0.00100 0.00100 0.06600" />
+      <geom class="collision" name="slotbox_90" type="box" pos="-0.11975 0.06891 -0.01782" size="0.00100 0.00100 0.06800" />
+      <geom class="collision" name="slotbox_91" type="box" pos="-0.11775 0.06891 -0.01582" size="0.00100 0.00100 0.07000" />
+      <geom class="collision" name="slotbox_92" type="box" pos="-0.11175 0.06991 -0.01182" size="0.00100 0.00200 0.07400" />
+      <geom class="collision" name="slotbox_93" type="box" pos="-0.10775 0.06991 -0.00982" size="0.00100 0.00200 0.07600" />
+      <geom class="collision" name="slotbox_94" type="box" pos="-0.10275 0.06891 -0.00782" size="0.00400 0.00100 0.07800" />
+      <geom class="collision" name="slotbox_95" type="box" pos="-0.09375 0.06891 -0.00582" size="0.00500 0.00100 0.08000" />
+      <geom class="collision" name="slotbox_96" type="box" pos="0.08025 0.06891 -0.00582" size="0.00500 0.00100 0.08000" />
+      <geom class="collision" name="slotbox_97" type="box" pos="0.08625 0.06991 -0.00782" size="0.00100 0.00200 0.07800" />
+      <geom class="collision" name="slotbox_98" type="box" pos="0.09025 0.06891 -0.00782" size="0.00100 0.00100 0.07800" />
+      <geom class="collision" name="slotbox_99" type="box" pos="0.09225 0.06991 -0.00982" size="0.00100 0.00200 0.07600" />
+      <geom class="collision" name="slotbox_100" type="box" pos="0.09625 0.06891 -0.00982" size="0.00100 0.00100 0.07600" />
+      <geom class="collision" name="slotbox_101" type="box" pos="0.09825 0.06891 -0.01182" size="0.00100 0.00100 0.07400" />
+      <geom class="collision" name="slotbox_102" type="box" pos="0.10425 0.06891 -0.01582" size="0.00100 0.00100 0.07000" />
+      <geom class="collision" name="slotbox_103" type="box" pos="0.10625 0.06891 -0.01782" size="0.00100 0.00100 0.06800" />
+      <geom class="collision" name="slotbox_104" type="box" pos="0.10825 0.06891 -0.01982" size="0.00100 0.00100 0.06600" />
+      <geom class="collision" name="slotbox_105" type="box" pos="0.11025 0.06891 -0.02582" size="0.00100 0.00100 0.06000" />
+      <geom class="collision" name="slotbox_106" type="box" pos="-0.12175 0.07091 -0.02182" size="0.00100 0.00100 0.06400" />
+      <geom class="collision" name="slotbox_107" type="box" pos="-0.11975 0.07091 -0.01982" size="0.00100 0.00100 0.06600" />
+      <geom class="collision" name="slotbox_108" type="box" pos="-0.11775 0.07091 -0.01782" size="0.00100 0.00100 0.06800" />
+      <geom class="collision" name="slotbox_109" type="box" pos="-0.11575 0.07091 -0.01582" size="0.00100 0.00100 0.07000" />
+      <geom class="collision" name="slotbox_110" type="box" pos="-0.11375 0.07091 -0.01382" size="0.00100 0.00100 0.07200" />
+      <geom class="collision" name="slotbox_111" type="box" pos="-0.10975 0.07091 -0.01182" size="0.00100 0.00100 0.07400" />
+      <geom class="collision" name="slotbox_112" type="box" pos="-0.10475 0.07091 -0.00982" size="0.00200 0.00100 0.07600" />
+      <geom class="collision" name="slotbox_113" type="box" pos="-0.09975 0.07091 -0.00782" size="0.00300 0.00100 0.07800" />
+      <geom class="collision" name="slotbox_114" type="box" pos="-0.00775 0.07091 -0.00582" size="0.08900 0.00100 0.08000" />
+      <geom class="collision" name="slotbox_115" type="box" pos="0.08325 0.07091 -0.00782" size="0.00200 0.00100 0.07800" />
+      <geom class="collision" name="slotbox_116" type="box" pos="0.09025 0.07091 -0.00982" size="0.00100 0.00100 0.07600" />
+      <geom class="collision" name="slotbox_117" type="box" pos="0.09625 0.07091 -0.01182" size="0.00100 0.00100 0.07400" />
+      <geom class="collision" name="slotbox_118" type="box" pos="0.09925 0.07091 -0.01382" size="0.00200 0.00100 0.07200" />
+      <geom class="collision" name="slotbox_119" type="box" pos="0.10225 0.07091 -0.01582" size="0.00100 0.00100 0.07000" />
+      <geom class="collision" name="slotbox_120" type="box" pos="0.10425 0.07091 -0.01782" size="0.00100 0.00100 0.06800" />
+      <geom class="collision" name="slotbox_121" type="box" pos="0.10625 0.07091 -0.01982" size="0.00100 0.00100 0.06600" />
+      <geom class="collision" name="slotbox_122" type="box" pos="0.10825 0.07091 -0.02582" size="0.00100 0.00100 0.06000" />
+      <geom class="collision" name="slotbox_123" type="box" pos="-0.11775 0.07291 -0.02582" size="0.00100 0.00100 0.06000" />
+      <geom class="collision" name="slotbox_124" type="box" pos="-0.11575 0.07291 -0.01982" size="0.00100 0.00100 0.06600" />
+      <geom class="collision" name="slotbox_125" type="box" pos="-0.11375 0.07291 -0.01782" size="0.00100 0.00100 0.06800" />
+      <geom class="collision" name="slotbox_126" type="box" pos="-0.11075 0.07291 -0.01582" size="0.00200 0.00100 0.07000" />
+      <geom class="collision" name="slotbox_127" type="box" pos="-0.10775 0.07291 -0.01382" size="0.00100 0.00100 0.07200" />
+      <geom class="collision" name="slotbox_128" type="box" pos="-0.10375 0.07291 -0.01182" size="0.00300 0.00100 0.07400" />
+      <geom class="collision" name="slotbox_129" type="box" pos="-0.09675 0.07291 -0.00982" size="0.00400 0.00100 0.07600" />
+      <geom class="collision" name="slotbox_130" type="box" pos="-0.00675 0.07291 -0.00782" size="0.08600 0.00100 0.07800" />
+      <geom class="collision" name="slotbox_131" type="box" pos="0.08325 0.07291 -0.00982" size="0.00400 0.00100 0.07600" />
+      <geom class="collision" name="slotbox_132" type="box" pos="0.08925 0.07291 -0.01182" size="0.00200 0.00100 0.07400" />
+      <geom class="collision" name="slotbox_133" type="box" pos="0.09325 0.07291 -0.01382" size="0.00200 0.00100 0.07200" />
+      <geom class="collision" name="slotbox_134" type="box" pos="0.09725 0.07291 -0.01582" size="0.00200 0.00100 0.07000" />
+      <geom class="collision" name="slotbox_135" type="box" pos="0.10025 0.07291 -0.01782" size="0.00100 0.00100 0.06800" />
+      <geom class="collision" name="slotbox_136" type="box" pos="0.10225 0.07291 -0.02182" size="0.00100 0.00100 0.06400" />
+      <geom class="collision" name="slotfloor_0" type="box" pos="-0.00675 -0.02309 -0.06032" size="0.06800 0.01500 0.02551" />
+      <geom class="collision" name="slotfloor_1" type="box" pos="-0.00675 0.02291 -0.06031" size="0.06800 0.01500 0.02551" />
+      <site name="carriage_up" size="0.0580" group="5" rgba="0 0 0 0" />
+      <geom name="scale_link_0_0" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.12 0.12 0.12 1" pos="0.11199 0.05296 0.02897" size="0.0003 0.00400 0.00060" />
+      <geom name="scale_link_0_25" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.12 0.12 0.12 1" pos="0.11199 0.05296 0.01817" size="0.0003 0.00400 0.00060" />
+      <geom name="scale_link_0_50" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.12 0.12 0.12 1" pos="0.11199 0.05296 0.00737" size="0.0003 0.00400 0.00060" />
+      <geom name="scale_link_0_75" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.12 0.12 0.12 1" pos="0.11199 0.05296 -0.00343" size="0.0003 0.00400 0.00060" />
+      <geom name="scale_link_0_100" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.6 0.05 0.05 1" pos="0.11199 0.05596 -0.01423" size="0.0003 0.00700 0.00110" />
+      <geom name="scale_link_0_rail" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.12 0.12 0.12 1" pos="0.11199 0.04936 0.00737" size="0.0003 0.0004 0.02220" />
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="base" body2="link_0" />
+    <exclude body1="base" body2="link_1" />
+    <exclude body1="base" body2="link_2" />
+    <exclude body1="link_0" body2="link_1" />
+    <exclude body1="link_0" body2="link_2" />
+    <exclude body1="link_1" body2="link_2" />
+  </contact>
+</mujoco>

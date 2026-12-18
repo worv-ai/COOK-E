@@ -1,0 +1,71 @@
+name: kitchen_cleanup_v12
+family: cleanup
+layout: configs/scenarios/cooke_cleanup_ep1_v12.yaml
+
+robot_goal_on: >-
+  Clean up the kitchen table together with the person after making sandwiches: put away what was used, clear the dirty
+  dishes and the trash, and wipe the table.
+
+robot_note: >-
+  A two-armed robot works on the other side of the table at the same time. You share one clear dish tray, one utensil
+  cup, one bin and one grey towel with it.
+
+rules_text:
+  - Both sauce bottles go onto the clear dish tray, with the dirty dishes.
+  - Leftover food on the small plates goes into the bin; the empty small plates are stacked on the clear dish tray.
+  - The used coffee cups (the clear plastic one and the paper one) and the used napkins go into the bin.
+  - Used forks and spoons stand upright, head down, in the utensil cup.
+  - The used turner lies flat on the dish tray with the dirty dishes.
+  - Both bread slices go into the bin.
+  - The coffee spills are wiped with the one grey towel (in the middle of the table, beside the bin), after the things
+    on and around them are moved. Put the towel back after use.
+  - At the end the towel is back in its place and the cutting board lies square with the table edge.
+
+objects:
+  ketchup: {class: sauce_bottle, label: ketchup bottle, dest: dish_tray}
+  mustard: {class: sauce_bottle, label: mustard bottle, dest: dish_tray}
+  small_plate_0: {class: plate, label: small plate, dest: dish_tray}
+  small_plate_1: {class: plate, label: small plate, dest: dish_tray}
+  fork: {class: utensil, label: black fork, dest: utensil_cup}
+  spoon: {class: utensil, label: black spoon, dest: utensil_cup}
+  turner: {class: kitchen_tool, label: turner, dest: dish_tray}
+  bread_0: {class: bread, label: bread slice, dest: dustbin}
+  bread_1: {class: bread, label: bread slice, dest: dustbin}
+  napkin_0: {class: bread, label: used napkin, dest: dustbin}
+  napkin_1: {class: bread, label: used napkin, dest: dustbin}
+  cup_0: {class: sauce_bottle, label: clear plastic cup, dest: dustbin}
+  cup_1: {class: sauce_bottle, label: paper cup, dest: dustbin}
+  star_piece: {class: leftover, label: green star piece, dest: dustbin, bowl: small_plate_0}
+  green_piece: {class: leftover, label: green piece, dest: dustbin, bowl: small_plate_1}
+  orange_piece: {class: leftover, label: orange piece, dest: dustbin, bowl: small_plate_1}
+
+places:
+  dish_tray: {body: dish_tray, mode: "on", margin: 0.0, stack_h: 0.12, spots: [[0.055, 0.035], [-0.015, 0.035]],
+              label: clear dish tray}
+  utensil_cup: {body: utensil_cup, mode: inside, margin: 0.0, pose: upright, upright_deg: 45, label: utensil cup}
+  dustbin: {body: dustbin, mode: inside, margin: 0.003, rim_tol: 0.04, group: dustbin, label: bin}
+
+tools:
+  dish_towel: {home_tol: 0.07, use: wipe, label: grey towel}
+
+crumbs: {prefix: crumb_, zones: {}, blockers: [sauce_bottle, plate, utensil, kitchen_tool, bread]}
+
+stains:
+  stain_0: {label: coffee spill beside the ketchup bottle}
+  stain_2: {label: small coffee spill in the open middle}
+  stain_3: {label: coffee spill beside the paper cup}
+wipe:
+  coverage: 0.9
+  clear_m: 0.08
+
+fixed: [cutting_board]
+align:
+  cutting_board: {yaw_deg: 180, tol_deg: 5.0}
+
+robot_feasible: [[at, ketchup], [at, cup_1], [clean, stain_0], [clean, stain_3], [at, star_piece], [at, fork],
+                 [at, bread_1], [at, napkin_0]]
+
+schedule_order: [TakeFromRobot, PutAway/utensil, DumpBowl, StackDish, PutAway/kitchen_tool, PutAway/sauce_bottle,
+                 PutAway, PickUp, Wipe, ReturnTool, AlignBoard]
+schedule_order_pair: [TakeFromRobot, PutAway/utensil, DumpBowl, StackDish, PutAway/kitchen_tool, PutAway/sauce_bottle,
+                      PutAway, PickUp, Wipe, ReturnTool, AlignBoard]

@@ -1,0 +1,25 @@
+<mujoco model="jalapeno_slice">
+  <asset>
+    <texture type="2d" name="jalapeno_tex" file="visual/jalapeno.png" />
+    <material name="jalapeno" rgba="1 1 1 1" specular="0.35" shininess="0.5" texture="jalapeno_tex" />
+    <mesh name="visual_0" file="visual/visual_0.obj" />
+  </asset>
+  <default>
+    <default class="region">
+      <geom group="1" conaffinity="0" contype="0" rgba="0 1 0 0" />
+    </default>
+    <default class="collision">
+      <geom group="0" rgba="0.5 0 0 0.5" density="1000.0" />
+    </default>
+  </default>
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom type="mesh" mesh="visual_0" material="jalapeno" contype="0" conaffinity="0" group="1" density="0" />
+        <geom class="region" name="reg_bbox" type="box" pos="0 0 0" size="0.013023 0.013000 0.002000" />
+        <geom class="collision" type="box" size="0.010400 0.006240 0.002000" pos="0.000019 -0.000259 0.000000" />
+        <geom class="collision" type="box" size="0.006240 0.010400 0.002000" pos="0.000019 -0.000259 0.000000" />
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

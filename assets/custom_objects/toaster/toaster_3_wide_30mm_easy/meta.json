@@ -1,0 +1,126 @@
+{
+ "id": "custom/toaster/toaster_3_wide_30mm_easy",
+ "source": "Assets/Object/RoboDojo/Articulation/toaster/00004",
+ "kind": "Articulation",
+ "license": "RoboDojo asset (HF dataset RoboDojo-Benchmark/RoboDojo); RoboDojo's README: non-commercial research, education and evaluation only",
+ "adapted_from": {
+  "project": "RoboDojo (https://github.com/RoboDojo-Benchmark/RoboDojo), HF dataset RoboDojo-Benchmark/RoboDojo",
+  "item": "Assets/Object/RoboDojo/Articulation/toaster/00004",
+  "former_id": "robodojo/toaster/toaster_3_wide_30mm_easy",
+  "note": "Converted to MuJoCo from the RoboDojo dataset and adapted for COOK-E; it stays under RoboDojo's licence (non-commercial research, education and evaluation only; see license and NOTICE)."
+ },
+ "uuid": "110e74b2-b8e5-4f40-8606-bbf6d1093d21",
+ "mass": null,
+ "friction": null,
+ "stats": {
+  "joints": [
+   {
+    "name": "joint_0",
+    "type": "slide",
+    "range": "0.000000 0.043200",
+    "ref": "0.00284178",
+    "stiffness": "0.0191073",
+    "damping": "7.64291"
+   },
+   {
+    "name": "joint_1",
+    "type": "slide",
+    "range": "0.000000 0.108600",
+    "ref": "0.00239477",
+    "stiffness": "0.117974",
+    "damping": "0.471898"
+   },
+   {
+    "name": "joint_2",
+    "type": "slide",
+    "range": "0.000000 0.108600",
+    "ref": null,
+    "stiffness": "0.117971",
+    "damping": "0.471886"
+   }
+  ],
+  "materials": 8,
+  "collision_hulls": 52,
+  "textured": false,
+  "source_triangles": 11918,
+  "contact_excludes": 6,
+  "size_m": [
+   0.2598,
+   0.1492,
+   0.1677
+  ],
+  "visual_triangles": 11918
+ },
+ "variant_of": "robodojo/toaster/toaster_3",
+ "names": [
+  "toaster, wide slots, long lever, high pop-up",
+  "toaster, wide slots (30 x 134 mm)",
+  "wide-slot toaster",
+  "toaster"
+ ],
+ "slot_mm": [
+  134,
+  30
+ ],
+ "made_by": "scripts/tools/make_toaster_slot_variants.py",
+ "collision": {
+  "kind": "slot boxes",
+  "made_by": "scripts/tools/toaster_slot_collision.py",
+  "boxes": 137,
+  "slots": [
+   {
+    "slot": 0,
+    "size_mm": [
+     136,
+     30
+    ],
+    "depth_mm": 113,
+    "carriage": true
+   },
+   {
+    "slot": 1,
+    "size_mm": [
+     136,
+     30
+    ],
+    "depth_mm": 113,
+    "carriage": true
+   }
+  ],
+  "carriages": [
+   "link_1",
+   "link_2"
+  ]
+ },
+ "lever_scale": {
+  "levers": [
+   "link_0"
+  ],
+  "steps_pct": [
+   0,
+   25,
+   50,
+   75,
+   100
+  ]
+ },
+ "lever_extra_mm": 18,
+ "lever_sticks_out_mm": 38.0,
+ "carriage_up_mm": 58,
+ "hidden_visual": [
+  "link_1_visual_0",
+  "link_2_visual_0"
+ ],
+ "carriage_funnel": {
+  "link_1": {
+   "channel_mm": 16,
+   "channel_height_mm": 30,
+   "flare_top_mm": 45
+  },
+  "link_2": {
+   "channel_mm": 16,
+   "channel_height_mm": 30,
+   "flare_top_mm": 45
+  }
+ }
+}

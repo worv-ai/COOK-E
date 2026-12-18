@@ -1,0 +1,40 @@
+{
+ "id": "custom/bread/brown_toast_medium",
+ "source": "Assets/Object/RoboDojo/Rigid/bread/00000",
+ "kind": "Rigid",
+ "license": "RoboDojo asset (HF dataset RoboDojo-Benchmark/RoboDojo); RoboDojo's README: non-commercial research, education and evaluation only",
+ "adapted_from": {
+  "project": "RoboDojo (https://github.com/RoboDojo-Benchmark/RoboDojo), HF dataset RoboDojo-Benchmark/RoboDojo",
+  "item": "Assets/Object/RoboDojo/Rigid/bread/00000",
+  "former_id": "robodojo/bread/brown_toast_medium",
+  "note": "Converted to MuJoCo from the RoboDojo dataset and adapted for COOK-E; it stays under RoboDojo's licence (non-commercial research, education and evaluation only; see license and NOTICE)."
+ },
+ "uuid": "bfdc1f5c-e566-439d-ad90-f50728ce7e86",
+ "mass": 0.07,
+ "friction": 0.45,
+ "names": [
+  "brown bread slice, medium toast"
+ ],
+ "caption": {},
+ "stats": {
+  "size_m": [
+   0.1169,
+   0.1161,
+   0.0118
+  ],
+  "source_triangles": 86016,
+  "visual_triangles": 40000,
+  "materials": 1,
+  "textured": true,
+  "collision_hulls": 5
+ },
+ "variant_of": "robodojo/bread/bread_0",
+ "bread": "brown",
+ "toast_level": 2,
+ "toast_levels": [
+  "custom/bread/brown_plain",
+  "custom/bread/brown_toast_light",
+  "custom/bread/brown_toast_medium",
+  "custom/bread/brown_toast_dark"
+ ]
+}

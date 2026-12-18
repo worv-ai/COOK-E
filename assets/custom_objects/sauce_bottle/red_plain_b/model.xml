@@ -1,0 +1,50 @@
+<mujoco model="sauce_bottle_red_plain_b">
+  <asset>
+    <texture type="2d" name="body_tex" file="visual/body.png" />
+    <material name="body" rgba="1 1 1 1" specular="0.5" shininess="0.6" reflectance="0.02" texture="body_tex" />
+    <mesh name="visual_0" file="visual/visual_0.obj" />
+    <material name="cap" rgba="0.15 0.45 0.15 1" specular="0.5" shininess="0.6" reflectance="0.02" />
+    <mesh name="visual_1" file="visual/visual_1.obj" />
+    <mesh name="visual_2" file="visual/visual_2.obj" />
+    <mesh name="visual_3" file="visual/visual_3.obj" />
+    <mesh name="visual_4" file="visual/visual_4.obj" />
+    <mesh name="visual_5" file="visual/visual_5.obj" />
+    <mesh name="visual_6" file="visual/visual_6.obj" />
+    <mesh name="visual_7" file="visual/visual_7.obj" />
+    <mesh name="visual_8" file="visual/visual_8.obj" />
+    <mesh name="visual_9" file="visual/visual_9.obj" />
+    <mesh name="visual_10" file="visual/visual_10.obj" />
+    <mesh name="visual_11" file="visual/visual_11.obj" />
+  </asset>
+  <default>
+    <default class="region">
+      <geom group="1" conaffinity="0" contype="0" rgba="0 1 0 0" />
+    </default>
+    <default class="collision">
+      <geom group="0" rgba="0.5 0 0 0.5" density="1000.0" />
+    </default>
+  </default>
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom type="mesh" mesh="visual_0" material="body" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_1" material="cap" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_2" material="cap" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_3" material="cap" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_4" material="cap" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_5" material="cap" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_6" material="cap" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_7" material="cap" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_8" material="cap" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_9" material="cap" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_10" material="cap" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_11" material="cap" contype="0" conaffinity="0" group="1" density="0" />
+        <geom class="region" name="reg_bbox" type="box" pos="0 0 0" size="0.029500 0.029500 0.110000" />
+        <geom class="collision" type="cylinder" size="0.029500 0.068250" pos="0.000000 0.000000 -0.041750" />
+        <geom class="collision" type="cylinder" size="0.022000 0.006500" pos="0.000000 0.000000 0.033000" />
+        <geom class="collision" type="cylinder" size="0.018800 0.018100" pos="0.000000 0.000000 0.057600" />
+        <geom class="collision" type="cylinder" size="0.005000 0.017750" pos="0.000000 0.000000 0.092250" />
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,9 @@
+version: 1
+name: pi05
+track: vla
+description: >-
+  The paper's pi0.5 VLA (helen9975/pi05-molmoact-yam) alone, served by scripts/vla_servers/serve_pi05.py on one GPU
+  (README, "VLA policy").
+vla:
+  endpoint: http://127.0.0.1:8202/act
+  profile: pi05

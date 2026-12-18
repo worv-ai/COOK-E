@@ -1,0 +1,18 @@
+gr1:
+  r_shoulder_pitch: 0.0
+  r_shoulder_roll: -0.1
+  r_shoulder_yaw: 0.0
+  r_elbow_pitch: -0.12
+  r_wrist_yaw: -1.5707963267948966
+  r_wrist_roll: 0.0
+  r_wrist_pitch: 0.0
+  l_shoulder_pitch: 0.0
+  l_shoulder_roll: 0.1
+  l_shoulder_yaw: 0.0
+  l_elbow_pitch: -0.12
+  l_wrist_yaw: 1.5707963267948966
+  l_wrist_roll: 0.0
+  l_wrist_pitch: 0.0
+panda:
+  panda_joint2: -0.4
+  panda_joint6: 1.25

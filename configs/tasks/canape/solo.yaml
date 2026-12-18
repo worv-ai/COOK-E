@@ -1,0 +1,11 @@
+version: 1
+task:
+  family: canape
+  compiled_scene: configs/tasks/canape/scene/scene.xml
+  recipe: configs/tasks/canape/recipe.yaml
+limits:
+  simulation_s: 1200
+  wall_minutes: 240
+  success_hold_s: 2
+recording:
+  state_hz: 10

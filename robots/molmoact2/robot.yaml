@@ -1,0 +1,9 @@
+version: 1
+name: molmoact2
+track: vla
+description: >-
+  The paper's MolmoAct2-BimanualYAM VLA alone (configs/benchmark/vla.yaml), served by
+  scripts/vla_servers/serve_molmoact2.py on one GPU (README, "VLA policy").
+vla:
+  endpoint: http://127.0.0.1:8202/act
+  profile: molmoact2

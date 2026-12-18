@@ -1,0 +1,35 @@
+
+name: fruit_skewer
+layout: configs/tasks/fruit-skewer/scene.yaml
+task_setup: types2x2
+
+fruits: [strawberry, pineapple, kiwi, orange]
+allergy: null
+
+goal:
+  robot: Collaborate with your partner to make four fruit skewers, two of each type.
+  scene_note: The pieces are already cut and lie in bowls; each skewer goes on the serving plate when it is done.
+  person: Make four fruit skewers, two of each type, together with the robot. Answer the robot when it asks you something.
+
+roles:
+  person: {body: gr1, talks: true, acts: true, note: holds a skewer in one hand and pushes pieces on with the other}
+  robot: {body: yam, talks: true, acts: true, note: the dual I2RT YAM on the far side of the table}
+
+person:
+  persona: a person making four fruit skewers at the kitchen table, together with a two-armed robot
+  style: one_at_a_time
+
+usual:
+  must_not: []
+
+types2x2:
+  types:
+    - [strawberry, pineapple, orange]
+    - [strawberry, kiwi, orange]
+  per_type: 2
+  pieces: 3
+  stock: 4
+  spare: 0
+  sticks: 4
+
+person_unreachable: []

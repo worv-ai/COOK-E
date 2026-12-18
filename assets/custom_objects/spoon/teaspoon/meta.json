@@ -1,0 +1,23 @@
+{
+ "id": "custom/spoon/teaspoon",
+ "names": [
+  "teaspoon",
+  "spoon",
+  "stainless steel spoon"
+ ],
+ "mass": 0.025,
+ "spread_tool": {
+  "tip": [
+   0.0525,
+   0.0,
+   -0.00632
+  ],
+  "radius": 0.016
+ },
+ "size_m": [
+  0.145,
+  0.028,
+  0.0219
+ ],
+ "made_by": "scripts/tools/make_sandwich_condiments.py"
+}

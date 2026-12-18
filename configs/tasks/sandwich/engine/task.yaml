@@ -1,0 +1,15 @@
+name: physical_shared_sandwich
+policies:
+  scheduler: exact
+  v7: exact
+  v8: profile
+  slot_steps: exact
+slots:
+  bread: {report_minimum: 1, goal_count: 2}
+  toast: {count: 2, closed: true, levels: [none, light, medium, dark]}
+  cheese: {ingredients: [cheddar, swiss], planning_count: 1}
+  fillings: {presence_profile: fillings_scoring}
+  pickled: {ingredients: [pickle, jalapeno]}
+goal: ['slot_met(bread)', 'slot_met(toast)', 'slot_met(cheese)', 'slot_met(sauces)', 'slot_met(fillings)', layer_order, bread_pair, served, safe, informed]
+goal_pickled: ['slot_met(pickled)']
+schedule_order: [ToastBread, PressToasterLever, TakeOff, TakeToastOut]

@@ -1,0 +1,22 @@
+<mujoco model="fruit_orange">
+  <asset>
+    <texture type="2d" name="body_tex" file="visual/body.png" />
+    <material name="body_mat" texture="body_tex" rgba="1 1 1 1" specular="0.15" shininess="0.3" reflectance="0.0" />
+    <mesh name="body_mesh" file="visual/body.obj" scale="1.15 1.15 1.15" />
+  </asset>
+  <worldbody>
+    <body name="object">
+      <site name="pierce_any" pos="0 0 0" size="0.001" rgba="0 0 0 0" group="5" />
+      <geom type="mesh" mesh="body_mesh" material="body_mat" group="1" contype="0" conaffinity="0" density="0" />
+      <geom name="ring_py" type="box" size="0.007475 0.00505375 0.007475" pos="0 0.00765375 0" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" />
+      <geom name="ring_ny" type="box" size="0.007475 0.00505375 0.007475" pos="0 -0.00765375 0" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" />
+      <geom name="ring_pz" type="box" size="0.007475 0.0026 0.0024375" pos="0 0 0.0050375" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" />
+      <geom name="ring_nz" type="box" size="0.007475 0.0026 0.0024375" pos="0 0 -0.0050375" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" />
+      <geom name="plug" type="box" size="0.007475 0.0032 0.0032" pos="0 0 0" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" />
+      <geom name="ring_d0" type="box" size="0.007475 0.0026 0.0024375" pos="0 -0.00356205 0.00356205" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.923880 0.382683 0 0" />
+      <geom name="ring_d1" type="box" size="0.007475 0.0026 0.0024375" pos="0 -0.00356205 -0.00356205" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.382683 0.923880 0 0" />
+      <geom name="ring_d2" type="box" size="0.007475 0.0026 0.0024375" pos="0 0.00356205 -0.00356205" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.382683 0.923880 0 0" />
+      <geom name="ring_d3" type="box" size="0.007475 0.0026 0.0024375" pos="0 0.00356205 0.00356205" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.923880 0.382683 0 0" />
+    </body>
+  </worldbody>
+</mujoco>

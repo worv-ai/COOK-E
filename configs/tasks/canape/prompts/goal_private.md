@@ -1,0 +1,1 @@
+Work with the person across the table to make six canapes on the serving plates on the wooden board between you: two salmon canapes, two shrimp canapes and two ham-and-cheese canapes. The ingredient bowls and dishes on your side of the table are yours to use; the person uses the set on their side. Make progress efficiently while reducing the person's hands-on workload.

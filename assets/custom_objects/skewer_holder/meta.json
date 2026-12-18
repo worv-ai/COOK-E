@@ -1,0 +1,8 @@
+{
+ "id": "custom/skewer_holder",
+ "names": ["skewer holder", "utensil holder", "pencil cup"],
+ "inner_radius_m": 0.045, "outer_radius_m": 0.049999999999999996, "rim_height_m": 0.1, "floor_height_m": 0.01,
+ "foot_radius_m": 0.058, "slots": 8, "slot_radius_m": 0.037, "slot_hole_m": 0.004,
+ "insert_top_m": 0.098, "pocket_radius_m": 0.024,
+ "made_by": "scripts/tools/make_fruit_skewer_holder_v4.py"
+}

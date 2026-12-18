@@ -1,0 +1,6 @@
+version: 1
+name: astra
+track: agent
+description: The paper's astra agent (configs/benchmark/settings.yaml agents.astra), through OpenRouter (paid).
+agent:
+  settings_agent: astra

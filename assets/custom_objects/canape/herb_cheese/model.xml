@@ -1,0 +1,20 @@
+<mujoco model="herb_cheese">
+  <asset>
+    <material name="herb" specular="0.05" rgba="0.25 0.43 0.2 1" />
+    <material name="soft_cheese" specular="0.12" shininess="0.18" rgba="0.94 0.91 0.79 1" />
+    <mesh name="surface_herb_cheese" file="mesh/herb_cheese_contact.obj" />
+  </asset>
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom name="cheese_visual" size="0.013 0.009" type="cylinder" contype="0" conaffinity="0" group="1" density="0" material="soft_cheese" />
+        <geom name="herb_1" size="0.0011" pos="0.007 0.003 0.009" contype="0" conaffinity="0" group="1" density="0" material="herb" />
+        <geom name="herb_2" size="0.0008" pos="-0.005 0.007 0.009" contype="0" conaffinity="0" group="1" density="0" material="herb" />
+        <geom name="herb_3" size="0.0012" pos="0.001 -0.008 0.009" contype="0" conaffinity="0" group="1" density="0" material="herb" />
+        <geom name="herb_4" size="0.0009" pos="-0.008 -0.002 0.009" contype="0" conaffinity="0" group="1" density="0" material="herb" />
+        <geom name="herb_5" size="0.0007" pos="0.003 0 0.009" contype="0" conaffinity="0" group="1" density="0" material="herb" />
+      </body>
+      <geom name="cheese_contact" type="mesh" condim="4" group="3" solref="0.01" rgba="0 0 0 0" mesh="surface_herb_cheese" mass="0.01200001214475164" />
+    </body>
+  </worldbody>
+</mujoco>

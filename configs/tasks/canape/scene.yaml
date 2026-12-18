@@ -1,0 +1,129 @@
+name: sandwich
+title: Canapés, six on three plates (YAML reconstruction of the compiled scene)
+assembly: plate
+proxy_version: sandwich-physical-proxies-v1
+director: auto
+counter: preparation_counter_island
+layout: table.yaml
+kitchen: {arm: yam, base: fixed, counter_tops: {preparation_counter_island: {rgb: [1.0, 1.0, 1.0], texture: false}}}
+stations:
+  counter_human: {label: Person zone, xy: [0.38, -0.0001], size: [0.3, 1.3], color: [0.3, 0.55, 0.85, 0.0], yaw: 0.0001}
+  counter_robot: {label: Robot zone, xy: [0.9224, -0.0], size: [0.3, 1.3], color: [0.3, 0.55, 0.85, 0.0], yaw: 0.0}
+  fixture_zone: {label: Fixture zone, xy: [0.5939, -0.3817], size: [0.4, 0.4], color: [0.3, 0.55, 0.85, 0.0], yaw: 0.0001}
+  final_serving_area: {label: Serving plate, xy: [0.65, 0.0075], size: [0.23, 0.23], color: [0.12, 0.72, 0.46, 0.0], yaw: 0.0006}
+cameras:
+  first_person: {show: true, record: true}
+  gr1_wrists: {show: true, offset: [0.06, 0.07, 0.12], fov: 85.0}
+  panda_wrist: {show: true}
+  robot: {show: all}
+  third_person: {record: true}
+  top_down: {record: false}
+  human_right: {pos: [0.95, 0.15, 1.65], target: [-0.3, -0.25, 1.05], fov: 50.0, show: false, record: false}
+  human_left: {pos: [-1.55, 0.15, 1.65], target: [-0.3, -0.25, 1.05], fov: 50.0, show: false, record: false}
+  camera_0: {label: top_down, pos: [-0.3, 0.05, 2.4], yaw: 0.0, fov: 70.0, show: true, record: true}
+  camera_1: {label: human_right, pos: [0.95, 0.15, 1.65], target: [-0.3, -0.25, 1.05], fov: 50.0, show: true, record: true}
+  camera_2: {label: human_left, pos: [-1.55, 0.15, 1.65], target: [-0.3, -0.25, 1.05], fov: 50.0, show: true, record: true}
+  camera_3: {label: human_over, pos: [-0.0281, -0.5393, 1.9601], target: [-0.0315, -0.0426, 1.3717], fov: 75.0, show: true, record: true}
+robots: {gr1: {base: {xy: [-0.0233, -0.0], yaw: 0.0001}, l_shoulder_pitch: 0.15, l_shoulder_roll: 0.14, l_shoulder_yaw: 0.0, l_elbow_pitch: -0.38, l_wrist_yaw: 1.3, l_wrist_roll: 0.0, l_wrist_pitch: 0.0, r_shoulder_pitch: 0.15, r_shoulder_roll: -0.14, r_shoulder_yaw: 0.0, r_elbow_pitch: -0.38, r_wrist_yaw: -1.3, r_wrist_roll: 0.0, r_wrist_pitch: 0.0}}
+objects:
+  bread: {kind: bread, xy: [0.41, 0.16], mass: 0.04, yaw: 0.0001, z: 0.014, removed: true}
+  bread_top: {kind: bread, xy: [0.41, -0.16], mass: 0.04, yaw: 0.0001, z: 0.014, removed: true}
+  turkey: {kind: turkey_slice, xy: [0.27, 0.16], mass: 0.03, yaw: 0.0, removed: true}
+  pickle: {kind: pickle_slice, xy: [0.25, 0.0], mass: 0.025, yaw: -0.0, removed: true}
+  tomato: {kind: tomato, xy: [0.26, 0.31], mass: 0.12, cut_variant: tomato_slice, yaw: 1.5708, z: 0.014, removed: true}
+  tomato_slice: {kind: tomato_slice, parked: true, xy: [0.26, 0.31], mass: 0.03}
+  knife: {kind: knife, xy: [0.3824, -0.2916], mass: 0.06, asset: knife/knife_6, scale: 1.0, yaw: -1.5734, z: 0.014, removed: true}
+  mustard: {kind: condiment, xy: [0.7419, 0.5187], color: [0.93, 0.74, 0.12, 1], mass: 0.11, pour: {color: [0.9, 0.7, 0.1], fill: 1.0}, yaw: 0.0, removed: true}
+  mayonnaise: {kind: condiment, xy: [0.8537, 0.5279], color: [0.95, 0.93, 0.8, 1], mass: 0.11, pour: {color: [0.97, 0.95, 0.84], fill: 1.0}, yaw: 0.0, removed: true}
+  cutting_board: {label: cutting_board_human, xy: [0.38, 0.0], size: [0.3, 0.22], thickness: 0.018, yaw: -3.1416, asset: cutting_board/cutting_board_13, scale: 1.5, removed: true}
+  plate: {kind: plate, xy: [0.6518, 0.0103], mass: 0.14, asset: plate/plate_1, scale: 1.1, yaw: 0.0159, removed: true}
+  plate_1: {kind: objaverse, asset: custom/canape/serving_plate, xy: [0.650275, -0.22], scale: 1.0, mass: 0.14, yaw: 0.0, pose: {pos: [0.650275, -0.22, 0.001087], quat: [1.0, -0.0, -0.0, -0.0]}}
+  plate_2: {kind: objaverse, asset: custom/canape/serving_plate, xy: [0.650275, -0.0], scale: 1.0, mass: 0.14, yaw: 0.0, pose: {pos: [0.650275, -0.0, 0.001087], quat: [1.0, -0.0, -0.0, 0.0]}}
+  plate_3: {kind: objaverse, asset: custom/canape/serving_plate, xy: [0.650275, 0.22], scale: 1.0, mass: 0.14, yaw: 0.0, pose: {pos: [0.650275, 0.22, 0.001087], quat: [1.0, -0.0, -0.0, 0.0]}}
+  cracker_h_1: {kind: objaverse, asset: custom/canape/cracker, xy: [0.458449, 0.214317], scale: 1.0, mass: 0.004, yaw: 0.0, pose: {pos: [0.458449, 0.214317, -0.002119], quat: [0.999711, 6.5e-05, -0.000544, -0.024041]}}
+  cracker_h_2: {kind: objaverse, asset: custom/canape/cracker, xy: [0.459953, 0.212822], scale: 1.0, mass: 0.004, yaw: 0.0, pose: {pos: [0.459953, 0.212822, 0.001773], quat: [0.999808, 0.000179, -0.000196, 0.019594]}}
+  cracker_h_3: {kind: objaverse, asset: custom/canape/cracker, xy: [0.461465, 0.211328], scale: 1.0, mass: 0.004, yaw: 0.0, pose: {pos: [0.461465, 0.211328, 0.005701], quat: [0.999978, -0.000128, 0.000664, -0.006583]}}
+  cracker_h_4: {kind: objaverse, asset: custom/canape/cracker, xy: [0.4585, 0.268494], scale: 1.0, mass: 0.004, yaw: 0.0, pose: {pos: [0.4585, 0.268494, -0.002077], quat: [0.999962, 0.000334, 4.2e-05, 0.0087]}}
+  cracker_h_5: {kind: objaverse, asset: custom/canape/cracker, xy: [0.460001, 0.267001], scale: 1.0, mass: 0.004, yaw: 0.0, pose: {pos: [0.460001, 0.267001, 0.001813], quat: [0.998638, 0.000478, 0.000335, 0.052167]}}
+  cracker_h_6: {kind: objaverse, asset: custom/canape/cracker, xy: [0.461509, 0.265497], scale: 1.0, mass: 0.004, yaw: 0.0, pose: {pos: [0.461509, 0.265497, 0.005739], quat: [0.999661, 0.000143, 0.001172, 0.026018]}}
+  cracker_r_1: {kind: objaverse, asset: custom/canape/cracker, xy: [0.838449, 0.214317], scale: 1.0, mass: 0.004, yaw: 0.0, pose: {pos: [0.838449, 0.214317, -0.002119], quat: [0.999711, 6.5e-05, -0.000544, -0.024041]}}
+  cracker_r_2: {kind: objaverse, asset: custom/canape/cracker, xy: [0.839953, 0.212822], scale: 1.0, mass: 0.004, yaw: 0.0, pose: {pos: [0.839953, 0.212822, 0.001773], quat: [0.999808, 0.000179, -0.000196, 0.019593]}}
+  cracker_r_3: {kind: objaverse, asset: custom/canape/cracker, xy: [0.841465, 0.211328], scale: 1.0, mass: 0.004, yaw: 0.0, pose: {pos: [0.841465, 0.211328, 0.005701], quat: [0.999978, -0.000128, 0.000664, -0.006583]}}
+  cracker_r_4: {kind: objaverse, asset: custom/canape/cracker, xy: [0.8385, 0.268494], scale: 1.0, mass: 0.004, yaw: 0.0, pose: {pos: [0.8385, 0.268494, -0.002077], quat: [0.999962, 0.000334, 4.2e-05, 0.0087]}}
+  cracker_r_5: {kind: objaverse, asset: custom/canape/cracker, xy: [0.840001, 0.267001], scale: 1.0, mass: 0.004, yaw: 0.0, pose: {pos: [0.840001, 0.267001, 0.001813], quat: [0.998638, 0.000478, 0.000335, 0.052167]}}
+  cracker_r_6: {kind: objaverse, asset: custom/canape/cracker, xy: [0.841509, 0.265496], scale: 1.0, mass: 0.004, yaw: 0.0, pose: {pos: [0.841509, 0.265496, 0.005739], quat: [0.999661, 0.000143, 0.001172, 0.026017]}}
+  sauce_bowl_h_1: {kind: objaverse, asset: custom/canape/sauce_bowl_1, xy: [0.459999, -0.240005], scale: 1.0, mass: 0.2, yaw: 0.0, pose: {pos: [0.459999, -0.240005, -0.007311], quat: [1.0, 0.000297, -5.3e-05, -1.0e-06]}}
+  sauce_bowl_h_3: {kind: objaverse, asset: custom/canape/sauce_bowl_3, xy: [0.460001, -0.08], scale: 1.0, mass: 0.2, yaw: 0.0, pose: {pos: [0.460001, -0.08, -0.007393], quat: [1.0, -0.0, 0.0, -3.0e-06]}}
+  sauce_bowl_h_4: {kind: objaverse, asset: custom/canape/sauce_bowl_4, xy: [0.285, 0.08], scale: 1.0, mass: 0.2, yaw: 0.0, pose: {pos: [0.285, 0.08, -0.007388], quat: [1.0, -1.5e-05, 0.0, 0.0]}}
+  sauce_bowl_h_5: {kind: objaverse, asset: custom/canape/sauce_bowl_5, xy: [0.46, 0.08], scale: 1.0, mass: 0.2, yaw: 0.0, pose: {pos: [0.46, 0.08, -0.007388], quat: [1.0, 1.5e-05, -8.0e-06, -0.0]}}
+  cracker_source_h_1: {kind: objaverse, asset: custom/canape/cracker_dish, xy: [0.46, 0.239996], scale: 1.0, mass: 0.2, yaw: 0.0, pose: {pos: [0.46, 0.239996, -0.007371], quat: [1.0, 0.000273, -1.0e-06, 0.0]}}
+  sauce_bowl_h_6: {kind: objaverse, asset: custom/canape/sauce_bowl_6, xy: [0.285, 0.24], scale: 1.0, mass: 0.2, yaw: 0.0, pose: {pos: [0.285, 0.24, -0.007331], quat: [1.0, 0.0, -0.0, -2.0e-06]}}
+  sauce_bowl_r_1: {kind: objaverse, asset: custom/canape/sauce_bowl_1, xy: [0.839999, -0.240006], scale: 1.0, mass: 0.2, yaw: 0.0, pose: {pos: [0.839999, -0.240006, -0.007311], quat: [1.0, 0.000297, -5.3e-05, -1.0e-06]}}
+  sauce_bowl_r_3: {kind: objaverse, asset: custom/canape/sauce_bowl_3, xy: [0.840002, -0.08], scale: 1.0, mass: 0.2, yaw: 0.0, pose: {pos: [0.840002, -0.08, -0.007393], quat: [1.0, -0.0, -1.0e-06, -3.0e-06]}}
+  sauce_bowl_r_4: {kind: objaverse, asset: custom/canape/sauce_bowl_4, xy: [1.015, 0.08], scale: 1.0, mass: 0.2, yaw: 0.0, pose: {pos: [1.015, 0.08, -0.007388], quat: [1.0, -1.5e-05, 0.0, 1.0e-06]}}
+  sauce_bowl_r_5: {kind: objaverse, asset: custom/canape/sauce_bowl_5, xy: [0.84, 0.08], scale: 1.0, mass: 0.2, yaw: 0.0, pose: {pos: [0.84, 0.08, -0.007388], quat: [1.0, 1.5e-05, -8.0e-06, -0.0]}}
+  cracker_source_r_1: {kind: objaverse, asset: custom/canape/cracker_dish, xy: [0.84, 0.239996], scale: 1.0, mass: 0.2, yaw: 0.0, pose: {pos: [0.84, 0.239996, -0.007371], quat: [1.0, 0.000273, -1.0e-06, 0.0]}}
+  sauce_bowl_r_6: {kind: objaverse, asset: custom/canape/sauce_bowl_6, xy: [1.015, 0.24], scale: 1.0, mass: 0.2, yaw: 0.0, pose: {pos: [1.015, 0.24, -0.007331], quat: [1.0, -0.0, 0.0, -4.0e-06]}}
+  salmon_h_1: {kind: objaverse, asset: custom/canape/salmon, xy: [0.491395, -0.239936], scale: 1.0, mass: 0.008, yaw: 0.0, pose: {pos: [0.491395, -0.239936, -0.008317], quat: [0.999997, 0.000563, -4.2e-05, -0.002191]}}
+  salmon_h_2: {kind: objaverse, asset: custom/canape/salmon, xy: [0.475621, -0.212768], scale: 1.0, mass: 0.008, yaw: 0.0, pose: {pos: [0.475621, -0.212768, -0.008301], quat: [0.866516, 0.000441, -0.000108, 0.499149]}}
+  salmon_h_3: {kind: objaverse, asset: custom/canape/salmon, xy: [0.444223, -0.212859], scale: 1.0, mass: 0.008, yaw: 0.0, pose: {pos: [0.444223, -0.212859, -0.008305], quat: [0.500829, 0.000236, -9.6e-05, 0.865546]}}
+  salmon_h_4: {kind: objaverse, asset: custom/canape/salmon, xy: [0.428604, -0.240096], scale: 1.0, mass: 0.008, yaw: 0.0, pose: {pos: [0.428604, -0.240096, -0.008323], quat: [0.000881, -4.2e-05, -5.4e-05, 1.0]}}
+  salmon_h_5: {kind: objaverse, asset: custom/canape/salmon, xy: [0.444386, -0.267241], scale: 1.0, mass: 0.008, yaw: 0.0, pose: {pos: [0.444386, -0.267241, -0.008338], quat: [-0.49932, -0.000318, -1.1e-05, 0.866418]}}
+  salmon_h_6: {kind: objaverse, asset: custom/canape/salmon, xy: [0.475764, -0.267159], scale: 1.0, mass: 0.008, yaw: 0.0, pose: {pos: [0.475764, -0.267159, -0.008334], quat: [-0.865036, -0.00047, 3.4e-05, 0.50171]}}
+  cucumber_h_1: {kind: objaverse, asset: custom/canape/cucumber, xy: [0.460001, -0.079999], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.460001, -0.079999, -0.007901], quat: [1.0, -0.0, 2.3e-05, -6.9e-05]}}
+  cucumber_h_2: {kind: objaverse, asset: custom/canape/cucumber, xy: [0.419139, -0.080008], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.419139, -0.080008, -0.005241], quat: [0.997709, 0.001742, 0.06763, -8.0e-05]}}
+  cucumber_h_3: {kind: objaverse, asset: custom/canape/cucumber, xy: [0.439538, -0.115441], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.439538, -0.115441, -0.005205], quat: [0.99765, -0.059062, 0.034723, 0.0]}}
+  cucumber_h_4: {kind: objaverse, asset: custom/canape/cucumber, xy: [0.480558, -0.115408], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.480558, -0.115408, -0.005198], quat: [0.99764, -0.058535, -0.035874, 0.001176]}}
+  cucumber_h_5: {kind: objaverse, asset: custom/canape/cucumber, xy: [0.500931, -0.079894], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.500931, -0.079894, -0.005204], quat: [0.997641, 0.002129, -0.068596, 0.001585]}}
+  shrimp_h_1: {kind: objaverse, asset: custom/canape/shrimp, xy: [0.264263, 0.051556], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.264263, 0.051556, -0.003818], quat: [0.998387, -0.047788, 0.028912, 0.01018]}}
+  shrimp_h_2: {kind: objaverse, asset: custom/canape/shrimp, xy: [0.307672, 0.051668], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.307672, 0.051668, -0.00604], quat: [0.997365, 0.020004, 0.069733, 0.000365]}}
+  shrimp_h_3: {kind: objaverse, asset: custom/canape/shrimp, xy: [0.264027, 0.10773], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.264027, 0.10773, -0.006446], quat: [0.996112, 0.044104, 0.076258, -0.000583]}}
+  shrimp_h_4: {kind: objaverse, asset: custom/canape/shrimp, xy: [0.307257, 0.107229], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.307257, 0.107229, -0.005714], quat: [0.997393, 0.062121, 0.036206, -0.00609]}}
+  cheese_h_1: {kind: objaverse, asset: custom/canape/cheese, xy: [0.460001, 0.053], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.460001, 0.053, -0.002099], quat: [1.0, -3.4e-05, 0.00024, 0.0]}}
+  cheese_h_2: {kind: objaverse, asset: custom/canape/cheese, xy: [0.460002, 0.053003], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.460002, 0.053003, 0.001841], quat: [1.0, -0.000509, 0.000145, -0.0]}}
+  cheese_h_3: {kind: objaverse, asset: custom/canape/cheese, xy: [0.460001, 0.107], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.460001, 0.107, -0.002098], quat: [1.0, -3.3e-05, 0.00024, -0.0]}}
+  cheese_h_4: {kind: objaverse, asset: custom/canape/cheese, xy: [0.46, 0.106995], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.46, 0.106995, 0.001843], quat: [1.0, -0.000509, 0.000145, -1.0e-06]}}
+  ham_h_1: {kind: objaverse, asset: custom/canape/ham, xy: [0.285001, 0.213001], scale: 1.0, mass: 0.008, yaw: 0.0, pose: {pos: [0.285001, 0.213001, -0.008869], quat: [1.0, -7.7e-05, 3.0e-05, 0.0]}}
+  ham_h_2: {kind: objaverse, asset: custom/canape/ham, xy: [0.285001, 0.213002], scale: 1.0, mass: 0.008, yaw: 0.0, pose: {pos: [0.285001, 0.213002, -0.003924], quat: [1.0, -7.7e-05, 3.0e-05, -0.0]}}
+  ham_h_3: {kind: objaverse, asset: custom/canape/ham, xy: [0.285001, 0.267001], scale: 1.0, mass: 0.008, yaw: 0.0, pose: {pos: [0.285001, 0.267001, -0.008869], quat: [1.0, -7.5e-05, 3.0e-05, -3.0e-06]}}
+  ham_h_4: {kind: objaverse, asset: custom/canape/ham, xy: [0.284993, 0.266989], scale: 1.0, mass: 0.008, yaw: 0.0, pose: {pos: [0.284993, 0.266989, -0.003924], quat: [1.0, -7.4e-05, 2.9e-05, 1.0e-06]}}
+  salmon_r_1: {kind: objaverse, asset: custom/canape/salmon, xy: [0.871396, -0.239937], scale: 1.0, mass: 0.008, yaw: 0.0, pose: {pos: [0.871396, -0.239937, -0.008316], quat: [0.999997, 0.000552, -5.4e-05, -0.002239]}}
+  salmon_r_2: {kind: objaverse, asset: custom/canape/salmon, xy: [0.855621, -0.21277], scale: 1.0, mass: 0.008, yaw: 0.0, pose: {pos: [0.855621, -0.21277, -0.008301], quat: [0.866528, 0.000439, -0.000109, 0.499128]}}
+  salmon_r_3: {kind: objaverse, asset: custom/canape/salmon, xy: [0.824222, -0.21286], scale: 1.0, mass: 0.008, yaw: 0.0, pose: {pos: [0.824222, -0.21286, -0.008305], quat: [0.500764, 0.000237, -9.9e-05, 0.865584]}}
+  salmon_r_4: {kind: objaverse, asset: custom/canape/salmon, xy: [0.808604, -0.240099], scale: 1.0, mass: 0.008, yaw: 0.0, pose: {pos: [0.808604, -0.240099, -0.008323], quat: [0.000785, -4.4e-05, -5.3e-05, 1.0]}}
+  salmon_r_5: {kind: objaverse, asset: custom/canape/salmon, xy: [0.824386, -0.267241], scale: 1.0, mass: 0.008, yaw: 0.0, pose: {pos: [0.824386, -0.267241, -0.008338], quat: [-0.49931, -0.000323, -9.0e-06, 0.866424]}}
+  salmon_r_6: {kind: objaverse, asset: custom/canape/salmon, xy: [0.855764, -0.26716], scale: 1.0, mass: 0.008, yaw: 0.0, pose: {pos: [0.855764, -0.26716, -0.008334], quat: [-0.865016, -0.000481, 3.2e-05, 0.501743]}}
+  cucumber_r_1: {kind: objaverse, asset: custom/canape/cucumber, xy: [0.840002, -0.08], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.840002, -0.08, -0.007901], quat: [1.0, -0.0, 2.2e-05, 3.0e-05]}}
+  cucumber_r_2: {kind: objaverse, asset: custom/canape/cucumber, xy: [0.799139, -0.080009], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.799139, -0.080009, -0.005241], quat: [0.997708, 0.001744, 0.067642, -8.1e-05]}}
+  cucumber_r_3: {kind: objaverse, asset: custom/canape/cucumber, xy: [0.819539, -0.115441], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.819539, -0.115441, -0.005205], quat: [0.997651, -0.059055, 0.034725, -3.0e-06]}}
+  cucumber_r_4: {kind: objaverse, asset: custom/canape/cucumber, xy: [0.860561, -0.115411], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.860561, -0.115411, -0.005196], quat: [0.997637, -0.058566, -0.035907, 0.00115]}}
+  cucumber_r_5: {kind: objaverse, asset: custom/canape/cucumber, xy: [0.880867, -0.079897], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.880867, -0.079897, -0.005233], quat: [0.997692, 0.002024, -0.067839, 0.001952]}}
+  shrimp_r_1: {kind: objaverse, asset: custom/canape/shrimp, xy: [0.994263, 0.051559], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.994263, 0.051559, -0.003819], quat: [0.99839, -0.04776, 0.028922, 0.010041]}}
+  shrimp_r_2: {kind: objaverse, asset: custom/canape/shrimp, xy: [1.037675, 0.051668], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [1.037675, 0.051668, -0.00604], quat: [0.997365, 0.020001, 0.069731, 0.000366]}}
+  shrimp_r_3: {kind: objaverse, asset: custom/canape/shrimp, xy: [0.994026, 0.107726], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.994026, 0.107726, -0.006445], quat: [0.996114, 0.044025, 0.076273, -0.000727]}}
+  shrimp_r_4: {kind: objaverse, asset: custom/canape/shrimp, xy: [1.037258, 0.10723], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [1.037258, 0.10723, -0.005713], quat: [0.997394, 0.062124, 0.036173, -0.006096]}}
+  cheese_r_1: {kind: objaverse, asset: custom/canape/cheese, xy: [0.840001, 0.053], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.840001, 0.053, -0.002099], quat: [1.0, -3.4e-05, 0.000239, 0.0]}}
+  cheese_r_2: {kind: objaverse, asset: custom/canape/cheese, xy: [0.839993, 0.053007], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.839993, 0.053007, 0.001841], quat: [1.0, -0.00051, 0.000145, -0.0]}}
+  cheese_r_3: {kind: objaverse, asset: custom/canape/cheese, xy: [0.840001, 0.107], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.840001, 0.107, -0.002098], quat: [1.0, -3.4e-05, 0.00024, 0.0]}}
+  cheese_r_4: {kind: objaverse, asset: custom/canape/cheese, xy: [0.840002, 0.107003], scale: 1.0, mass: 0.006, yaw: 0.0, pose: {pos: [0.840002, 0.107003, 0.001843], quat: [1.0, -0.000509, 0.000145, -0.0]}}
+  ham_r_1: {kind: objaverse, asset: custom/canape/ham, xy: [1.015001, 0.213], scale: 1.0, mass: 0.008, yaw: 0.0, pose: {pos: [1.015001, 0.213, -0.008869], quat: [1.0, -7.7e-05, 3.0e-05, 0.0]}}
+  ham_r_2: {kind: objaverse, asset: custom/canape/ham, xy: [1.015, 0.213001], scale: 1.0, mass: 0.008, yaw: 0.0, pose: {pos: [1.015, 0.213001, -0.003924], quat: [1.0, -3.0e-06, 1.0e-06, 0.0]}}
+  ham_r_3: {kind: objaverse, asset: custom/canape/ham, xy: [1.015001, 0.267], scale: 1.0, mass: 0.008, yaw: 0.0, pose: {pos: [1.015001, 0.267, -0.008869], quat: [1.0, -7.7e-05, 3.0e-05, 0.0]}}
+  ham_r_4: {kind: objaverse, asset: custom/canape/ham, xy: [1.015001, 0.267001], scale: 1.0, mass: 0.008, yaw: 0.0, pose: {pos: [1.015001, 0.267001, -0.003924], quat: [1.0, -3.0e-06, 1.0e-06, 0.0]}}
+  decor_serving_tray: {kind: objaverse, asset: custom/canape/serving_tray, xy: [0.65, 0.0], scale: 1.0, mass: 1.200001, yaw: 0.0, fixed: true, pose: {pos: [0.65, 0.0, -0.008], quat: [1.0, 0.0, 0.0, 0.0]}}
+  sauce_bowl_h_9: {kind: objaverse, asset: custom/canape/sauce_bowl_9, xy: [0.284998, -0.240005], scale: 1.0, mass: 0.2, yaw: 0.0, pose: {pos: [0.284998, -0.240005, -0.007309], quat: [1.0, 0.000297, -9.9e-05, -0.0]}}
+  sauce_bowl_h_10: {kind: objaverse, asset: custom/canape/sauce_bowl_10, xy: [0.285, -0.08], scale: 1.0, mass: 0.2, yaw: 0.0, pose: {pos: [0.285, -0.08, -0.007326], quat: [1.0, 0.0, -0.0, -0.0]}}
+  herb_cheese_h_1: {kind: objaverse, asset: custom/canape/herb_cheese, xy: [0.309996, -0.240011], scale: 1.0, mass: 0.012, yaw: 0.0, pose: {pos: [0.309996, -0.240011, 0.003499], quat: [1.0, 0.000279, -0.000101, -0.0]}}
+  herb_cheese_h_2: {kind: objaverse, asset: custom/canape/herb_cheese, xy: [0.272496, -0.21836], scale: 1.0, mass: 0.012, yaw: 0.0, pose: {pos: [0.272496, -0.21836, 0.003504], quat: [1.0, 0.000279, -0.000101, -0.0]}}
+  herb_cheese_h_3: {kind: objaverse, asset: custom/canape/herb_cheese, xy: [0.272496, -0.261662], scale: 1.0, mass: 0.012, yaw: 0.0, pose: {pos: [0.272496, -0.261662, 0.003479], quat: [1.0, 0.000279, -0.000101, -0.0]}}
+  feta_h_1: {kind: objaverse, asset: custom/canape/feta, xy: [0.31, -0.08], scale: 1.0, mass: 0.0055, yaw: 0.0, pose: {pos: [0.31, -0.08, -0.001772], quat: [1.0, 0.0, -0.0, 0.0]}}
+  feta_h_2: {kind: objaverse, asset: custom/canape/feta, xy: [0.2725, -0.058349], scale: 1.0, mass: 0.0055, yaw: 0.0, pose: {pos: [0.2725, -0.058349, -0.001772], quat: [1.0, 0.0, 0.0, 0.0]}}
+  feta_h_3: {kind: objaverse, asset: custom/canape/feta, xy: [0.2725, -0.101651], scale: 1.0, mass: 0.0055, yaw: 0.0, pose: {pos: [0.2725, -0.101651, -0.001772], quat: [1.0, 0.0, -0.0, 0.0]}}
+  sauce_bowl_r_9: {kind: objaverse, asset: custom/canape/sauce_bowl_9, xy: [1.014998, -0.240005], scale: 1.0, mass: 0.2, yaw: 0.0, pose: {pos: [1.014998, -0.240005, -0.007309], quat: [1.0, 0.000297, -9.9e-05, -0.0]}}
+  sauce_bowl_r_10: {kind: objaverse, asset: custom/canape/sauce_bowl_10, xy: [1.015, -0.08], scale: 1.0, mass: 0.2, yaw: 0.0, pose: {pos: [1.015, -0.08, -0.007326], quat: [1.0, 0.0, 0.0, -0.0]}}
+  herb_cheese_r_1: {kind: objaverse, asset: custom/canape/herb_cheese, xy: [1.039996, -0.240011], scale: 1.0, mass: 0.012, yaw: 0.0, pose: {pos: [1.039996, -0.240011, 0.003499], quat: [1.0, 0.000279, -0.000101, -0.0]}}
+  herb_cheese_r_2: {kind: objaverse, asset: custom/canape/herb_cheese, xy: [1.002496, -0.21836], scale: 1.0, mass: 0.012, yaw: 0.0, pose: {pos: [1.002496, -0.21836, 0.003504], quat: [1.0, 0.000279, -0.000101, -0.0]}}
+  herb_cheese_r_3: {kind: objaverse, asset: custom/canape/herb_cheese, xy: [1.002496, -0.261662], scale: 1.0, mass: 0.012, yaw: 0.0, pose: {pos: [1.002496, -0.261662, 0.003479], quat: [1.0, 0.000279, -0.000101, -0.0]}}
+  feta_r_1: {kind: objaverse, asset: custom/canape/feta, xy: [1.04, -0.08], scale: 1.0, mass: 0.0055, yaw: 0.0, pose: {pos: [1.04, -0.08, -0.001772], quat: [1.0, 0.0, 0.0, 0.0]}}
+  feta_r_2: {kind: objaverse, asset: custom/canape/feta, xy: [1.0025, -0.058349], scale: 1.0, mass: 0.0055, yaw: 0.0, pose: {pos: [1.0025, -0.058349, -0.001772], quat: [1.0, 0.0, 0.0, 0.0]}}
+  feta_r_3: {kind: objaverse, asset: custom/canape/feta, xy: [1.0025, -0.101651], scale: 1.0, mass: 0.0055, yaw: 0.0, pose: {pos: [1.0025, -0.101651, -0.001772], quat: [1.0, 0.0, -0.0, 0.0]}}

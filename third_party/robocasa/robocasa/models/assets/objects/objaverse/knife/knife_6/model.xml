@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="kitchen_knife_2">
+  <asset>
+    <mesh file="visual/model_normalized_0.obj" name="model_normalized_0_vis" scale="0.23000000000000004 0.23000000000000004 0.23000000000000004" refquat="1.0 0.0 0.0 0.0" />
+    <texture type="2d" name="image0" file="visual/image0.png" />
+    <material name="knife_texture" texture="image0" specular="0.5" shininess="0.25" />
+    <mesh file="collision/collision_mesh_collision_0.obj" name="knife_collision_mesh_0" scale="0.23000000000000004 0.23000000000000004 0.23000000000000004" refquat="1.0 0.0 0.0 0.0" />
+    <mesh file="collision/collision_mesh_collision_1.obj" name="knife_collision_mesh_1" scale="0.23000000000000004 0.23000000000000004 0.23000000000000004" refquat="1.0 0.0 0.0 0.0" />
+    </asset>
+  <default>
+    <default class="region">
+      <geom group="1" conaffinity="0" contype="0" rgba="0 1 0 0" />
+      </default>
+    <default class="collision">
+      <geom group="0" rgba="0.5 0 0 0.5" density="1000.0" />
+      </default>
+    </default>
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom solimp="0.998 0.998 0.001" solref="0.001 1" density="100" friction="0.95 0.3 0.1" type="mesh" mesh="model_normalized_0_vis" conaffinity="0" contype="0" group="1" material="knife_texture" />
+        <geom class="region" name="reg_bbox" type="box" pos="-0.00022969180000000127 -3.119605000000525e-05 -1.0913500000002754e-06" size="0.0156402231 0.11491770600000001 0.005673427250000001" />
+        <geom mesh="knife_collision_mesh_0" type="mesh" class="collision" />
+        <geom mesh="knife_collision_mesh_1" type="mesh" class="collision" />
+        </body>
+      </body>
+    </worldbody>
+  </mujoco>

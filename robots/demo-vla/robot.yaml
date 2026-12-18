@@ -1,0 +1,9 @@
+version: 1
+name: demo-vla
+track: vla
+description: >-
+  A free stand-in VLA that holds still (cooke/submission/mock_servers.py). Start it with
+  `python scripts/run/cooke_submission.py mock-server --port 8302`.
+vla:
+  endpoint: http://127.0.0.1:8302/act
+  profile: molmoact2

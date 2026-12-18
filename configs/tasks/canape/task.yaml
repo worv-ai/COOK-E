@@ -1,0 +1,6 @@
+version: 1
+task:
+  family: canape
+  compiled_scene: configs/tasks/canape/scene/scene.xml
+  recipe: configs/tasks/canape/recipe.yaml
+simulation_s: 225.54

@@ -1,0 +1,26 @@
+{
+ "names": [
+  "scrub brush",
+  "brush",
+  "iron brush"
+ ],
+ "mass": 0.08,
+ "grasp": "the grip bar, from above",
+ "bristles": {
+  "length": 0.145,
+  "width": 0.06,
+  "height": 0.025
+ },
+ "bar": {
+  "length": 0.1,
+  "thick": 0.02,
+  "gap": 0.03
+ },
+ "id": "custom/broom/iron_brush",
+ "size_m": [
+  0.15,
+  0.065,
+  0.085
+ ],
+ "made_by": "scripts/tools/make_cleanup_props.py"
+}

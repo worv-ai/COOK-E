@@ -1,0 +1,15 @@
+{
+ "id": "custom/jalapeno/slice",
+ "names": [
+  "jalapeno slice",
+  "sliced jalapeno",
+  "spicy pepper ring"
+ ],
+ "mass": 0.006,
+ "size_m": [
+  0.026,
+  0.026,
+  0.004
+ ],
+ "made_by": "scripts/tools/make_sandwich_condiments.py"
+}

@@ -1,0 +1,23 @@
+<mujoco model="coffee_spot_spill_4">
+  <asset>
+    <material name="coffee" specular="0.7" shininess="0.8" reflectance="0.04" rgba="0.3 0.17 0.07 1" />
+    <mesh name="visual_0" file="visual/visual_0.obj" />
+  </asset>
+  <default>
+    <default class="region">
+      <geom group="1" conaffinity="0" contype="0" rgba="0 1 0 0" />
+    </default>
+    <default class="collision">
+      <geom group="0" rgba="0.5 0 0 0.5" density="1000.0" />
+    </default>
+  </default>
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom type="mesh" mesh="visual_0" material="coffee" contype="0" conaffinity="0" group="1" density="0" />
+        <geom class="region" name="reg_bbox" type="box" pos="0 0 0" size="0.022463 0.021333 0.000500" />
+        <geom class="collision" type="cylinder" size="0.014545 0.000250" pos="-0.002041 -0.002092 -0.000250" />
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,17 @@
+{
+ "id": "custom/pickle/stacker",
+ "names": [
+  "pickle slice",
+  "sliced pickle",
+  "sandwich pickle slice"
+ ],
+ "kind": "stacker",
+ "pieces": 1,
+ "mass": 0.009,
+ "size_m": [
+  0.095,
+  0.0272,
+  0.0035
+ ],
+ "made_by": "scripts/tools/make_sandwich_condiments.py"
+}

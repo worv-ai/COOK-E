@@ -1,0 +1,27 @@
+<mujoco model="spreader_butter_knife">
+  <asset>
+    <texture type="2d" name="steel_tex" file="visual/steel.png" />
+    <material name="steel" rgba="1 1 1 1" specular="0.9" shininess="0.8" reflectance="0.12" texture="steel_tex" />
+    <mesh name="visual_0" file="visual/visual_0.obj" />
+    <mesh name="visual_1" file="visual/visual_1.obj" />
+  </asset>
+  <default>
+    <default class="region">
+      <geom group="1" conaffinity="0" contype="0" rgba="0 1 0 0" />
+    </default>
+    <default class="collision">
+      <geom group="0" rgba="0.5 0 0 0.5" density="1000.0" />
+    </default>
+  </default>
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom type="mesh" mesh="visual_0" material="steel" contype="0" conaffinity="0" group="1" density="0" />
+        <geom type="mesh" mesh="visual_1" material="steel" contype="0" conaffinity="0" group="1" density="0" />
+        <geom class="region" name="reg_bbox" type="box" pos="0 0 0" size="0.097500 0.008658 0.006500" />
+        <geom class="collision" type="box" size="0.054000 0.005000 0.001800" pos="-0.043500 0.000000 -0.001500" quat="0.999700 0.000000 -0.018500 0.000000" />
+        <geom class="collision" type="box" size="0.047500 0.008500 0.000750" pos="0.050000 0.000000 -0.005000" />
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

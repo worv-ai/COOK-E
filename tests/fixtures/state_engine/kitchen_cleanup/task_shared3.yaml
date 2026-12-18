@@ -1,0 +1,95 @@
+name: kitchen_cleanup_shared3
+family: cleanup
+layout: configs/scenarios/cooke_cleanup_ep1_shared3.yaml
+
+robot_note: >-
+  A two-armed robot works on the other side of the island at the same time. You share one dish tray, one sauce bin,
+  one utensil cup, one bin, one small broom and one dish towel with it; it has its own dustpan.
+
+rules_text:
+  - Both sauce bottles go back, standing, into the white sauce bin.
+  - Leftover food in a bowl goes into the bin; the empty bowls and the used side plates are stacked on the blue dish
+    tray.
+  - Used forks and spoons stand upright, head down, in the utensil cup. The used kitchen tools (the turner and the
+    spatula) lie flat on the dish tray with the dirty dishes.
+  - Both bread slices go into the bin.
+  - Crumbs are swept with the one small broom into a dustpan (the person's in front of him, the robot's at the far
+    edge of the cutting board), and the dustpan is emptied into the bin. The broom is shared; put it back after use.
+  - Sauce stains are wiped with the one yellow dish towel, which lies beside the broom between the two of you (after
+    the objects on and around them are moved and, in an area with crumbs, after sweeping). Put it back after use.
+  - At the end every cleaning tool is back in its place (the broom, both dustpans and the towel where they were), and
+    the clean cutting board is pushed square with the table.
+
+objects:
+  mayonnaise_2: {class: sauce_bottle, label: mayonnaise bottle, dest: sauce_bin}
+  red_bottle_1: {class: sauce_bottle, label: ketchup bottle, dest: sauce_bin}
+  sauce_bowl: {class: bowl, label: cheddar bowl, dest: dish_tray}
+  sauce_bowl_4: {class: bowl, label: pickle bowl, dest: dish_tray}
+  sauce_bowl_6: {class: bowl, label: turkey bowl, dest: dish_tray}
+  sauce_bowl_7: {class: bowl, label: lettuce bowl, dest: dish_tray}
+  side_plate_1: {class: plate, label: side plate, dest: dish_tray}
+  side_plate_0: {class: plate, label: side plate, dest: dish_tray}
+  fork: {class: utensil, label: fork, dest: utensil_cup}
+  spoon: {class: utensil, label: spoon, dest: utensil_cup}
+  spatula: {class: kitchen_tool, label: spatula, dest: dish_tray}
+  turner: {class: kitchen_tool, label: turner, dest: dish_tray}
+  bread_4: {class: bread, label: clean bread slice, dest: dustbin}
+  bread_2: {class: bread, label: bread slice with sauce, dest: dustbin}
+  cheese_bowl1_1: {class: leftover, label: cheddar piece, dest: dustbin, bowl: sauce_bowl}
+  cheese_bowl1_2: {class: leftover, label: cheddar piece, dest: dustbin, bowl: sauce_bowl}
+  cheese_bowl1_3: {class: leftover, label: cheddar piece, dest: dustbin, bowl: sauce_bowl}
+  turkey_bowl5_1: {class: leftover, label: turkey slice, dest: dustbin, bowl: sauce_bowl_6}
+  turkey_bowl5_2: {class: leftover, label: turkey slice, dest: dustbin, bowl: sauce_bowl_6}
+  turkey_bowl5_3: {class: leftover, label: turkey slice, dest: dustbin, bowl: sauce_bowl_6}
+  turkey_bowl5_4: {class: leftover, label: turkey slice, dest: dustbin, bowl: sauce_bowl_6}
+
+places:
+  sauce_bin: {body: sauce_bin, mode: inside, margin: 0.005}
+  dish_tray: {body: dish_tray, mode: "on", margin: 0.0, stack_h: 0.12}
+  utensil_cup: {body: utensil_cup, mode: inside, margin: 0.0, pose: upright, upright_deg: 45}
+  dustbin: {body: dustbin, mode: inside, margin: 0.003, rim_tol: 0.04, group: dustbin}
+  dustpan: {body: dustpan, mode: local, local_box: [-0.14, 0.02, -0.085, 0.082, -0.0165, 0.03], group: dustpan}
+  dustpan_r: {body: dustpan_r, mode: local, local_box: [-0.14, 0.02, -0.085, 0.082, -0.0165, 0.03], group: dustpan}
+
+tools:
+  hand_brush: {home_tol: 0.07, label: small broom}
+  dustpan: {home_tol: 0.07, label: dustpan}
+  dustpan_r: {home_tol: 0.07, label: robot's dustpan}
+  dish_towel: {home_tol: 0.07, use: wipe, label: dish towel}
+
+crumbs:
+  prefix: crumb_
+  max_left: 1
+  zones:
+    board: {box: [0.46, 0.60, 0.075, 0.45], label: on the near half of the cutting board, via: bowls,
+            said: on the half of the cutting board near me}
+    board_far: {box: [0.60, 0.78, 0.075, 0.45], label: on the far half of the cutting board, via: bowls,
+                said: on the half of the cutting board near you}
+    bowls: {box: [0.46, 0.74, -0.27, 0.075], label: among the bowls and bottles}
+    middle: {box: [0.45, 0.74, -0.53, -0.27], label: in the open middle near the plates, via: bowls}
+  blockers: [sauce_bottle, bowl, plate, utensil, kitchen_tool, bread]
+
+sweep_sets:
+  - {broom: hand_brush, pan: dustpan}
+  - {broom: hand_brush, pan: dustpan_r}
+
+stains:
+  stain_0: {label: ketchup drip beside the ketchup bottle, zone: bowls}
+  stain_1: {label: mustard drip, zone: bowls}
+  stain_2: {label: ketchup drip, zone: middle}
+  board_smear: {label: ketchup on the cutting board, zone: board}
+  board_smear_far: {label: ketchup on the far half of the cutting board,
+                   said: ketchup on the half of the cutting board near you, zone: board_far}
+wipe:
+  coverage: 0.9
+  clear_m: 0.08
+
+fixed: [cutting_board]
+
+align:
+  cutting_board: {yaw_deg: 180, tol_deg: 2.0, with: [board_smear, board_smear_far], pivot_near: dustpan}
+
+robot_feasible: [[at, mayonnaise_2], [at, sauce_bowl_4], [clean, board_smear_far]]
+
+schedule_order: [TakeFromRobot, StackDish/plate, PutAway, DumpBowl, PickUp, StackDish, Sweep, EmptyDustpan, Wipe,
+                 ReturnTool, AlignBoard]

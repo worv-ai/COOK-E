@@ -1,0 +1,240 @@
+version: 1
+variant_id: smores_flat
+thermal_source: configs/tasks/smores/engine/thermal.yaml
+episode_limit_s: {solo: 600, pair: 600, collab: 900}
+decision_interval_s: 0.25
+human_product_guard:
+  enabled: true
+  margin_m: 0.05
+  refresh_s: 0.05
+  linger_s: 2.0
+human_obstruction_recovery:
+  enabled: true
+  rod_clearance_enabled: true
+  world_time_s: 120.0
+  partner_wait_s: 3.0
+  max_clearances: 3
+  max_blockers: 32
+  max_support_candidates: 16
+  max_corridor_samples: 24
+  dependency_depth: 3
+  clearance_m: 0.0002
+  parking_margin_m: 0.002
+  held_routes: {rise_m: 0.12, retreat_m: 0.06}
+  worktop_parking:
+    enabled: true
+    grid_m: 0.02
+    clearance_m: 0.03
+    heater_clearance_m: 0.08
+    robot_clearance_m: 0.10
+    region_clearance_m: 0.02
+    vertical_clearance_m: 0.05
+    surface_tolerance_m: 0.005
+    release_gap_max_m: 0.018
+human_far_base:
+  reach_enabled: true
+  reach_lean_deg: 34.0
+  reach_via_tolerance_m: 0.08
+  reach_max_extra_m: 0.10
+  pull_enabled: true
+  pull_max_m: 0.15
+  pull_cover_margin_m: 0.015
+  pull_clear_margin_m: 0.006
+  pull_board_margin_m: 0.004
+  pull_speed_m_s: 0.15
+  pull_settle_s: 1.0
+  overhang_pull_enabled: true
+  overhang_margin_m: 0.005
+  inhand_level_enabled: true
+  inhand_level_min_deg: 2.0
+  inhand_level_max_deg: 30.0
+  inhand_level_speed_deg_s: 60.0
+  inhand_level_clearance_m: 0.004
+human_held_rod_wait:
+  enabled: true
+  max_s: 12.0
+  urgent_ready_lookahead_s: 12.0
+human_partner_supply:
+  cracker: false
+  chocolate: false
+  skewer: false
+human_source_selection:
+  height_tie_m: 0.001
+control_tick_s: 0.01
+support_provider: plate_floor
+scene_interface:
+  skewer: '{side}_skewer_{k:02d}'
+  marshmallow: '{side}_marshmallow_{k:02d}'
+  preload_weld: '{side}_mount_weld_{k:02d}'
+  skewer_grasp_site: '{side}_skewer_{k:02d}_grasp'
+  marsh_mount_site: '{side}_marshmallow_{k:02d}_mount'
+  rack_site: 'rack_slot_{index:02d}_{key}'
+  assembly_site: 'plating_slot_{index:02d}'
+  assembly_support: flat_board_floor
+  discard_support: putdown_zone
+  board: '{side}_board'
+  holder: '{side}_holder_rail_1'
+  heat_zone_site: grill_heat_zone
+rack_support_geom_prefixes: [grill_rack_near_, grill_rack_far_]
+keep_out_bodies: []
+keep_out_grill_parts: {head: true, knob: true, margin_m: 0.01, head_top_z_m: 0.31}
+rack:
+  clearance_m: 0.010
+  sag_clearance_m: 0.004
+  support_tolerance_m: 0.012
+  target_tolerance_m: 0.010
+  approach_height_m: 0.05
+  hover_height_m: 0.02
+  reach_by_side: {human: [1, 2, 3, 4], robot: [1, 2, 3, 4]}
+  exit_margin_y_m: 0.045
+  hand_top_above_rod_m: 0.135
+  under_head_hover_floor_m: 0.04
+  under_head_lift_floor_m: 0.03
+assembly:
+  broad_face: {enabled: true, max_tilt_deg: 10.0, max_relative_tilt_deg: 10.0}
+  axis_tilt_max_deg: 6.0
+process:
+  chocolate: true
+skills:
+  empty_return_at_worktop: true
+  assembly_tracking_max_position_m: 0.010
+  assembly_tracking_max_rotation_deg: 10.0
+  human_rack_removal_low_grasp:
+    enabled: false
+    tilt_deg: 0.0
+    roll_deg: 5.0
+    approach_above_pinch_m: 0.02
+    pregrasp_back_m: 0.10
+  human_midair_regrasp:
+    enabled: false
+    min_relation_deviation_deg: 15.0
+    free_hand_from_tip_m: 0.02
+    approach_above_m: 0.04
+    rod_hand_rise_m: 0.04
+    rod_hand_away_m: 0.03
+    free_hand_rise_m: 0.06
+  rod_hand_by_side: {robot: r}
+  supply_natural_wrist_sides: [robot]
+  rack_carry_tolerance_m: 0.015
+  pair_rack_grasp_compliance:
+    enabled: true
+    max_reference_grasp_shift_m: 0.035
+    max_reference_rotation_deg: 20.0
+  pair_rack_align_lateral_m: 0.05
+  rack_carry_waypoint_trust_rad_by_side: {robot: 0.1}
+  rack_place_tolerance_by_side: {robot: 0.010}
+  human_paddle_pinch_toward_tip_m: 0.0
+  supply_wrist_at: after_clearance_raise
+  material_raise_m: 0.03
+  material_carry_clear_m: 0.06
+  grasp_align_lateral_m: 0.05
+  rack_removal_pinch_m: [0.0, 0.0]
+  rack_removal_closure_travel_m: [0.037, -0.019, -0.014]
+  retrieval_rest_max_pull_m: 0.12
+  retrieval_rest_trunk_weight: 2.0
+  turn_pull_toward_person_m: 0.18
+  long_walk_split_m: 0.6
+  pre_turn_walk_piece_m: 0.2
+  put_back_slowdown: 3.0
+  assembly_lower_slowdown: 3.0
+  assembly_low_rod_lift_rel_z_m: 0.10
+  assembly_low_rod_lift_clearance_m: 0.02
+  assembly_low_rod_lift_max_rel_z_m: 0.16
+  assembly_final_alignment_max_translation_m: 0.025
+  assembly_final_alignment_max_rotation_deg: 12.0
+  assembly_final_alignment_speed_m_s: 0.030
+  material_parking_final_alignment_max_translation_m: 0.020
+  material_parking_final_alignment_max_rotation_deg: 5.0
+  material_parking_final_alignment_speed_m_s: 0.030
+  lower_layer_realign_min_m: 0.003
+  lower_layer_realign_max_m: 0.025
+  lower_layer_realign_step_m: 0.001
+  lower_layer_realign_step_s: 0.03
+  lower_layer_realign_min_tilt_deg: 2.0
+  lower_layer_realign_max_tilt_deg: 20.0
+  lower_layer_realign_turn_deg_s: 30.0
+  lower_layer_realign_min_seat_m: 0.0015
+  lower_layer_realign_max_seat_m: 0.010
+  lower_layer_realign_settle_s: 1.0
+robot_grasp:
+  rack:
+    arm: right
+    from_end_m: {blunt_own: 0.010, pointed_other: 0.020}
+    per_slot:
+      1: [45, -25]
+      2: [45, 0]
+      3: [30, 0]
+      4: [45, 25]
+  supply:
+    arm: left
+    tilt_deg: 30
+    yaw_deg: 180
+    from_end_m: [0.020, 0.035, 0.055]
+claims:
+  capacity: {centre_hold: 1}
+  centre_for_skewers: false
+durations:
+  RecoverReleasedSkewer: 8.0
+  TakeOffSmoresLayer: 7.0
+  ParkHeldMaterial: 8.0
+  ParkHeldSkewer: 8.0
+  TakeLoadedSkewer: 5.0
+  PlaceOnRack: 6.0
+  RemoveFromRack: 5.6205
+  PlaceBottomCracker: 7.0
+  PlaceChocolate: 7.0
+  AssembleSkewer: 7.0
+  PlaceTopCracker: 7.0
+  DiscardSkewer: 8.0
+admission_s:
+  TakeLoadedSkewer: 5.0
+  PlaceOnRack: 8.0
+  RemoveFromRack: 5.6205
+  RemoveExit: 5.6205
+  PlaceBottomCracker: 8.0
+  PlaceChocolate: 7.2
+  AssembleSkewer: 7.0
+  PlaceTopCracker: 8.0
+  DiscardSkewer: 8.0
+duration_provenance: v3 authored + C timeline observations (solo/HH)
+policy:
+  priority: [urgent_retrieval, finish_held_chain, ready_top, base_preparation, take_loaded]
+  retrieval_margin_s: 10
+  retrieve_from_dose_s: 40
+  retrieval_selection: urgent_or_no_other_admitted_work
+  retrieval_decision_slack_s: 2.0
+  policy_provenance: opportunity-based retrieval and conservative receiving-base projection
+  fixed_roles: false
+  reheat: intact_underdone
+  heating_requires_base: receiving_base_projected_before_retrieval_deadline
+  heat_early: true
+  base_projection: actor_interleaved_edf
+  ties: [deadline, item_id, actor_id]
+  near_actor:
+    enabled: true
+    tasks: [PlaceTopCracker]
+    distance: measured_mobile_base_xy_to_plating_mount_xy
+    distance_key: after_priority_deadline_before_stable_target_task_ids
+    min_advantage_m: 0.02
+    max_peer_busy_s: 0.0
+    max_yield_s: 0.5
+    provenance: authored_initial free-only shared top preference; preserves the retrieval policy, held chains and solo
+  near_slot:
+    enabled: true
+    tasks: [PlaceBottomCracker, PlaceChocolate, AssembleSkewer]
+    distance: measured_mobile_base_xy_to_plating_mount_xy
+    distance_key: after_priority_deadline_before_stable_target_task_ids
+    apply_when: at_least_two_actors
+    provenance: nearest eligible base and assembly slot within the existing priority and deadline
+  makespan_optimisation: false
+  pair_retrieved_peer_first:
+    enabled: true
+    tasks: [PlaceBottomCracker, PlaceChocolate, PlaceTopCracker]
+    apply_when: two_humans_only
+    trigger: measured_held_rod_valid_first_heat_exit_and_unclaimed_ready_base
+    yield_when: new_board_work_would_block_all_currently_free_receiving_bases
+    provenance: Two-person retrieval preserves existing claims and running work
+metrics:
+  official_auc_s_b: {status: unavailable, reason: matched remaining-work calibration deferred}
+  record: [success, completion_s, native_goal_evidence, heat_sessions, falls, replacements, actor_work_s,
+           actor_wait_s]

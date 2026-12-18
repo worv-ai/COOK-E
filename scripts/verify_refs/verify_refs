@@ -1,0 +1,218 @@
+#!/bin/bash
+# verify_refs: rerun the benchmark's free human references (H = one scripted person, H-H = two; State Engine people,
+# no model, no API key) and check them against a frozen per-seed reference file (configs/references/refs-*.json).
+#
+#   verify_refs run     --commit SHA --out DIR [--tasks "canape smores"] [--seeds "0 1"] [--conds "solo pair"]
+#                       [--env-file FILE] [--python PY] [--variant FILE] [--repo GIT_DIR] [--submit CMD] [--dry-run]
+#                       [--force]
+#        one episode per task x seed x condition (tasks.tsv; the seeds are configs/benchmark/references.yaml's),
+#        each in a fresh clone of SHA (ref_run.sh). Default: one after another on this machine (exit 1 when any
+#        run fails; the others still run). --submit hands each
+#        episode to a batch system instead: CMD is the submit command, with {name} and {hours} filled in, e.g.
+#        --submit 'sbatch --parsable -J {name} -c 2 --mem 16G --time {hours}:00:00 -o LOGS/%x-%j.log'
+#        (any site flags, such as an account or a partition, go in CMD). Each episode DIR/<short>-<cond>-s<seed> is a
+#        link to the attempt reserved for it, DIR/.attempts/<short>-<cond>-s<seed>.<token>/{commit.txt,env.json,
+#        digest.json,traj/,run.tar}: reserved before the run starts or is submitted, written only by that run. A run set
+#        belongs to one commit: a DIR made at another commit, or holding an episode recorded at another commit, is
+#        refused before anything is written, also with --force (use a new --out per commit). Episodes already recorded
+#        at SHA are kept (resume); --force reserves a new attempt and removes the old one (an old run still queued or
+#        going then discards its result: SUPERSEDED).
+#   verify_refs score   --commit SHA --out DIR [--fruit-skill GLOB] [--env-file FILE] [--python PY] [--submit CMD]
+#        the repository's own scorers on the reruns (each seed's H and H-H against themselves): DIR/scores.json.
+#   verify_refs check   --published REFS.json --out DIR [--scores DIR/scores.json] [--only-present] [--commit SHA]
+#        PASS/FAIL per run: sim_s, success, completion, physics-state hash, AUC, S, B (the paper's human burden) and
+#        progress curve.
+#        Exit 1 on any FAIL, any MISSING run (with --only-present: any run `run` was asked for, OUT/requested.tsv),
+#        zero runs checked, a published row without a score row (--physics-only skips the scores), a set without
+#        commit.txt, an episode recorded at another commit than the set, or a set not made at --commit SHA.
+#   verify_refs publish --commit SHA --out DIR [--scores DIR/scores.json] > configs/references/refs-<sha9>.json
+#        the frozen per-seed reference file a release ships (format verify_refs/3, see configs/references/README.md).
+#   verify_refs compare DIR_A DIR_B [...] [--scores ...] [--json OUT]
+#        cross-machine comparison: bit-identical / same score with float drift / different outcome.
+#
+# --env-file: a bash file of machine settings sourced in every run after the behaviour switches are cleared, for
+# example: PY=/path/to/.venv-benchmark/bin/python  MUJOCO_GL=osmesa  ROBOCASA_ROOT=...
+# COOKE_RUNTIME=...  PAIR_FONT=...  PAIR_FFMPEG=...  (requirements/benchmark.txt is the reference environment).
+# Bit-exact only on the same run-time dispatch (CPU level, or the same variants/*.env pin): see the file's "dispatch".
+set -euo pipefail
+V=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+cmd=${1:-}; [ -n "$cmd" ] && shift || { sed -n '2,30p' "$0"; exit 2; }
+abs() { (cd "$(dirname "$1")" && echo "$(pwd)/$(basename "$1")"); }
+REPO_DEFAULT=$(git -C "$V" rev-parse --show-toplevel)
+
+case "$cmd" in
+run)
+  COMMIT= OUT= TASKS= SEEDS= CONDS="solo pair" ENVF= PYB= VAR= REPO=$REPO_DEFAULT SUBMIT= DRY=0 FORCE=0
+  while [ $# -gt 0 ]; do case "$1" in
+    --commit) COMMIT=$2; shift;; --out) OUT=$2; shift;; --tasks) TASKS=$2; shift;; --seeds) SEEDS=$2; shift;;
+    --conds) CONDS=$2; shift;; --env-file) ENVF=$(abs "$2"); shift;; --python) PYB=$2; shift;;
+    --variant) VAR=$(abs "$2"); shift;; --repo) REPO=$(abs "$2"); shift;; --submit) SUBMIT=$2; shift;;
+    --dry-run) DRY=1;; --force) FORCE=1;; *) echo "unknown option $1"; exit 2;; esac; shift; done
+  [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "--commit needs the full 40-hex sha"; exit 2; }
+  [ -n "$OUT" ] || { echo "--out DIR needed"; exit 2; }
+  read -r -a tasks_filter <<< "$TASKS"
+  read -r -a seeds_filter <<< "$SEEDS"
+  read -r -a conds_filter <<< "$CONDS"
+  declare -A valid_task=() matched_seed=() matched_task=() selected=()
+  todo=()
+  for cond in "${conds_filter[@]}"; do
+    case "$cond" in solo|pair) ;; *) echo "unknown --conds value: $cond"; exit 2;; esac
+  done
+  includes() {
+    local wanted=$1 entry; shift
+    for entry in "$@"; do [ "$entry" != "$wanted" ] || return 0; done
+    return 1
+  }
+  while IFS=$'\t' read -r task short seeds hrs solo pair; do
+    case "$task" in ''|'#'*) continue;; esac
+    valid_task[$task]=1
+    [ ${#tasks_filter[@]} = 0 ] || includes "$task" "${tasks_filter[@]}" || continue
+    read -r -a official <<< "$seeds"
+    candidates=("${seeds_filter[@]}")
+    if [ ${#candidates[@]} = 0 ]; then candidates=("${official[@]}"); fi
+    for seed in "${candidates[@]}"; do
+      includes "$seed" "${official[@]}" || continue
+      matched_seed[$seed]=1; matched_task[$task]=1
+      for cond in "${conds_filter[@]}"; do
+        key=$short-$cond-s$seed
+        [ -z "${selected[$key]:-}" ] || continue
+        selected[$key]=1
+        args=$solo; [ "$cond" = pair ] && args=$pair
+        todo+=("$short-$cond"$'\t'"$seed"$'\t'"$hrs"$'\t'"$args")
+      done
+    done
+  done < "$V/tasks.tsv"
+  for task in "${tasks_filter[@]}"; do
+    [[ "$task" =~ ^[a-z][a-z-]*$ ]] || { echo "invalid task name"; exit 2; }
+    [ -n "${valid_task[$task]:-}" ] || { echo "unknown --tasks value: $task"; exit 2; }
+    [ -n "${matched_task[$task]:-}" ] || { echo "no selected seed applies to $task"; exit 2; }
+  done
+  for seed in "${seeds_filter[@]}"; do
+    [[ "$seed" =~ ^[0-9]+$ ]] || { echo "invalid seed"; exit 2; }
+    [ -n "${matched_seed[$seed]:-}" ] || { echo "no selected task accepts seed $seed"; exit 2; }
+  done
+  [ ${#todo[@]} -gt 0 ] || { echo "FAILED: no run matched the request"; exit 2; }
+  check_commit() {
+    setc=$([ -f "$OUT/commit.txt" ] && head -n1 "$OUT/commit.txt" | awk '{print $1}' || true)
+    refuse=0
+    if [ -n "$setc" ] && [ "$setc" != "$COMMIT" ]; then
+      echo "REFUSED: $OUT holds a run set made at commit $setc, not the requested $COMMIT."
+      refuse=1
+    fi
+    for d in "$OUT"/*-s*/; do
+      [ -d "$d" ] || continue
+      ec=$(awk '{print $1; exit}' "$d/commit.txt" 2>/dev/null || true)
+      if { [ -n "$ec" ] && [ "$ec" != "$COMMIT" ]; } || { [ -z "$ec" ] && [ "$setc" != "$COMMIT" ]; }; then
+        echo "REFUSED: $(basename "$d") in $OUT was recorded at commit ${ec:-unknown (no commit.txt)}, not $COMMIT."
+        refuse=1
+      fi
+    done
+    if [ $refuse = 1 ]; then
+      echo "A run set holds one commit: use a new --out folder for each commit (--force reruns episodes of the same commit only)."
+      exit 1
+    fi
+  }
+  if [ $DRY = 0 ]; then
+    mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
+    # A legacy set can lack .lock. Refuse a foreign legacy set without creating a file there.
+    [ -e "$OUT/.lock" ] || check_commit
+    exec 9<>"$OUT/.lock"
+    flock -x 9
+    check_commit
+    if [ -z "$setc" ]; then
+      tmp=$(mktemp "$OUT/.commit.XXXXXXXX")
+      printf '%s\n' "$COMMIT" > "$tmp"
+      chmod =rw "$tmp"
+      mv -f "$tmp" "$OUT/commit.txt"
+    fi
+    tmp=$(mktemp "$OUT/.requested.XXXXXXXX")
+    { if [ -e "$OUT/requested.tsv" ]; then cat "$OUT/requested.tsv"; fi
+      printf '%s\n' "${todo[@]}" | cut -f1,2
+    } | awk '!seen[$0]++' > "$tmp"
+    if [ -f "$OUT/requested.tsv" ] && cmp -s "$tmp" "$OUT/requested.tsv"; then
+      rm -f "$tmp"
+    else
+      if [ -f "$OUT/requested.tsv" ]; then chmod --reference="$OUT/requested.tsv" "$tmp"; else chmod =rw "$tmp"; fi
+      mv -f "$tmp" "$OUT/requested.tsv"
+    fi
+    exec 9>&-
+  else
+    OUT=$(realpath -m -- "$OUT")
+    check_commit
+  fi
+  n=0 failed=0
+  for e in "${todo[@]}"; do
+    IFS=$'\t' read -r name seed hrs args <<< "$e"; d="$OUT/$name-s$seed"
+    if [ $DRY = 0 ]; then
+      exec 9<>"$OUT/.lock"
+      flock -x 9
+    fi
+    if [ -e "$d" ]; then
+      if [ $FORCE = 0 ]; then  # (step 2: it is this commit's, or a run of it without commit.txt yet)
+        echo "skip $name seed $seed (exists at this commit$([ -f "$d/digest.json" ] || echo ', no digest yet: running or failed'); --force reruns)"
+        if [ $DRY = 0 ]; then
+          if [ -e "$d/submit_failed" ] || { [ -f "$d/exit_code" ] && [ "$(cat "$d/exit_code")" != 0 ]; }; then
+            echo "FAILED: a previous attempt for $name seed $seed failed; use --force to retry"
+            failed=$((failed+1))
+          fi
+          exec 9>&-
+        fi
+        continue
+      fi
+      echo "rerun $name seed $seed (new attempt; a run of the old one, queued or going, discards its result)"
+    fi
+    # reserve the attempt before the run starts or is submitted: its folder and commit.txt, then the episode link
+    # switched to it in one rename under the set's .lock (see score.sh); the old attempt (or an old-style episode
+    # folder) is removed afterwards
+    att=$name-s$seed.0
+    if [ $DRY = 0 ]; then
+      tok=$(od -An -N12 -tx1 /dev/urandom | tr -d ' \n'); [[ "$tok" =~ ^[0-9a-f]{24}$ ]] || { echo "no run token"; exit 2; }
+      att=$name-s$seed.$tok
+      mkdir -p "$OUT/.attempts/$att"
+      printf '%s run %s variant %s\n' "$COMMIT" "$tok" "'$VAR'" > "$OUT/.attempts/$att/commit.txt"
+      old=$(readlink "$d" 2>/dev/null || true)
+      [ -L "$d" ] || [ ! -e "$d" ] || rm -rf "$d"
+      ln -s ".attempts/$att" "$OUT/.link.$tok"
+      mv -Tf "$OUT/.link.$tok" "$d"
+      case "$old" in .attempts/"$name-s$seed".*[!/]) [[ "$old" == */*/* || "$old" == *..* ]] || rm -rf "${OUT:?}/$old";; esac
+      exec 9>&-
+    fi
+    envs=(VR_DIR="$V" COMMIT="$COMMIT" NAME="$name" SEED="$seed" ARGS="$args" OUTDIR="$OUT" REPO="$REPO" ENV_FILE="$ENVF"
+          VARIANT_FILE="$VAR" ATTEMPT="$att" ${PYB:+PY="$PYB"})
+    if [ -z "$SUBMIT" ]; then
+      echo "local: $name seed $seed"
+      if [ $DRY = 0 ] && ! env "${envs[@]}" bash "$V/ref_run.sh" > "$OUT/$name-s$seed.log" 2>&1; then
+        echo "FAILED: $name seed $seed (see $OUT/$name-s$seed.log)"; failed=$((failed+1))
+      fi
+    else
+      sub=${SUBMIT//\{name\}/vr-$name-s$seed}; sub=${sub//\{hours\}/$hrs}
+      if [ $DRY = 1 ]; then echo "${envs[*]} $sub $V/ref_run.sh"; else
+        if J=$(env "${envs[@]}" $sub "$V/ref_run.sh") && [ -n "$J" ]; then echo "$J vr-$name-s$seed" | tee -a "$OUT/jobs.txt"
+        else
+          echo "FAILED to submit $name seed $seed"; failed=$((failed+1))
+          [ ! -d "$OUT/.attempts/$att" ] || touch "$OUT/.attempts/$att/submit_failed" || :
+        fi; fi
+    fi
+    n=$((n+1))
+  done
+  echo "$n runs -> $OUT"
+  [ $failed = 0 ] || { echo "FAILED: $failed selected runs failed or could not be submitted"; exit 1; }
+  ;;
+score)
+  COMMIT= OUT= ENVF= PYB= REPO=$REPO_DEFAULT SUBMIT= FRUIT_SKILL=
+  while [ $# -gt 0 ]; do case "$1" in
+    --commit) COMMIT=$2; shift;; --out) OUT=$2; shift;; --fruit-skill) FRUIT_SKILL=$2; shift;;
+    --env-file) ENVF=$(abs "$2"); shift;; --python) PYB=$2; shift;; --repo) REPO=$(abs "$2"); shift;;
+    --submit) SUBMIT=$2; shift;; *) echo "unknown option $1"; exit 2;; esac; shift; done
+  [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "--commit needs the full 40-hex sha"; exit 2; }
+  OUT=$(cd "$OUT" && pwd)
+  envs=(VR_DIR="$V" COMMIT="$COMMIT" SETS="$OUT" REPO="$REPO" ENV_FILE="$ENVF" FRUIT_SKILL="$FRUIT_SKILL" ${PYB:+PY="$PYB"})
+  if [ -z "$SUBMIT" ]; then env "${envs[@]}" bash "$V/score.sh" || { echo "FAILED: scoring (exit $?)"; exit 1; }
+  else sub=${SUBMIT//\{name\}/vr-score}; sub=${sub//\{hours\}/3}
+    env "${envs[@]}" $sub "$V/score.sh" || { echo "FAILED to submit the scoring"; exit 1; }; fi
+  ;;
+check|publish|compare)
+  exec python3 -I "$V/refdigest.py" "$cmd" "$@"
+  ;;
+*) echo "unknown command $cmd"; exit 2;;
+esac

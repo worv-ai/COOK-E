@@ -1,0 +1,14 @@
+version: 1
+task:
+  scene: configs/tasks/sandwich/scene.yaml
+  recipe: configs/tasks/sandwich/recipe.yaml
+limits:
+  simulation_s: 150
+  wall_minutes: 60
+  success_hold_s: 2
+schedule:
+  human:
+    order: [PressToasterLever, ToastBread, TakeOff, TakeToastOut]
+recording:
+  state_hz: 10
+  preview_hz: 0.5

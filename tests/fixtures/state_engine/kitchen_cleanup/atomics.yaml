@@ -1,0 +1,68 @@
+version: 2
+recovery_profiles:
+  pick_place: {strategy: pick_place, max_attempts: 2, active_time_s: 90.0, max_clearances: 0, effect_predicates: [at]}
+  dump: {strategy: pick_place, max_attempts: 2, active_time_s: 90.0, max_clearances: 0, effect_predicates: [empty]}
+  sweep: {strategy: pick_place, max_attempts: 2, active_time_s: 120.0, max_clearances: 0, effect_predicates: [swept]}
+  wipe: {strategy: pick_place, max_attempts: 2, active_time_s: 90.0, max_clearances: 0, effect_predicates: [clean]}
+  tool: {strategy: pick_place, max_attempts: 2, active_time_s: 60.0, max_clearances: 0,
+         effect_predicates: [tool_returned]}
+atomics:
+  PutAway:
+    pre: []
+    success: ['released({item})', 'at({item}, {dest})']
+    duration: 1.0
+    recovery: pick_place
+  DumpBowl:
+    pre: ['has_leftovers({item})']
+    success: ['empty({item})', 'released({item})']
+    duration: 1.0
+    recovery: dump
+  PickUp:
+    pre: ['spilled({item})']
+    success: ['released({item})', 'at({item}, {dest})']
+    duration: 1.0
+    recovery: pick_place
+  StackDish:
+    pre: ['empty({item})']
+    success: ['released({item})', 'at({item}, {dest})']
+    duration: 1.0
+    recovery: pick_place
+  PickCrumb:
+    pre: ['loose({item})']
+    success: ['collected({item})']
+    duration: 1.0
+  Sweep:
+    pre: ['cleared({zone})', {when: lane, then: ['cleared({lane})']}]
+    success: ['swept({zone})']
+    duration: 1.0
+    recovery: sweep
+  EmptyDustpan:
+    pre: ['loaded({item})']
+    success: ['empty({item})', 'released({item})']
+    duration: 1.0
+    recovery: dump
+  Wipe:
+    pre: ['spot_clear({stain})', {when: zone, then: ['swept({zone})']}]
+    success: ['clean({stain})']
+    duration: 1.0
+    recovery: wipe
+  ReturnTool:
+    pre: [{when: in_hand, else: ['tool_done({tool})']}]
+    success: ['released({tool})', 'tool_returned({tool})']
+    duration: 1.0
+    recovery: tool
+  PassTool:
+    pre: [{when: after, then: ['swept({after})']}]
+    success: ['released({tool})', 'at({tool}, {dest})']
+    duration: 1.0
+  TakeFromRobot:
+    pre: ['held({item}, robot)']
+    success:
+      - when: in_hand
+        then: ['held({item}, {actor})']
+        else: ['released({item})', {when: dest, then: ['tool_returned({item})']}]
+    duration: 1.0
+  AlignBoard:
+    pre: ['swept(board)', 'swept(board_far)', 'clean(board_smear)']
+    success: ['aligned({item})']
+    duration: 1.0

@@ -1,0 +1,25 @@
+{
+ "id": "custom/spread_jar/blueberry_jam",
+ "names": [
+  "blueberry jam jar",
+  "open jar",
+  "spread jar"
+ ],
+ "mass": 0.28,
+ "spread": {
+  "kind": "blueberry_jam",
+  "fill": 0.7
+ },
+ "interior": {
+  "floor_z": -0.0415,
+  "top_z": 0.0435,
+  "floor_r": 0.028,
+  "top_r": 0.028
+ },
+ "size_m": [
+  0.0708,
+  0.0708,
+  0.095
+ ],
+ "made_by": "scripts/tools/make_sandwich_condiments.py"
+}

@@ -1,0 +1,72 @@
+{
+  "timing": "free",
+  "episode": {
+    "video": false
+  },
+  "conditions": {
+    "solo": {
+      "runner": "scripts/run/cleanup/cleanup_run.py",
+      "people": 1,
+      "human_policy": "engine",
+      "robot": null
+    },
+    "pair": {
+      "runner": "scripts/run/cleanup/cleanup_run.py",
+      "people": 2,
+      "human_policy": "engine",
+      "robot": null
+    },
+    "collab": {
+      "runner": "scripts/run/cleanup/cleanup_collab.py",
+      "people": 1,
+      "human_policy": "qwen",
+      "robot": "gemini-openrouter"
+    },
+    "pair-qwen": {
+      "runner": "scripts/run/cleanup/cleanup_pair_qwen.py",
+      "people": 2,
+      "human_policy": "qwen",
+      "robot": null
+    }
+  },
+  "human": {
+    "endpoint": "local",
+    "openrouter": {
+      "model": "qwen/qwen3.5-27b",
+      "reasoning": "on",
+      "max_tokens": 32768,
+      "send_seed": false,
+      "provider": {
+        "order": [
+          "alibaba",
+          "deepinfra"
+        ],
+        "only": [
+          "alibaba",
+          "deepinfra"
+        ],
+        "allow_fallbacks": true
+      },
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "presence_penalty": 1.5
+      },
+      "max_calls": 800,
+      "max_cost_usd": 2.0,
+      "timeout_s": 300
+    }
+  },
+  "robot": {
+    "calls": 900,
+    "max_cost_usd": 0,
+    "cache_mode": "implicit",
+    "on_robot_end": "continue",
+    "history_turns": 40,
+    "history_step": 20,
+    "image_turns": 1,
+    "effort": "medium",
+    "openrouter_provider": "google-ai-studio"
+  }
+}

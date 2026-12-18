@@ -1,0 +1,11 @@
+version: 1
+name: pi05+planner
+track: vla
+description: >-
+  The paper's pi0.5 VLA (helen9975/pi05-molmoact-yam) with its planner: the person's Qwen 3.5 27B reads the State Engine task state and instructs the
+  VLA with instruct_vla, thinking off (configs/benchmark/settings.yaml agents.pi05+planner, on OpenRouter, paid).
+  Serve the VLA with scripts/vla_servers/serve_pi05.py on one GPU (README, "VLA policy").
+vla:
+  endpoint: http://127.0.0.1:8202/act
+  profile: pi05
+  with: planner

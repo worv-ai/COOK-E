@@ -1,0 +1,14 @@
+{
+ "id": "custom/cheese/slice",
+ "names": [
+  "cheese slice",
+  "cheddar slice"
+ ],
+ "mass": 0.02,
+ "size_m": [
+  0.085,
+  0.085,
+  0.0025
+ ],
+ "made_by": "scripts/tools/make_sandwich_condiments.py"
+}

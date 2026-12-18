@@ -1,0 +1,9 @@
+version: 1
+name: demo-agent
+track: agent
+description: >-
+  A free stand-in agent on an OpenAI-compatible endpoint that answers every act call with "hold still"
+  (cooke/submission/mock_servers.py). Start it with `python scripts/run/cooke_submission.py mock-server --port 8302`.
+agent:
+  endpoint: http://127.0.0.1:8302/api/v1
+  model: cooke/demo-hold-still

@@ -1,0 +1,59 @@
+room:
+  floor:
+    - name: floor
+      type: floor
+      size: [2.25, 2.15, 0.02]
+      pos: [0, 0.45, 0]
+  walls:
+    - name: human_rear_wall
+      type: wall
+      size: [2.25, 1.05, 0.02]
+      pos: [0, 2.6, 1.05]
+    - name: robot_rear_wall
+      type: wall
+      wall_side: front
+      size: [2.25, 1.05, 0.02]
+      pos: [0, -1.7, 1.05]
+    - name: left_wall
+      type: wall
+      wall_side: left
+      size: [2.15, 1.05, 0.02]
+      pos: [-2.25, 0.45, 1.05]
+
+island:
+  worktops:
+    - name: preparation_counter
+      type: counter
+      pos: [0, -0.05, 0.475]
+      size: [1.4, 1.1, 0.95]
+      top_thickness: 0.05
+      hollow: [true, true]
+      overhang: 0
+      island_only: true
+
+hri:
+  id: 68
+  name: RoboDojo table, 1.40 x 1.10 m
+  description: 'RoboDojo''s Isaac table setting: one 1.40 x 1.10 m mahogany slab, top 0.95 m (scripted_tasks.COUNTER_TOP),
+    RoboDojo''s two-arm rig (ARX X5 or I2RT YAM, bases 0.60 m apart) on the table at RoboDojo''s base line, the human (GR1)
+    at RoboDojo''s human pelvis across the table. Kitchen frame = RoboDojo''s world frame.'
+  dimensions_note: 'Metres, kitchen frame = RoboDojo world (z up from the floor). Table: RoboDojo Table record scale [1.4,
+    1.1, 0.05] at (0, -0.05), top 0.95 (raised from RoboDojo''s 0.765 by 0.185 as every scripted collab task raises it,
+    with the arm roots and the head camera). robot_rig_pose: the midpoint of RoboDojo''s dual-arm bases (env_cfg/robot/dual_x5.yml
+    (-/+0.3, -0.45)) on the table top, rig +x toward the human (+y, yaw +pi/2). robot_rig_stand false: RoboDojo''s scripted
+    collab layouts have no head-camera stand (scripted_tasks.write_layouts copies only the basket into Geometry) and the
+    cam_head pose alone is RoboDojo''s (camera_config.yml, raised with the table). human_pose: RoboDojo''s human pelvis
+    (0, 0.70) (human_eef.HumanEef stand_xy, build_human_partner stand_y) less the compiler''s 0.25 m approach (hri_kitchen.DEFAULT_COUNTER_APPROACH),
+    facing -y (yaw -pi: the GR1 heading is yaw + pi/2). counter_tops: RoboDojo''s table material (Assets/Material/material_0122,
+    OmniPBR Mahogany_Planks on the cube''s 0..1 UVs), drawn once over the whole top as Isaac maps it (texuniform false,
+    texrepeat 1 1; hri_kitchen.apply_counter_tops).'
+  robot_base_pose: [0.0, -0.45, 0.95, 1.5707963267948966]
+  robot_rig_pose: [0.0, -0.45, 0.95, 1.5707963267948966]
+  robot_rig_stand: false
+  human_pose: [0.0, 0.95, 0, -3.141592653589793]
+  counter_tops:
+    preparation_counter_island:
+      texture: third_party/RoboDojo/Assets/Material/material_0122/Mahogany_Planks_BaseColor.png
+      texrepeat: [1, 1]
+      texuniform: false
+  zones: []

@@ -1,0 +1,15 @@
+{
+ "id": "custom/coffee_spot/spill_4",
+ "names": [
+  "coffee spill",
+  "coffee stain"
+ ],
+ "stain": "coffee",
+ "mass": 0.002,
+ "size_m": [
+  0.0449,
+  0.0427,
+  0.001
+ ],
+ "made_by": "scripts/tools/make_cleanup_props.py"
+}

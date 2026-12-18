@@ -1,0 +1,23 @@
+{
+ "id": "custom/spreader/butter_knife",
+ "names": [
+  "butter knife",
+  "spreader",
+  "table knife"
+ ],
+ "mass": 0.04,
+ "spread_tool": {
+  "tip": [
+   0.0675,
+   0.0,
+   -0.005
+  ],
+  "radius": 0.02
+ },
+ "size_m": [
+  0.195,
+  0.0173,
+  0.013
+ ],
+ "made_by": "scripts/tools/make_sandwich_condiments.py"
+}

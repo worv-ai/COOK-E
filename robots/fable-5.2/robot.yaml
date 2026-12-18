@@ -1,0 +1,6 @@
+version: 1
+name: fable-5.2
+track: agent
+description: The paper's fable-5.2 agent (configs/benchmark/settings.yaml agents.fable-5.2), through OpenRouter (paid).
+agent:
+  settings_agent: fable-5.2

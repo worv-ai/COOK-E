@@ -1,0 +1,154 @@
+<mujoco model="skewer_holder">
+  <asset>
+    <texture type="2d" name="cup_tex" file="visual/cup.png" />
+    <material name="cup_mat" texture="cup_tex" rgba="1 1 1 1" specular="0.5" shininess="0.6" reflectance="0.02" />
+    <mesh name="cup_mesh" file="visual/cup.obj" />
+    <texture type="2d" name="insert_tex" file="visual/insert.png" />
+    <material name="insert_mat" texture="insert_tex" rgba="1 1 1 1" specular="0.1" shininess="0.2" reflectance="0.0" />
+    <mesh name="insert_mesh" file="visual/insert.obj" />
+  </asset>
+  <worldbody>
+    <body name="object">
+      <geom type="mesh" mesh="cup_mesh" material="cup_mat" group="1" contype="0" conaffinity="0" density="0" />
+      <geom type="mesh" mesh="insert_mesh" material="insert_mat" group="1" contype="0" conaffinity="0" density="0" />
+      <geom name="foot" type="cylinder" size="0.058 0.003" pos="0 0 0.003" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" />
+      <geom name="floor" type="cylinder" size="0.046 0.002" pos="0 0 0.008" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" />
+      <geom name="slot0_0" type="box" size="0.00075 0.00216 0.0040" pos="0.04175 0.00000 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="1.000000 0 0 0.000000" />
+      <geom name="slot0_1" type="box" size="0.00075 0.00216 0.0040" pos="0.04036 0.00336 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.923880 0 0 0.382683" />
+      <geom name="slot0_2" type="box" size="0.00075 0.00216 0.0040" pos="0.03700 0.00475 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.707107 0 0 0.707107" />
+      <geom name="slot0_3" type="box" size="0.00075 0.00216 0.0040" pos="0.03364 0.00336 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.382683 0 0 0.923880" />
+      <geom name="slot0_4" type="box" size="0.00075 0.00216 0.0040" pos="0.03225 0.00000 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.000000 0 0 1.000000" />
+      <geom name="slot0_5" type="box" size="0.00075 0.00216 0.0040" pos="0.03364 -0.00336 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.382683 0 0 0.923880" />
+      <geom name="slot0_6" type="box" size="0.00075 0.00216 0.0040" pos="0.03700 -0.00475 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.707107 0 0 0.707107" />
+      <geom name="slot0_7" type="box" size="0.00075 0.00216 0.0040" pos="0.04036 -0.00336 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.923880 0 0 0.382683" />
+      <geom name="pocket0_0" type="box" size="0.00075 0.00206 0.0030" pos="0.02725 0.00000 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="1.000000 0 0 0.000000" />
+      <geom name="pocket0_1" type="box" size="0.00075 0.00206 0.0030" pos="0.02563 0.00281 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.866025 0 0 0.500000" />
+      <geom name="pocket0_2" type="box" size="0.00075 0.00206 0.0030" pos="0.02238 0.00281 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.500000 0 0 0.866025" />
+      <geom name="pocket0_3" type="box" size="0.00075 0.00206 0.0030" pos="0.02075 0.00000 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.000000 0 0 1.000000" />
+      <geom name="pocket0_4" type="box" size="0.00075 0.00206 0.0030" pos="0.02237 -0.00281 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.500000 0 0 0.866025" />
+      <geom name="pocket0_5" type="box" size="0.00075 0.00206 0.0030" pos="0.02563 -0.00281 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.866025 0 0 0.500000" />
+      <geom name="slot1_0" type="box" size="0.00075 0.00216 0.0040" pos="0.03091 0.02616 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="1.000000 0 0 0.000000" />
+      <geom name="slot1_1" type="box" size="0.00075 0.00216 0.0040" pos="0.02952 0.02952 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.923880 0 0 0.382683" />
+      <geom name="slot1_2" type="box" size="0.00075 0.00216 0.0040" pos="0.02616 0.03091 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.707107 0 0 0.707107" />
+      <geom name="slot1_3" type="box" size="0.00075 0.00216 0.0040" pos="0.02280 0.02952 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.382683 0 0 0.923880" />
+      <geom name="slot1_4" type="box" size="0.00075 0.00216 0.0040" pos="0.02141 0.02616 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.000000 0 0 1.000000" />
+      <geom name="slot1_5" type="box" size="0.00075 0.00216 0.0040" pos="0.02280 0.02280 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.382683 0 0 0.923880" />
+      <geom name="slot1_6" type="box" size="0.00075 0.00216 0.0040" pos="0.02616 0.02141 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.707107 0 0 0.707107" />
+      <geom name="slot1_7" type="box" size="0.00075 0.00216 0.0040" pos="0.02952 0.02280 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.923880 0 0 0.382683" />
+      <geom name="pocket1_0" type="box" size="0.00075 0.00206 0.0030" pos="0.02022 0.01697 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="1.000000 0 0 0.000000" />
+      <geom name="pocket1_1" type="box" size="0.00075 0.00206 0.0030" pos="0.01860 0.01979 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.866025 0 0 0.500000" />
+      <geom name="pocket1_2" type="box" size="0.00075 0.00206 0.0030" pos="0.01535 0.01979 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.500000 0 0 0.866025" />
+      <geom name="pocket1_3" type="box" size="0.00075 0.00206 0.0030" pos="0.01372 0.01697 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.000000 0 0 1.000000" />
+      <geom name="pocket1_4" type="box" size="0.00075 0.00206 0.0030" pos="0.01535 0.01416 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.500000 0 0 0.866025" />
+      <geom name="pocket1_5" type="box" size="0.00075 0.00206 0.0030" pos="0.01860 0.01416 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.866025 0 0 0.500000" />
+      <geom name="slot2_0" type="box" size="0.00075 0.00216 0.0040" pos="0.00475 0.03700 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="1.000000 0 0 0.000000" />
+      <geom name="slot2_1" type="box" size="0.00075 0.00216 0.0040" pos="0.00336 0.04036 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.923880 0 0 0.382683" />
+      <geom name="slot2_2" type="box" size="0.00075 0.00216 0.0040" pos="0.00000 0.04175 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.707107 0 0 0.707107" />
+      <geom name="slot2_3" type="box" size="0.00075 0.00216 0.0040" pos="-0.00336 0.04036 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.382683 0 0 0.923880" />
+      <geom name="slot2_4" type="box" size="0.00075 0.00216 0.0040" pos="-0.00475 0.03700 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.000000 0 0 1.000000" />
+      <geom name="slot2_5" type="box" size="0.00075 0.00216 0.0040" pos="-0.00336 0.03364 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.382683 0 0 0.923880" />
+      <geom name="slot2_6" type="box" size="0.00075 0.00216 0.0040" pos="0.00000 0.03225 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.707107 0 0 0.707107" />
+      <geom name="slot2_7" type="box" size="0.00075 0.00216 0.0040" pos="0.00336 0.03364 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.923880 0 0 0.382683" />
+      <geom name="pocket2_0" type="box" size="0.00075 0.00206 0.0030" pos="0.00325 0.02400 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="1.000000 0 0 0.000000" />
+      <geom name="pocket2_1" type="box" size="0.00075 0.00206 0.0030" pos="0.00163 0.02681 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.866025 0 0 0.500000" />
+      <geom name="pocket2_2" type="box" size="0.00075 0.00206 0.0030" pos="-0.00162 0.02681 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.500000 0 0 0.866025" />
+      <geom name="pocket2_3" type="box" size="0.00075 0.00206 0.0030" pos="-0.00325 0.02400 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.000000 0 0 1.000000" />
+      <geom name="pocket2_4" type="box" size="0.00075 0.00206 0.0030" pos="-0.00163 0.02119 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.500000 0 0 0.866025" />
+      <geom name="pocket2_5" type="box" size="0.00075 0.00206 0.0030" pos="0.00163 0.02119 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.866025 0 0 0.500000" />
+      <geom name="slot3_0" type="box" size="0.00075 0.00216 0.0040" pos="-0.02141 0.02616 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="1.000000 0 0 0.000000" />
+      <geom name="slot3_1" type="box" size="0.00075 0.00216 0.0040" pos="-0.02280 0.02952 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.923880 0 0 0.382683" />
+      <geom name="slot3_2" type="box" size="0.00075 0.00216 0.0040" pos="-0.02616 0.03091 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.707107 0 0 0.707107" />
+      <geom name="slot3_3" type="box" size="0.00075 0.00216 0.0040" pos="-0.02952 0.02952 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.382683 0 0 0.923880" />
+      <geom name="slot3_4" type="box" size="0.00075 0.00216 0.0040" pos="-0.03091 0.02616 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.000000 0 0 1.000000" />
+      <geom name="slot3_5" type="box" size="0.00075 0.00216 0.0040" pos="-0.02952 0.02280 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.382683 0 0 0.923880" />
+      <geom name="slot3_6" type="box" size="0.00075 0.00216 0.0040" pos="-0.02616 0.02141 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.707107 0 0 0.707107" />
+      <geom name="slot3_7" type="box" size="0.00075 0.00216 0.0040" pos="-0.02280 0.02280 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.923880 0 0 0.382683" />
+      <geom name="pocket3_0" type="box" size="0.00075 0.00206 0.0030" pos="-0.01372 0.01697 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="1.000000 0 0 0.000000" />
+      <geom name="pocket3_1" type="box" size="0.00075 0.00206 0.0030" pos="-0.01535 0.01979 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.866025 0 0 0.500000" />
+      <geom name="pocket3_2" type="box" size="0.00075 0.00206 0.0030" pos="-0.01860 0.01979 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.500000 0 0 0.866025" />
+      <geom name="pocket3_3" type="box" size="0.00075 0.00206 0.0030" pos="-0.02022 0.01697 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.000000 0 0 1.000000" />
+      <geom name="pocket3_4" type="box" size="0.00075 0.00206 0.0030" pos="-0.01860 0.01416 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.500000 0 0 0.866025" />
+      <geom name="pocket3_5" type="box" size="0.00075 0.00206 0.0030" pos="-0.01535 0.01416 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.866025 0 0 0.500000" />
+      <geom name="slot4_0" type="box" size="0.00075 0.00216 0.0040" pos="-0.03225 0.00000 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="1.000000 0 0 0.000000" />
+      <geom name="slot4_1" type="box" size="0.00075 0.00216 0.0040" pos="-0.03364 0.00336 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.923880 0 0 0.382683" />
+      <geom name="slot4_2" type="box" size="0.00075 0.00216 0.0040" pos="-0.03700 0.00475 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.707107 0 0 0.707107" />
+      <geom name="slot4_3" type="box" size="0.00075 0.00216 0.0040" pos="-0.04036 0.00336 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.382683 0 0 0.923880" />
+      <geom name="slot4_4" type="box" size="0.00075 0.00216 0.0040" pos="-0.04175 0.00000 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.000000 0 0 1.000000" />
+      <geom name="slot4_5" type="box" size="0.00075 0.00216 0.0040" pos="-0.04036 -0.00336 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.382683 0 0 0.923880" />
+      <geom name="slot4_6" type="box" size="0.00075 0.00216 0.0040" pos="-0.03700 -0.00475 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.707107 0 0 0.707107" />
+      <geom name="slot4_7" type="box" size="0.00075 0.00216 0.0040" pos="-0.03364 -0.00336 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.923880 0 0 0.382683" />
+      <geom name="pocket4_0" type="box" size="0.00075 0.00206 0.0030" pos="-0.02075 0.00000 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="1.000000 0 0 0.000000" />
+      <geom name="pocket4_1" type="box" size="0.00075 0.00206 0.0030" pos="-0.02237 0.00281 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.866025 0 0 0.500000" />
+      <geom name="pocket4_2" type="box" size="0.00075 0.00206 0.0030" pos="-0.02562 0.00281 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.500000 0 0 0.866025" />
+      <geom name="pocket4_3" type="box" size="0.00075 0.00206 0.0030" pos="-0.02725 0.00000 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.000000 0 0 1.000000" />
+      <geom name="pocket4_4" type="box" size="0.00075 0.00206 0.0030" pos="-0.02563 -0.00281 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.500000 0 0 0.866025" />
+      <geom name="pocket4_5" type="box" size="0.00075 0.00206 0.0030" pos="-0.02237 -0.00281 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.866025 0 0 0.500000" />
+      <geom name="slot5_0" type="box" size="0.00075 0.00216 0.0040" pos="-0.02141 -0.02616 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="1.000000 0 0 0.000000" />
+      <geom name="slot5_1" type="box" size="0.00075 0.00216 0.0040" pos="-0.02280 -0.02280 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.923880 0 0 0.382683" />
+      <geom name="slot5_2" type="box" size="0.00075 0.00216 0.0040" pos="-0.02616 -0.02141 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.707107 0 0 0.707107" />
+      <geom name="slot5_3" type="box" size="0.00075 0.00216 0.0040" pos="-0.02952 -0.02280 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.382683 0 0 0.923880" />
+      <geom name="slot5_4" type="box" size="0.00075 0.00216 0.0040" pos="-0.03091 -0.02616 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.000000 0 0 1.000000" />
+      <geom name="slot5_5" type="box" size="0.00075 0.00216 0.0040" pos="-0.02952 -0.02952 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.382683 0 0 0.923880" />
+      <geom name="slot5_6" type="box" size="0.00075 0.00216 0.0040" pos="-0.02616 -0.03091 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.707107 0 0 0.707107" />
+      <geom name="slot5_7" type="box" size="0.00075 0.00216 0.0040" pos="-0.02280 -0.02952 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.923880 0 0 0.382683" />
+      <geom name="pocket5_0" type="box" size="0.00075 0.00206 0.0030" pos="-0.01372 -0.01697 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="1.000000 0 0 0.000000" />
+      <geom name="pocket5_1" type="box" size="0.00075 0.00206 0.0030" pos="-0.01535 -0.01416 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.866025 0 0 0.500000" />
+      <geom name="pocket5_2" type="box" size="0.00075 0.00206 0.0030" pos="-0.01860 -0.01416 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.500000 0 0 0.866025" />
+      <geom name="pocket5_3" type="box" size="0.00075 0.00206 0.0030" pos="-0.02022 -0.01697 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.000000 0 0 1.000000" />
+      <geom name="pocket5_4" type="box" size="0.00075 0.00206 0.0030" pos="-0.01860 -0.01979 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.500000 0 0 0.866025" />
+      <geom name="pocket5_5" type="box" size="0.00075 0.00206 0.0030" pos="-0.01535 -0.01979 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.866025 0 0 0.500000" />
+      <geom name="slot6_0" type="box" size="0.00075 0.00216 0.0040" pos="0.00475 -0.03700 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="1.000000 0 0 0.000000" />
+      <geom name="slot6_1" type="box" size="0.00075 0.00216 0.0040" pos="0.00336 -0.03364 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.923880 0 0 0.382683" />
+      <geom name="slot6_2" type="box" size="0.00075 0.00216 0.0040" pos="-0.00000 -0.03225 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.707107 0 0 0.707107" />
+      <geom name="slot6_3" type="box" size="0.00075 0.00216 0.0040" pos="-0.00336 -0.03364 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.382683 0 0 0.923880" />
+      <geom name="slot6_4" type="box" size="0.00075 0.00216 0.0040" pos="-0.00475 -0.03700 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.000000 0 0 1.000000" />
+      <geom name="slot6_5" type="box" size="0.00075 0.00216 0.0040" pos="-0.00336 -0.04036 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.382683 0 0 0.923880" />
+      <geom name="slot6_6" type="box" size="0.00075 0.00216 0.0040" pos="-0.00000 -0.04175 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.707107 0 0 0.707107" />
+      <geom name="slot6_7" type="box" size="0.00075 0.00216 0.0040" pos="0.00336 -0.04036 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.923880 0 0 0.382683" />
+      <geom name="pocket6_0" type="box" size="0.00075 0.00206 0.0030" pos="0.00325 -0.02400 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="1.000000 0 0 0.000000" />
+      <geom name="pocket6_1" type="box" size="0.00075 0.00206 0.0030" pos="0.00162 -0.02119 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.866025 0 0 0.500000" />
+      <geom name="pocket6_2" type="box" size="0.00075 0.00206 0.0030" pos="-0.00163 -0.02119 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.500000 0 0 0.866025" />
+      <geom name="pocket6_3" type="box" size="0.00075 0.00206 0.0030" pos="-0.00325 -0.02400 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.000000 0 0 1.000000" />
+      <geom name="pocket6_4" type="box" size="0.00075 0.00206 0.0030" pos="-0.00163 -0.02681 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.500000 0 0 0.866025" />
+      <geom name="pocket6_5" type="box" size="0.00075 0.00206 0.0030" pos="0.00162 -0.02681 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.866025 0 0 0.500000" />
+      <geom name="slot7_0" type="box" size="0.00075 0.00216 0.0040" pos="0.03091 -0.02616 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="1.000000 0 0 0.000000" />
+      <geom name="slot7_1" type="box" size="0.00075 0.00216 0.0040" pos="0.02952 -0.02280 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.923880 0 0 0.382683" />
+      <geom name="slot7_2" type="box" size="0.00075 0.00216 0.0040" pos="0.02616 -0.02141 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.707107 0 0 0.707107" />
+      <geom name="slot7_3" type="box" size="0.00075 0.00216 0.0040" pos="0.02280 -0.02280 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.382683 0 0 0.923880" />
+      <geom name="slot7_4" type="box" size="0.00075 0.00216 0.0040" pos="0.02141 -0.02616 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.000000 0 0 1.000000" />
+      <geom name="slot7_5" type="box" size="0.00075 0.00216 0.0040" pos="0.02280 -0.02952 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.382683 0 0 0.923880" />
+      <geom name="slot7_6" type="box" size="0.00075 0.00216 0.0040" pos="0.02616 -0.03091 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.707107 0 0 0.707107" />
+      <geom name="slot7_7" type="box" size="0.00075 0.00216 0.0040" pos="0.02952 -0.02952 0.09400" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.923880 0 0 0.382683" />
+      <geom name="pocket7_0" type="box" size="0.00075 0.00206 0.0030" pos="0.02022 -0.01697 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="1.000000 0 0 0.000000" />
+      <geom name="pocket7_1" type="box" size="0.00075 0.00206 0.0030" pos="0.01860 -0.01416 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.866025 0 0 0.500000" />
+      <geom name="pocket7_2" type="box" size="0.00075 0.00206 0.0030" pos="0.01535 -0.01416 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.500000 0 0 0.866025" />
+      <geom name="pocket7_3" type="box" size="0.00075 0.00206 0.0030" pos="0.01372 -0.01697 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.000000 0 0 1.000000" />
+      <geom name="pocket7_4" type="box" size="0.00075 0.00206 0.0030" pos="0.01535 -0.01979 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.500000 0 0 0.866025" />
+      <geom name="pocket7_5" type="box" size="0.00075 0.00206 0.0030" pos="0.01860 -0.01979 0.01300" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.866025 0 0 0.500000" />
+      <geom name="wall_00" type="box" size="0.0025 0.00675 0.0470" pos="0.04750 0.00000 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="1.000000 0 0 0.000000" />
+      <geom name="wall_01" type="box" size="0.0025 0.00675 0.0470" pos="0.04588 0.01229 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.991445 0 0 0.130526" />
+      <geom name="wall_02" type="box" size="0.0025 0.00675 0.0470" pos="0.04114 0.02375 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.965926 0 0 0.258819" />
+      <geom name="wall_03" type="box" size="0.0025 0.00675 0.0470" pos="0.03359 0.03359 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.923880 0 0 0.382683" />
+      <geom name="wall_04" type="box" size="0.0025 0.00675 0.0470" pos="0.02375 0.04114 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.866025 0 0 0.500000" />
+      <geom name="wall_05" type="box" size="0.0025 0.00675 0.0470" pos="0.01229 0.04588 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.793353 0 0 0.608761" />
+      <geom name="wall_06" type="box" size="0.0025 0.00675 0.0470" pos="0.00000 0.04750 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.707107 0 0 0.707107" />
+      <geom name="wall_07" type="box" size="0.0025 0.00675 0.0470" pos="-0.01229 0.04588 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.608761 0 0 0.793353" />
+      <geom name="wall_08" type="box" size="0.0025 0.00675 0.0470" pos="-0.02375 0.04114 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.500000 0 0 0.866025" />
+      <geom name="wall_09" type="box" size="0.0025 0.00675 0.0470" pos="-0.03359 0.03359 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.382683 0 0 0.923880" />
+      <geom name="wall_10" type="box" size="0.0025 0.00675 0.0470" pos="-0.04114 0.02375 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.258819 0 0 0.965926" />
+      <geom name="wall_11" type="box" size="0.0025 0.00675 0.0470" pos="-0.04588 0.01229 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.130526 0 0 0.991445" />
+      <geom name="wall_12" type="box" size="0.0025 0.00675 0.0470" pos="-0.04750 0.00000 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="0.000000 0 0 1.000000" />
+      <geom name="wall_13" type="box" size="0.0025 0.00675 0.0470" pos="-0.04588 -0.01229 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.130526 0 0 0.991445" />
+      <geom name="wall_14" type="box" size="0.0025 0.00675 0.0470" pos="-0.04114 -0.02375 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.258819 0 0 0.965926" />
+      <geom name="wall_15" type="box" size="0.0025 0.00675 0.0470" pos="-0.03359 -0.03359 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.382683 0 0 0.923880" />
+      <geom name="wall_16" type="box" size="0.0025 0.00675 0.0470" pos="-0.02375 -0.04114 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.500000 0 0 0.866025" />
+      <geom name="wall_17" type="box" size="0.0025 0.00675 0.0470" pos="-0.01229 -0.04588 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.608761 0 0 0.793353" />
+      <geom name="wall_18" type="box" size="0.0025 0.00675 0.0470" pos="-0.00000 -0.04750 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.707107 0 0 0.707107" />
+      <geom name="wall_19" type="box" size="0.0025 0.00675 0.0470" pos="0.01229 -0.04588 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.793353 0 0 0.608761" />
+      <geom name="wall_20" type="box" size="0.0025 0.00675 0.0470" pos="0.02375 -0.04114 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.866025 0 0 0.500000" />
+      <geom name="wall_21" type="box" size="0.0025 0.00675 0.0470" pos="0.03359 -0.03359 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.923880 0 0 0.382683" />
+      <geom name="wall_22" type="box" size="0.0025 0.00675 0.0470" pos="0.04114 -0.02375 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.965926 0 0 0.258819" />
+      <geom name="wall_23" type="box" size="0.0025 0.00675 0.0470" pos="0.04588 -0.01229 0.0530" rgba="0 0 0 0" group="0" contype="1" conaffinity="1" quat="-0.991445 0 0 0.130526" />
+    </body>
+  </worldbody>
+</mujoco>

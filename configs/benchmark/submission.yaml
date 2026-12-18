@@ -1,0 +1,16 @@
+version: 1
+cooke_version: "1.0"
+modes: [latency-free-comm-on, latency-free-comm-off, latency-aware-comm-on, latency-aware-comm-off]
+metrics: [S, B, W, C]
+person:
+  reasoning: 'off'
+references: configs/references/refs-8f1f8d5b9.json
+env_lock: requirements/benchmark.txt
+retry_rule: first-complete
+bundle:
+  max_total_bytes: 32212254720
+  max_file_bytes: 1073741824
+  max_members: 400000
+  max_json_bytes: 268435456
+  exclude: ['*.mjb', '*.mjb.gz', '*.mp4', '*/frames/*', '*/scene_cache/*', '*/__pycache__/*']
+  keep_source: [source.json, experiment.yaml]

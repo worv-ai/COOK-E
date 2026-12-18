@@ -1,0 +1,8 @@
+version: 1
+task:
+  scene: configs/tasks/fruit-skewer/scene.yaml
+  recipe: configs/tasks/fruit-skewer/recipe.yaml
+  flags: configs/tasks/fruit-skewer/collab_profile.yaml
+simulation_s: 376.2
+robot:
+  prompt: {true: configs/tasks/fruit-skewer/prompts/robot_comm_on.yaml, false: configs/tasks/fruit-skewer/prompts/robot_comm_off.yaml}

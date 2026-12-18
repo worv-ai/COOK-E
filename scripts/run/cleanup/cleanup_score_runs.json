@@ -1,0 +1,34 @@
+{
+  "note": "Example for --runs. Set --logs-root to the parent of your cleanup campaign folders.",
+  "refs": {
+    "v13": {
+      "calibration": "configs/tasks/cleanup/score.json"
+    }
+  },
+  "runs": [
+    {
+      "key": "solo",
+      "folder": "cleanup-solo/seed-*",
+      "ref": "v13",
+      "family": "solo",
+      "code": "v13",
+      "title": "One person"
+    },
+    {
+      "key": "pair",
+      "folder": "cleanup-pair/seed-*",
+      "ref": "v13",
+      "family": "pair",
+      "code": "v13",
+      "title": "Two people"
+    },
+    {
+      "key": "collab",
+      "folder": "cleanup-collab/seed-*",
+      "ref": "v13",
+      "family": "collab",
+      "code": "v13",
+      "title": "Person and robot"
+    }
+  ]
+}

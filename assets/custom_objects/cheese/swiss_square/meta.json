@@ -1,0 +1,15 @@
+{
+ "id": "custom/cheese/swiss_square",
+ "names": [
+  "swiss cheese",
+  "swiss cheese slice",
+  "cheese with holes"
+ ],
+ "mass": 0.005,
+ "size_m": [
+  0.045,
+  0.045,
+  0.0025
+ ],
+ "made_by": "scripts/tools/make_sandwich_condiments.py"
+}
